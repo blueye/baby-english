@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>宝宝英语 - 交互原型</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- 原型导航菜单 -->
+    <div class="prototype-nav">
+        <h3>📱 页面原型导航</h3>
+        <button onclick="showPage('home')">首页 (Today)</button>
+        <button onclick="showPage('map')">学习地图 (Map)</button>
+        <button onclick="showPage('lesson')">课程学习</button>
+        <button onclick="showPage('interaction')">听力识别交互</button>
+        <button onclick="showPage('rewards')">奖励屋 (Rewards)</button>
+    </div>
+
+    <!-- 页面容器 -->
+    <div id="page-container"></div>
+
+    <!-- 音效提示 -->
+    <div id="audio-indicator" class="audio-indicator"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
