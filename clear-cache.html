@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清理缓存 - Baby English</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: linear-gradient(to bottom right, #fef3c7, #fca5a5);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #dc2626;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #dc2626;
+            transform: scale(1.05);
+        }
+
+        button.success {
+            background: #10b981;
+        }
+
+        button.success:hover {
+            background: #059669;
+        }
+
+        .message {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .emoji {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="emoji">🧹</div>
+        <h1>清理缓存</h1>
+        <p style="font-size: 18px; color: #6b7280; margin-bottom: 30px;">
+            如果页面显示不正常，点击下面的按钮清理浏览器缓存
+        </p>
+
+        <button onclick="clearAll()">
+            🗑️ 清理所有缓存
+        </button>
+
+        <button class="success" onclick="goToApp()">
+            🚀 返回应用
+        </button>
+
+        <div id="message" class="message"></div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e5e7eb;">
+            <p style="color: #9ca3af; font-size: 14px;">
+                <strong>当前缓存状态:</strong><br>
+                <span id="storageInfo">检查中...</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showMessage(text, isSuccess = true) {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = isSuccess ? 'message success show' : 'message show';
+            setTimeout(() => {
+                msg.className = 'message';
+            }, 3000);
+        }
+
+        function clearAll() {
+            try {
+                // Clear localStorage
+                localStorage.clear();
+
+                // Clear sessionStorage
+                sessionStorage.clear();
+
+                showMessage('✅ 缓存已清理！请刷新页面或返回应用。');
+                checkStorage();
+            } catch (e) {
+                showMessage('❌ 清理失败: ' + e.message, false);
+            }
+        }
+
+        function goToApp() {
+            window.location.href = 'http://localhost:3001';
+        }
+
+        function checkStorage() {
+            const infoEl = document.getElementById('storageInfo');
+            const keys = Object.keys(localStorage);
+
+            if (keys.length === 0) {
+                infoEl.innerHTML = '✅ 缓存已清空';
+            } else {
+                infoEl.innerHTML = `⚠️ 有 ${keys.length} 个缓存项<br>`;
+                keys.forEach(key => {
+                    const size = localStorage.getItem(key)?.length || 0;
+                    infoEl.innerHTML += `<br>• ${key}: ${size} 字符`;
+                });
+            }
+        }
+
+        // Check on load
+        window.addEventListener('load', checkStorage);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#4ECDC4" opacity="0.1"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#4ECDC4" stroke-width="4"/>
+  
+  <!-- Number 2 -->
+  <text x="100" y="140" font-family="Arial, sans-serif" font-size="120" font-weight="bold" 
+        fill="#4ECDC4" text-anchor="middle">2</text>
+  
+  <!-- Two dots for counting -->
+  <circle cx="80" cy="40" r="12" fill="#4ECDC4"/>
+  <circle cx="120" cy="40" r="12" fill="#4ECDC4"/>
+</svg>

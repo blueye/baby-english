@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: linear-gradient(to bottom right, #eff6ff, #fce7f3);
+            min-height: 100vh;
+        }
+
+        .debug-box {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #1e40af;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .test {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #10b981;
+            background: #f0fdf4;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="debug-box">
+        <h1>🔍 Baby English 调试页面</h1>
+
+        <div class="test">
+            <strong>✅ HTML 加载成功</strong>
+        </div>
+
+        <div class="test">
+            <strong>✅ CSS 样式正常</strong>
+        </div>
+
+        <div class="emoji">
+            🎈 气球显示正常
+        </div>
+
+        <div>
+            <button onclick="window.location.href='http://localhost:3001'">
+                访问 React 应用 (端口 3001)
+            </button>
+            <button onclick="testLocalStorage()">
+                测试 LocalStorage
+            </button>
+            <button onclick="testConsole()">
+                测试 Console
+            </button>
+        </div>
+
+        <div id="output"
+            style="margin-top: 20px; padding: 15px; background: #fef3c7; border-radius: 8px; display: none;">
+            <strong>输出:</strong>
+            <pre id="result" style="margin-top: 10px; white-space: pre-wrap;"></pre>
+        </div>
+    </div>
+
+    <script>
+        function testLocalStorage() {
+            const output = document.getElementById('output');
+            const result = document.getElementById('result');
+            output.style.display = 'block';
+
+            try {
+                localStorage.setItem('test', 'Hello Baby English');
+                const value = localStorage.getItem('test');
+                result.textContent = `✅ LocalStorage 正常工作!\n存储的值: ${value}`;
+                localStorage.removeItem('test');
+            } catch (e) {
+                result.textContent = `❌ LocalStorage 错误: ${e.message}`;
+            }
+        }
+
+        function testConsole() {
+            console.log('🎓 Baby English Debug Test');
+            console.log('Node version:', navigator.userAgent);
+            alert('请查看浏览器控制台 (F12) 查看输出');
+        }
+
+        // Auto check on load
+        window.addEventListener('load', () => {
+            console.log('🎓 Baby English Debug Page Loaded');
+            console.log('Location:', window.location.href);
+            console.log('User Agent:', navigator.userAgent);
+        });
+    </script>
+</body>
+
+</html>

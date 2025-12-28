@@ -1,0 +1,18 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#FCBAD3" opacity="0.1"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#FCBAD3" stroke-width="4"/>
+  
+  <!-- Number 7 -->
+  <text x="100" y="140" font-family="Arial, sans-serif" font-size="120" font-weight="bold" 
+        fill="#FCBAD3" text-anchor="middle">7</text>
+  
+  <!-- Seven dots for counting -->
+  <circle cx="60" cy="30" r="9" fill="#FCBAD3"/>
+  <circle cx="90" cy="30" r="9" fill="#FCBAD3"/>
+  <circle cx="120" cy="30" r="9" fill="#FCBAD3"/>
+  <circle cx="150" cy="30" r="9" fill="#FCBAD3"/>
+  <circle cx="75" cy="52" r="9" fill="#FCBAD3"/>
+  <circle cx="105" cy="52" r="9" fill="#FCBAD3"/>
+  <circle cx="135" cy="52" r="9" fill="#FCBAD3"/>
+</svg>

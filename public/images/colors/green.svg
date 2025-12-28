@@ -1,0 +1,19 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Main green circle -->
+  <circle cx="100" cy="100" r="85" fill="#00CC00"/>
+  <circle cx="100" cy="100" r="85" fill="url(#greenGradient)"/>
+  
+  <!-- Gradient for depth -->
+  <defs>
+    <radialGradient id="greenGradient">
+      <stop offset="0%" style="stop-color:#44DD44;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#009900;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Highlight for 3D effect -->
+  <ellipse cx="80" cy="70" rx="30" ry="25" fill="white" opacity="0.3"/>
+  
+  <!-- Border -->
+  <circle cx="100" cy="100" r="85" fill="none" stroke="white" stroke-width="3" opacity="0.5"/>
+</svg>

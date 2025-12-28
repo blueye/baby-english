@@ -1,0 +1,188 @@
+{
+    "description": "Audio file generation configuration for Baby English",
+    "ttsSettings": {
+        "language": "en-US",
+        "rate": 0.7,
+        "pitch": 1.1,
+        "voice": "Google US English Female",
+        "notes": "Slower rate (0.7) and gentle pitch (1.1) optimized for 3-6 year old children"
+    },
+    "audioFiles": {
+        "feedback": [
+            {
+                "filename": "correct.mp3",
+                "text": "Great job! Well done!",
+                "path": "/audio/feedback/correct.mp3"
+            },
+            {
+                "filename": "try-again.mp3",
+                "text": "Try again! You can do it!",
+                "path": "/audio/feedback/try-again.mp3"
+            },
+            {
+                "filename": "excellent.mp3",
+                "text": "Excellent! Perfect!",
+                "path": "/audio/feedback/excellent.mp3"
+            }
+        ],
+        "numbers": [
+            {
+                "filename": "prompt-one.mp3",
+                "text": "Click on number one",
+                "path": "/audio/s1/numbers/prompt-one.mp3"
+            },
+            {
+                "filename": "prompt-two.mp3",
+                "text": "Click on number two",
+                "path": "/audio/s1/numbers/prompt-two.mp3"
+            },
+            {
+                "filename": "prompt-three.mp3",
+                "text": "Click on number three",
+                "path": "/audio/s1/numbers/prompt-three.mp3"
+            },
+            {
+                "filename": "prompt-four.mp3",
+                "text": "Click on number four",
+                "path": "/audio/s1/numbers/prompt-four.mp3"
+            },
+            {
+                "filename": "prompt-five.mp3",
+                "text": "Click on number five",
+                "path": "/audio/s1/numbers/prompt-five.mp3"
+            },
+            {
+                "filename": "prompt-six.mp3",
+                "text": "Click on number six",
+                "path": "/audio/s1/numbers/prompt-six.mp3"
+            },
+            {
+                "filename": "prompt-seven.mp3",
+                "text": "Click on number seven",
+                "path": "/audio/s1/numbers/prompt-seven.mp3"
+            },
+            {
+                "filename": "prompt-eight.mp3",
+                "text": "Click on number eight",
+                "path": "/audio/s1/numbers/prompt-eight.mp3"
+            },
+            {
+                "filename": "prompt-nine.mp3",
+                "text": "Click on number nine",
+                "path": "/audio/s1/numbers/prompt-nine.mp3"
+            },
+            {
+                "filename": "prompt-ten.mp3",
+                "text": "Click on number ten",
+                "path": "/audio/s1/numbers/prompt-ten.mp3"
+            },
+            {
+                "filename": "prompt-drag-7-10.mp3",
+                "text": "Drag the numbers to match. Seven, eight, nine, ten",
+                "path": "/audio/s1/numbers/prompt-drag-7-10.mp3"
+            },
+            {
+                "filename": "review-five.mp3",
+                "text": "Which number is five?",
+                "path": "/audio/s1/numbers/review-five.mp3"
+            },
+            {
+                "filename": "review-largest.mp3",
+                "text": "Which is the largest number?",
+                "path": "/audio/s1/numbers/review-largest.mp3"
+            },
+            {
+                "filename": "review-count.mp3",
+                "text": "How many stars do you see?",
+                "path": "/audio/s1/numbers/review-count.mp3"
+            },
+            {
+                "filename": "say-one.mp3",
+                "text": "one",
+                "path": "/audio/s1/numbers/say-one.mp3"
+            },
+            {
+                "filename": "say-two.mp3",
+                "text": "two",
+                "path": "/audio/s1/numbers/say-two.mp3"
+            },
+            {
+                "filename": "say-three.mp3",
+                "text": "three",
+                "path": "/audio/s1/numbers/say-three.mp3"
+            }
+        ],
+        "colors": [
+            {
+                "filename": "prompt-red.mp3",
+                "text": "Click on the red color",
+                "path": "/audio/s1/colors/prompt-red.mp3"
+            },
+            {
+                "filename": "prompt-blue.mp3",
+                "text": "Click on the blue color",
+                "path": "/audio/s1/colors/prompt-blue.mp3"
+            },
+            {
+                "filename": "prompt-yellow.mp3",
+                "text": "Click on the yellow color",
+                "path": "/audio/s1/colors/prompt-yellow.mp3"
+            },
+            {
+                "filename": "prompt-green.mp3",
+                "text": "Click on the green color",
+                "path": "/audio/s1/colors/prompt-green.mp3"
+            },
+            {
+                "filename": "prompt-orange.mp3",
+                "text": "Click on the orange color",
+                "path": "/audio/s1/colors/prompt-orange.mp3"
+            },
+            {
+                "filename": "prompt-purple.mp3",
+                "text": "Click on the purple color",
+                "path": "/audio/s1/colors/prompt-purple.mp3"
+            },
+            {
+                "filename": "prompt-pink.mp3",
+                "text": "Click on the pink color",
+                "path": "/audio/s1/colors/prompt-pink.mp3"
+            },
+            {
+                "filename": "prompt-black.mp3",
+                "text": "Click on the black color",
+                "path": "/audio/s1/colors/prompt-black.mp3"
+            },
+            {
+                "filename": "prompt-white.mp3",
+                "text": "Click on the white color",
+                "path": "/audio/s1/colors/prompt-white.mp3"
+            },
+            {
+                "filename": "prompt-drag-colors.mp3",
+                "text": "Match the colors. Red, blue, yellow",
+                "path": "/audio/s1/colors/prompt-drag-colors.mp3"
+            },
+            {
+                "filename": "review-colors.mp3",
+                "text": "What color is this?",
+                "path": "/audio/s1/colors/review-colors.mp3"
+            },
+            {
+                "filename": "say-red.mp3",
+                "text": "red",
+                "path": "/audio/s1/colors/say-red.mp3"
+            },
+            {
+                "filename": "say-blue.mp3",
+                "text": "blue",
+                "path": "/audio/s1/colors/say-blue.mp3"
+            },
+            {
+                "filename": "say-yellow.mp3",
+                "text": "yellow",
+                "path": "/audio/s1/colors/say-yellow.mp3"
+            }
+        ]
+    }
+}

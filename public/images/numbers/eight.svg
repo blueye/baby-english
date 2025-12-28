@@ -1,0 +1,19 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#FFFFD2" opacity="0.3"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#FFD93D" stroke-width="4"/>
+  
+  <!-- Number 8 -->
+  <text x="100" y="140" font-family="Arial, sans-serif" font-size="120" font-weight="bold" 
+        fill="#FFD93D" text-anchor="middle">8</text>
+  
+  <!-- Eight dots for counting (two rows of 4) -->
+  <circle cx="60" cy="28" r="9" fill="#FFD93D"/>
+  <circle cx="87" cy="28" r="9" fill="#FFD93D"/>
+  <circle cx="113" cy="28" r="9" fill="#FFD93D"/>
+  <circle cx="140" cy="28" r="9" fill="#FFD93D"/>
+  <circle cx="60" cy="50" r="9" fill="#FFD93D"/>
+  <circle cx="87" cy="50" r="9" fill="#FFD93D"/>
+  <circle cx="113" cy="50" r="9" fill="#FFD93D"/>
+  <circle cx="140" cy="50" r="9" fill="#FFD93D"/>
+</svg>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Test - Baby English</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #764ba2;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .audio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .audio-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .audio-card:hover {
+            transform: translateY(-2px);
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .audio-card.playing {
+            border-color: #52c41a;
+            background: #f6ffed;
+        }
+
+        .audio-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .audio-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            word-break: break-word;
+        }
+
+        .status {
+            text-align: center;
+            padding: 15px;
+            background: #e6f7ff;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #0050b3;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎵 Audio Files Test</h1>
+
+        <div class="status" id="status">
+            点击任意音频卡片播放测试 | 找到 <strong id="fileCount">0</strong> 个音频文件
+        </div>
+
+        <div class="controls">
+            <button onclick="testAll()">🔊 测试所有音频</button>
+            <button onclick="stopAll()">⏹️ 停止播放</button>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎉 Feedback Audio (反馈音效)</div>
+            <div class="audio-grid" id="feedback-grid"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🔢 Numbers Audio (数字音频)</div>
+            <div class="audio-grid" id="numbers-grid"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🎨 Colors Audio (颜色音频)</div>
+            <div class="audio-grid" id="colors-grid"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="successCount">0</div>
+                <div class="stat-label">成功加载</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="failCount">0</div>
+                <div class="stat-label">加载失败</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="playCount">0</div>
+                <div class="stat-label">播放次数</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audioFiles = {
+            feedback: [
+                { name: 'correct', path: '/audio/feedback/correct.mp3', icon: '✅' },
+                { name: 'try-again', path: '/audio/feedback/try-again.mp3', icon: '🔄' },
+                { name: 'excellent', path: '/audio/feedback/excellent.mp3', icon: '⭐' }
+            ],
+            numbers: [
+                { name: 'one', path: '/audio/s1/numbers/prompt-one.mp3', icon: '1️⃣' },
+                { name: 'two', path: '/audio/s1/numbers/prompt-two.mp3', icon: '2️⃣' },
+                { name: 'three', path: '/audio/s1/numbers/prompt-three.mp3', icon: '3️⃣' },
+                { name: 'four', path: '/audio/s1/numbers/prompt-four.mp3', icon: '4️⃣' },
+                { name: 'five', path: '/audio/s1/numbers/prompt-five.mp3', icon: '5️⃣' },
+                { name: 'six', path: '/audio/s1/numbers/prompt-six.mp3', icon: '6️⃣' },
+                { name: 'seven', path: '/audio/s1/numbers/prompt-seven.mp3', icon: '7️⃣' },
+                { name: 'eight', path: '/audio/s1/numbers/prompt-eight.mp3', icon: '8️⃣' },
+                { name: 'nine', path: '/audio/s1/numbers/prompt-nine.mp3', icon: '9️⃣' },
+                { name: 'ten', path: '/audio/s1/numbers/prompt-ten.mp3', icon: '🔟' },
+                { name: 'say-one', path: '/audio/s1/numbers/say-one.mp3', icon: '🗣️' },
+                { name: 'say-two', path: '/audio/s1/numbers/say-two.mp3', icon: '🗣️' },
+                { name: 'say-three', path: '/audio/s1/numbers/say-three.mp3', icon: '🗣️' }
+            ],
+            colors: [
+                { name: 'red', path: '/audio/s1/colors/prompt-red.mp3', icon: '🔴' },
+                { name: 'blue', path: '/audio/s1/colors/prompt-blue.mp3', icon: '🔵' },
+                { name: 'yellow', path: '/audio/s1/colors/prompt-yellow.mp3', icon: '🟡' },
+                { name: 'green', path: '/audio/s1/colors/prompt-green.mp3', icon: '🟢' },
+                { name: 'orange', path: '/audio/s1/colors/prompt-orange.mp3', icon: '🟠' },
+                { name: 'purple', path: '/audio/s1/colors/prompt-purple.mp3', icon: '🟣' },
+                { name: 'pink', path: '/audio/s1/colors/prompt-pink.mp3', icon: '🌸' },
+                { name: 'black', path: '/audio/s1/colors/prompt-black.mp3', icon: '⚫' },
+                { name: 'white', path: '/audio/s1/colors/prompt-white.mp3', icon: '⚪' },
+                { name: 'say-red', path: '/audio/s1/colors/say-red.mp3', icon: '🗣️' },
+                { name: 'say-blue', path: '/audio/s1/colors/say-blue.mp3', icon: '🗣️' },
+                { name: 'say-yellow', path: '/audio/s1/colors/say-yellow.mp3', icon: '🗣️' }
+            ]
+        };
+
+        let stats = { success: 0, fail: 0, play: 0 };
+        let currentAudio = null;
+
+        function updateStats() {
+            document.getElementById('successCount').textContent = stats.success;
+            document.getElementById('failCount').textContent = stats.fail;
+            document.getElementById('playCount').textContent = stats.play;
+
+            const total = Object.values(audioFiles).reduce((sum, arr) => sum + arr.length, 0);
+            document.getElementById('fileCount').textContent = total;
+        }
+
+        function createAudioCard(file, category) {
+            const card = document.createElement('div');
+            card.className = 'audio-card';
+            card.innerHTML = `
+        <div class="audio-icon">${file.icon}</div>
+        <div class="audio-name">${file.name}</div>
+      `;
+
+            card.onclick = () => playAudio(file.path, card);
+
+            // Test if file exists
+            fetch(file.path, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        stats.success++;
+                    } else {
+                        stats.fail++;
+                        card.style.opacity = '0.5';
+                        card.style.cursor = 'not-allowed';
+                    }
+                    updateStats();
+                })
+                .catch(() => {
+                    stats.fail++;
+                    card.style.opacity = '0.5';
+                    card.style.cursor = 'not-allowed';
+                    updateStats();
+                });
+
+            return card;
+        }
+
+        function playAudio(path, card) {
+            if (currentAudio) {
+                currentAudio.pause();
+                document.querySelectorAll('.audio-card').forEach(c => c.classList.remove('playing'));
+            }
+
+            currentAudio = new Audio(path);
+
+            currentAudio.onplay = () => {
+                card.classList.add('playing');
+                stats.play++;
+                updateStats();
+            };
+
+            currentAudio.onended = () => {
+                card.classList.remove('playing');
+            };
+
+            currentAudio.onerror = () => {
+                card.classList.remove('playing');
+                alert(`Failed to play: ${path}`);
+            };
+
+            currentAudio.play();
+        }
+
+        function stopAll() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            document.querySelectorAll('.audio-card').forEach(c => c.classList.remove('playing'));
+        }
+
+        async function testAll() {
+            const allFiles = [...audioFiles.feedback, ...audioFiles.numbers, ...audioFiles.colors];
+
+            for (const file of allFiles) {
+                const card = document.querySelector(`[data-path="${file.path}"]`);
+                if (card) {
+                    await new Promise(resolve => {
+                        playAudio(file.path, card);
+                        if (currentAudio) {
+                            currentAudio.onended = resolve;
+                            setTimeout(resolve, 3000); // Max 3s per file
+                        } else {
+                            resolve();
+                        }
+                    });
+                }
+            }
+
+            stopAll();
+            alert('All audio files tested!');
+        }
+
+        // Initialize
+        function init() {
+            const feedbackGrid = document.getElementById('feedback-grid');
+            const numbersGrid = document.getElementById('numbers-grid');
+            const colorsGrid = document.getElementById('colors-grid');
+
+            audioFiles.feedback.forEach(file => {
+                const card = createAudioCard(file, 'feedback');
+                card.dataset.path = file.path;
+                feedbackGrid.appendChild(card);
+            });
+
+            audioFiles.numbers.forEach(file => {
+                const card = createAudioCard(file, 'numbers');
+                card.dataset.path = file.path;
+                numbersGrid.appendChild(card);
+            });
+
+            audioFiles.colors.forEach(file => {
+                const card = createAudioCard(file, 'colors');
+                card.dataset.path = file.path;
+                colorsGrid.appendChild(card);
+            });
+
+            updateStats();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

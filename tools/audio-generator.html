@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby English - Audio Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #764ba2;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        select,
+        input {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            min-width: 150px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .audio-list {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .audio-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #eee;
+            transition: border-color 0.2s;
+        }
+
+        .audio-item:hover {
+            border-color: #667eea;
+        }
+
+        .audio-item.generated {
+            border-color: #52c41a;
+            background: #f6ffed;
+        }
+
+        .audio-info {
+            flex: 1;
+        }
+
+        .audio-filename {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .audio-text {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .audio-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 15px;
+            font-size: 13px;
+            border-radius: 15px;
+            background: #667eea;
+        }
+
+        .btn-test {
+            background: #52c41a;
+        }
+
+        .progress {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #52c41a 100%);
+            transition: width 0.3s;
+            border-radius: 4px;
+        }
+
+        .status {
+            margin-top: 10px;
+            padding: 12px;
+            background: #e6f7ff;
+            border: 1px solid #91d5ff;
+            border-radius: 8px;
+            color: #0050b3;
+            font-size: 14px;
+        }
+
+        .status.error {
+            background: #fff1f0;
+            border-color: #ffa39e;
+            color: #cf1322;
+        }
+
+        .status.success {
+            background: #f6ffed;
+            border-color: #b7eb8f;
+            color: #389e0d;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎵 Baby English Audio Generator</h1>
+        <p class="subtitle">使用 Web Speech API 生成课程音频文件</p>
+
+        <div class="section">
+            <div class="section-title">⚙️ TTS 设置</div>
+            <div class="controls">
+                <label>
+                    Voice / 语音
+                    <select id="voiceSelect">
+                        <option value="">加载中...</option>
+                    </select>
+                </label>
+                <label>
+                    Rate / 语速
+                    <input type="number" id="rateInput" min="0.5" max="2" step="0.1" value="0.7">
+                </label>
+                <label>
+                    Pitch / 音调
+                    <input type="number" id="pitchInput" min="0" max="2" step="0.1" value="1.1">
+                </label>
+            </div>
+        </div>
+
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="switchTab('feedback')">反馈音效</button>
+            <button class="tab-btn" onclick="switchTab('numbers')">数字主题</button>
+            <button class="tab-btn" onclick="switchTab('colors')">颜色主题</button>
+        </div>
+
+        <div id="feedback-tab" class="tab-content active">
+            <div class="section">
+                <div class="section-title">🎉 Feedback Audio (反馈音效)</div>
+                <button onclick="generateCategory('feedback')">生成所有反馈音效</button>
+                <div id="feedback-list" class="audio-list"></div>
+                <div class="progress">
+                    <div id="feedback-progress" class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div id="feedback-status" class="status" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div id="numbers-tab" class="tab-content">
+            <div class="section">
+                <div class="section-title">🔢 Numbers Audio (数字音频)</div>
+                <button onclick="generateCategory('numbers')">生成所有数字音频</button>
+                <div id="numbers-list" class="audio-list"></div>
+                <div class="progress">
+                    <div id="numbers-progress" class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div id="numbers-status" class="status" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div id="colors-tab" class="tab-content">
+            <div class="section">
+                <div class="section-title">🎨 Colors Audio (颜色音频)</div>
+                <button onclick="generateCategory('colors')">生成所有颜色音频</button>
+                <div id="colors-list" class="audio-list"></div>
+                <div class="progress">
+                    <div id="colors-progress" class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div id="colors-status" class="status" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📦 批量下载</div>
+            <button onclick="downloadAll()">下载所有已生成的音频</button>
+            <p style="margin-top: 10px; font-size: 14px; color: #666;">
+                将生成的音频文件放置到项目的 <code>public/audio/</code> 对应目录中
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Load audio configuration
+        let audioConfig = null;
+        let voices = [];
+        let generatedAudio = {};
+
+        // Load config
+        fetch('./audio-config.json')
+            .then(r => r.json())
+            .then(config => {
+                audioConfig = config;
+                initializeUI();
+            })
+            .catch(err => {
+                console.error('Failed to load audio config:', err);
+                alert('无法加载音频配置文件');
+            });
+
+        // Load voices
+        function loadVoices() {
+            voices = speechSynthesis.getVoices();
+            const voiceSelect = document.getElementById('voiceSelect');
+
+            if (voices.length === 0) {
+                setTimeout(loadVoices, 100);
+                return;
+            }
+
+            voiceSelect.innerHTML = '';
+
+            // Filter English voices
+            const englishVoices = voices.filter(v => v.lang.startsWith('en'));
+
+            englishVoices.forEach((voice, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.name.includes('Female') || voice.name.includes('Google')) {
+                    option.selected = true;
+                }
+                voiceSelect.appendChild(option);
+            });
+
+            // Fallback to all voices if no English
+            if (englishVoices.length === 0) {
+                voices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    option.textContent = `${voice.name} (${voice.lang})`;
+                    voiceSelect.appendChild(option);
+                });
+            }
+        }
+
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        loadVoices();
+
+        function initializeUI() {
+            // Render audio items for each category
+            renderAudioList('feedback', audioConfig.audioFiles.feedback);
+            renderAudioList('numbers', audioConfig.audioFiles.numbers);
+            renderAudioList('colors', audioConfig.audioFiles.colors);
+        }
+
+        function renderAudioList(category, items) {
+            const listElement = document.getElementById(`${category}-list`);
+            listElement.innerHTML = '';
+
+            items.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'audio-item';
+                div.id = `${category}-item-${index}`;
+                div.innerHTML = `
+          <div class="audio-info">
+            <div class="audio-filename">${item.filename}</div>
+            <div class="audio-text">"${item.text}"</div>
+          </div>
+          <div class="audio-actions">
+            <button class="btn-small btn-test" onclick="testSpeak('${category}', ${index})">🔊 试听</button>
+            <button class="btn-small" onclick="generateSingle('${category}', ${index})">生成</button>
+          </div>
+        `;
+                listElement.appendChild(div);
+            });
+        }
+
+        function switchTab(tab) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tab}-tab`).classList.add('active');
+        }
+
+        function getVoiceSettings() {
+            const voiceSelect = document.getElementById('voiceSelect');
+            const rate = parseFloat(document.getElementById('rateInput').value);
+            const pitch = parseFloat(document.getElementById('pitchInput').value);
+            const selectedVoice = voices[voiceSelect.value];
+
+            return { voice: selectedVoice, rate, pitch };
+        }
+
+        function testSpeak(category, index) {
+            const item = audioConfig.audioFiles[category][index];
+            const settings = getVoiceSettings();
+
+            const utterance = new SpeechSynthesisUtterance(item.text);
+            utterance.voice = settings.voice;
+            utterance.rate = settings.rate;
+            utterance.pitch = settings.pitch;
+
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utterance);
+        }
+
+        async function generateSingle(category, index) {
+            const item = audioConfig.audioFiles[category][index];
+            const settings = getVoiceSettings();
+
+            try {
+                const audioBlob = await textToSpeechBlob(item.text, settings);
+                if (!generatedAudio[category]) {
+                    generatedAudio[category] = {};
+                }
+                generatedAudio[category][index] = {
+                    blob: audioBlob,
+                    filename: item.filename,
+                    path: item.path
+                };
+
+                // Update UI
+                const itemElement = document.getElementById(`${category}-item-${index}`);
+                itemElement.classList.add('generated');
+
+                // Auto download
+                downloadBlob(audioBlob, item.filename);
+
+                showStatus(category, `✅ 生成成功: ${item.filename}`, 'success');
+            } catch (err) {
+                showStatus(category, `❌ 生成失败: ${err.message}`, 'error');
+            }
+        }
+
+        async function generateCategory(category) {
+            const items = audioConfig.audioFiles[category];
+            const settings = getVoiceSettings();
+            const progressBar = document.getElementById(`${category}-progress`);
+
+            showStatus(category, '⏳ 正在生成音频文件...', 'info');
+
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+
+                try {
+                    const audioBlob = await textToSpeechBlob(item.text, settings);
+
+                    if (!generatedAudio[category]) {
+                        generatedAudio[category] = {};
+                    }
+                    generatedAudio[category][i] = {
+                        blob: audioBlob,
+                        filename: item.filename,
+                        path: item.path
+                    };
+
+                    // Update UI
+                    const itemElement = document.getElementById(`${category}-item-${i}`);
+                    itemElement.classList.add('generated');
+
+                    // Update progress
+                    const progress = ((i + 1) / items.length) * 100;
+                    progressBar.style.width = `${progress}%`;
+
+                    // Delay between generations
+                    await new Promise(resolve => setTimeout(resolve, 500));
+
+                } catch (err) {
+                    console.error(`Failed to generate ${item.filename}:`, err);
+                }
+            }
+
+            showStatus(category, `✅ 完成！已生成 ${items.length} 个音频文件`, 'success');
+        }
+
+        function textToSpeechBlob(text, settings) {
+            return new Promise((resolve, reject) => {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.voice = settings.voice;
+                utterance.rate = settings.rate;
+                utterance.pitch = settings.pitch;
+
+                // Use Web Audio API to capture audio
+                // Note: Direct blob capture from SpeechSynthesis is not available
+                // This is a workaround using MediaRecorder
+
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const dest = audioContext.createMediaStreamDestination();
+                const mediaRecorder = new MediaRecorder(dest.stream);
+                const chunks = [];
+
+                mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(chunks, { type: 'audio/webm' });
+                    resolve(blob);
+                };
+
+                utterance.onstart = () => {
+                    mediaRecorder.start();
+                };
+
+                utterance.onend = () => {
+                    setTimeout(() => {
+                        mediaRecorder.stop();
+                        audioContext.close();
+                    }, 100);
+                };
+
+                utterance.onerror = (err) => {
+                    reject(err);
+                };
+
+                speechSynthesis.cancel();
+                speechSynthesis.speak(utterance);
+            });
+        }
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename.replace('.mp3', '.webm'); // Browser generates webm
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadAll() {
+            let count = 0;
+
+            Object.keys(generatedAudio).forEach(category => {
+                Object.values(generatedAudio[category]).forEach(audio => {
+                    downloadBlob(audio.blob, audio.filename);
+                    count++;
+                });
+            });
+
+            if (count > 0) {
+                alert(`开始下载 ${count} 个音频文件`);
+            } else {
+                alert('请先生成音频文件');
+            }
+        }
+
+        function showStatus(category, message, type) {
+            const statusElement = document.getElementById(`${category}-status`);
+            statusElement.textContent = message;
+            statusElement.className = `status ${type}`;
+            statusElement.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

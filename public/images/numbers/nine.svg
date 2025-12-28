@@ -1,0 +1,20 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#A8E6CF" opacity="0.2"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#A8E6CF" stroke-width="4"/>
+  
+  <!-- Number 9 -->
+  <text x="100" y="140" font-family="Arial, sans-serif" font-size="120" font-weight="bold" 
+        fill="#3DDC97" text-anchor="middle">9</text>
+  
+  <!-- Nine dots for counting (3x3 grid) -->
+  <circle cx="70" cy="25" r="9" fill="#3DDC97"/>
+  <circle cx="100" cy="25" r="9" fill="#3DDC97"/>
+  <circle cx="130" cy="25" r="9" fill="#3DDC97"/>
+  <circle cx="70" cy="45" r="9" fill="#3DDC97"/>
+  <circle cx="100" cy="45" r="9" fill="#3DDC97"/>
+  <circle cx="130" cy="45" r="9" fill="#3DDC97"/>
+  <circle cx="70" cy="65" r="9" fill="#3DDC97"/>
+  <circle cx="100" cy="65" r="9" fill="#3DDC97"/>
+  <circle cx="130" cy="65" r="9" fill="#3DDC97"/>
+</svg>

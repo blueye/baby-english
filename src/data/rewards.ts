@@ -1,0 +1,307 @@
+import { BadgeConfig, StickerConfig } from '@/types'
+
+// ===== Badge Configurations =====
+
+export const BADGES: Record<string, BadgeConfig> = {
+  // Star-based badges
+  'badge-first-star': {
+    id: 'badge-first-star',
+    name: '初出茅庐',
+    description: '获得第一颗星星',
+    icon: '⭐',
+    condition: {
+      type: 'stars',
+      value: 1,
+    },
+  },
+  'badge-10-stars': {
+    id: 'badge-10-stars',
+    name: '小有成就',
+    description: '获得10颗星星',
+    icon: '🌟',
+    condition: {
+      type: 'stars',
+      value: 10,
+    },
+  },
+  'badge-25-stars': {
+    id: 'badge-25-stars',
+    name: '璀璨之星',
+    description: '获得25颗星星',
+    icon: '✨',
+    condition: {
+      type: 'stars',
+      value: 25,
+    },
+  },
+  'badge-50-stars': {
+    id: 'badge-50-stars',
+    name: '星光闪耀',
+    description: '获得50颗星星',
+    icon: '💫',
+    condition: {
+      type: 'stars',
+      value: 50,
+    },
+  },
+
+  // Consecutive days badges
+  'badge-3-days': {
+    id: 'badge-3-days',
+    name: '坚持不懈',
+    description: '连续学习3天',
+    icon: '🔥',
+    condition: {
+      type: 'consecutive',
+      value: 3,
+    },
+  },
+  'badge-7-days': {
+    id: 'badge-7-days',
+    name: '一周达人',
+    description: '连续学习7天',
+    icon: '🏆',
+    condition: {
+      type: 'consecutive',
+      value: 7,
+    },
+  },
+  'badge-30-days': {
+    id: 'badge-30-days',
+    name: '月度冠军',
+    description: '连续学习30天',
+    icon: '👑',
+    condition: {
+      type: 'consecutive',
+      value: 30,
+    },
+  },
+
+  // Theme completion badges
+  'badge-numbers-complete': {
+    id: 'badge-numbers-complete',
+    name: '数字大师',
+    description: '完成所有数字课程',
+    icon: '🔢',
+    condition: {
+      type: 'theme',
+      value: 4,
+      theme: 'Numbers',
+    },
+  },
+  'badge-colors-complete': {
+    id: 'badge-colors-complete',
+    name: '色彩专家',
+    description: '完成所有颜色课程',
+    icon: '🎨',
+    condition: {
+      type: 'theme',
+      value: 3,
+      theme: 'Colors',
+    },
+  },
+  'badge-animals-complete': {
+    id: 'badge-animals-complete',
+    name: '动物朋友',
+    description: '完成所有动物课程',
+    icon: '🐾',
+    condition: {
+      type: 'theme',
+      value: 3,
+      theme: 'Animals',
+    },
+  },
+
+  // Lesson count badges
+  'badge-5-lessons': {
+    id: 'badge-5-lessons',
+    name: '学习新手',
+    description: '完成5节课程',
+    icon: '📚',
+    condition: {
+      type: 'lessons',
+      value: 5,
+    },
+  },
+  'badge-15-lessons': {
+    id: 'badge-15-lessons',
+    name: '勤奋学生',
+    description: '完成15节课程',
+    icon: '📖',
+    condition: {
+      type: 'lessons',
+      value: 15,
+    },
+  },
+  'badge-30-lessons': {
+    id: 'badge-30-lessons',
+    name: '学霸来了',
+    description: '完成30节课程',
+    icon: '🎓',
+    condition: {
+      type: 'lessons',
+      value: 30,
+    },
+  },
+}
+
+// ===== Sticker Configurations =====
+
+export const STICKERS: Record<string, StickerConfig> = {
+  // Numbers theme stickers
+  'sticker-number-1': {
+    id: 'sticker-number-1',
+    name: '数字1-3',
+    image: '/images/stickers/numbers-1.svg',
+    theme: 'Numbers',
+    rarity: 'common',
+  },
+  'sticker-number-2': {
+    id: 'sticker-number-2',
+    name: '数字4-6',
+    image: '/images/stickers/numbers-2.svg',
+    theme: 'Numbers',
+    rarity: 'common',
+  },
+  'sticker-number-3': {
+    id: 'sticker-number-3',
+    name: '数字7-10',
+    image: '/images/stickers/numbers-3.svg',
+    theme: 'Numbers',
+    rarity: 'common',
+  },
+  'sticker-number-complete': {
+    id: 'sticker-number-complete',
+    name: '数字大师',
+    image: '/images/stickers/numbers-complete.svg',
+    theme: 'Numbers',
+    rarity: 'epic',
+  },
+
+  // Colors theme stickers
+  'sticker-colors-1': {
+    id: 'sticker-colors-1',
+    name: '基本颜色',
+    image: '/images/stickers/colors-1.svg',
+    theme: 'Colors',
+    rarity: 'common',
+  },
+  'sticker-colors-2': {
+    id: 'sticker-colors-2',
+    name: '更多颜色',
+    image: '/images/stickers/colors-2.svg',
+    theme: 'Colors',
+    rarity: 'common',
+  },
+  'sticker-colors-complete': {
+    id: 'sticker-colors-complete',
+    name: '色彩大师',
+    image: '/images/stickers/colors-complete.svg',
+    theme: 'Colors',
+    rarity: 'rare',
+  },
+
+  // Animals theme stickers (placeholder)
+  'sticker-animals-1': {
+    id: 'sticker-animals-1',
+    name: '可爱动物',
+    image: '/images/stickers/animals-1.svg',
+    theme: 'Animals',
+    rarity: 'common',
+  },
+  'sticker-animals-complete': {
+    id: 'sticker-animals-complete',
+    name: '动物大师',
+    image: '/images/stickers/animals-complete.svg',
+    theme: 'Animals',
+    rarity: 'rare',
+  },
+
+  // Special stickers
+  'sticker-perfect-score': {
+    id: 'sticker-perfect-score',
+    name: '完美无缺',
+    image: '/images/stickers/perfect.svg',
+    theme: 'Numbers',
+    rarity: 'epic',
+  },
+  'sticker-fast-learner': {
+    id: 'sticker-fast-learner',
+    name: '快速学习者',
+    image: '/images/stickers/fast.svg',
+    theme: 'Numbers',
+    rarity: 'rare',
+  },
+}
+
+// Helper function to check if user has earned a badge
+export function checkBadgeEarned(
+  badge: BadgeConfig,
+  userProfile: {
+    totalStars: number
+    consecutiveDays: number
+    lessons: Record<string, any>
+  }
+): boolean {
+  const { condition } = badge
+
+  switch (condition.type) {
+    case 'stars':
+      return userProfile.totalStars >= condition.value
+
+    case 'consecutive':
+      return userProfile.consecutiveDays >= condition.value
+
+    case 'lessons':
+      const completedCount = Object.values(userProfile.lessons).filter(
+        (lesson: any) => lesson.completed
+      ).length
+      return completedCount >= condition.value
+
+    case 'theme':
+      if (!condition.theme) return false
+      const themeCompletedCount = Object.entries(userProfile.lessons).filter(
+        ([lessonId, lesson]: [string, any]) =>
+          lessonId.includes(condition.theme!.toLowerCase()) && lesson.completed
+      ).length
+      return themeCompletedCount >= condition.value
+
+    default:
+      return false
+  }
+}
+
+// Helper function to get newly earned badges
+export function getNewlyEarnedBadges(
+  currentBadges: string[],
+  userProfile: {
+    totalStars: number
+    consecutiveDays: number
+    lessons: Record<string, any>
+  }
+): BadgeConfig[] {
+  const newBadges: BadgeConfig[] = []
+
+  Object.values(BADGES).forEach((badge) => {
+    if (!currentBadges.includes(badge.id) && checkBadgeEarned(badge, userProfile)) {
+      newBadges.push(badge)
+    }
+  })
+
+  return newBadges
+}
+
+// Helper function to get sticker by ID
+export function getStickerById(id: string): StickerConfig | null {
+  return STICKERS[id] || null
+}
+
+// Helper function to get all badges
+export function getAllBadges(): BadgeConfig[] {
+  return Object.values(BADGES)
+}
+
+// Helper function to get all stickers
+export function getAllStickers(): StickerConfig[] {
+  return Object.values(STICKERS)
+}

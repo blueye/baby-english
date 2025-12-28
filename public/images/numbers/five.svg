@@ -1,0 +1,16 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#F38181" opacity="0.1"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#F38181" stroke-width="4"/>
+  
+  <!-- Number 5 -->
+  <text x="100" y="140" font-family="Arial, sans-serif" font-size="120" font-weight="bold" 
+        fill="#F38181" text-anchor="middle">5</text>
+  
+  <!-- Five dots for counting (dice pattern) -->
+  <circle cx="65" cy="30" r="10" fill="#F38181"/>
+  <circle cx="135" cy="30" r="10" fill="#F38181"/>
+  <circle cx="100" cy="45" r="10" fill="#F38181"/>
+  <circle cx="65" cy="60" r="10" fill="#F38181"/>
+  <circle cx="135" cy="60" r="10" fill="#F38181"/>
+</svg>

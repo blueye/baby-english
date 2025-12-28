@@ -1,0 +1,17 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="90" fill="#AA96DA" opacity="0.1"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#AA96DA" stroke-width="4"/>
+  
+  <!-- Number 6 -->
+  <text x="100" y="140" font-family="Arial, sans-serif" font-size="120" font-weight="bold" 
+        fill="#AA96DA" text-anchor="middle">6</text>
+  
+  <!-- Six dots for counting (two rows of 3) -->
+  <circle cx="70" cy="30" r="10" fill="#AA96DA"/>
+  <circle cx="100" cy="30" r="10" fill="#AA96DA"/>
+  <circle cx="130" cy="30" r="10" fill="#AA96DA"/>
+  <circle cx="70" cy="55" r="10" fill="#AA96DA"/>
+  <circle cx="100" cy="55" r="10" fill="#AA96DA"/>
+  <circle cx="130" cy="55" r="10" fill="#AA96DA"/>
+</svg>
