@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动物图片预览 - 真实版</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 1.8em;
+        }
+
+        .card p {
+            margin: 0 0 20px 0;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .image-container {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .comparison {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .comparison h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            padding: 15px;
+            background: #f0f4f8;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #10b981;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🐹 动物图片预览 <span class="badge">更真实版</span></h1>
+
+    <div class="grid">
+        <div class="card">
+            <h2>🐹 仓鼠 (Hamster)</h2>
+            <p>Golden hamster - 金色仓鼠</p>
+            <div class="image-container">
+                <img src="/images/animals/hamster.svg" alt="仓鼠" width="200">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🐢 乌龟 (Turtle)</h2>
+            <p>Box turtle - 箱龟</p>
+            <div class="image-container">
+                <img src="/images/animals/turtle.svg" alt="乌龟" width="200">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🐠 金鱼 (Goldfish)</h2>
+            <p>Common goldfish - 普通金鱼</p>
+            <div class="image-container">
+                <img src="/images/animals/goldfish.svg" alt="金鱼" width="200">
+            </div>
+        </div>
+    </div>
+
+    <div class="comparison">
+        <h2>✨ 新设计特点</h2>
+        <div class="features">
+            <div class="feature-item">
+                <strong>🐹 仓鼠改进</strong>
+                更圆润的身体比例，金棕色渐变皮毛，真实的脸颊囊，细长的胡须，粉色鼻子和肉垫
+            </div>
+            <div class="feature-item">
+                <strong>🐢 乌龟改进</strong>
+                真实的龟壳纹理（盾片），橄榄绿色调，侧面的眼睛位置，爬行动物的皮肤质感，清晰的爪子
+            </div>
+            <div class="feature-item">
+                <strong>🎨 色彩真实</strong>
+                使用自然色调的渐变，模拟真实动物的毛发和皮肤质感
+            </div>
+            <div class="feature-item">
+                <strong>📐 比例准确</strong>
+                参考真实动物的身体比例，头部、身体、四肢的大小更接近实际
+            </div>
+            <div class="feature-item">
+                <strong>👁️ 细节增强</strong>
+                眼睛高光、皮肤纹理、爪子细节、阴影效果，增加立体感
+            </div>
+            <div class="feature-item">
+                <strong>😊 儿童友好</strong>
+                保持可爱风格，避免过于写实，适合3-6岁儿童认知
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
