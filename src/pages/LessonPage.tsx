@@ -8,6 +8,7 @@ import ListenTap from '@/components/interactions/ListenTap'
 import MultipleChoice from '@/components/interactions/MultipleChoice'
 import DragMatch from '@/components/interactions/DragMatch'
 import VoiceRepeat from '@/components/interactions/VoiceRepeat'
+import AnimalIdentification from '@/components/interactions/AnimalIdentification'
 import Button from '@/components/ui/Button'
 import ProgressBar from '@/components/ui/ProgressBar'
 import Modal from '@/components/ui/Modal'
@@ -169,6 +170,13 @@ const LessonPage: React.FC = () => {
 
                     {currentStage.type === 'voice-repeat' && (
                         <VoiceRepeat
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'animal-identification' && (
+                        <AnimalIdentification
                             stage={currentStage}
                             onComplete={handleStageComplete}
                         />

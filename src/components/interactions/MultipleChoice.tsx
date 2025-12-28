@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
+import { shuffleArray } from '@/utils/array'
 
 interface MultipleChoiceProps {
     stage: LessonStage
@@ -13,16 +14,19 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
     const [selectedId, setSelectedId] = useState<string | null>(null)
     const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null)
     const [showHint, setShowHint] = useState(false)
+    const [shuffledOptions, setShuffledOptions] = useState<typeof stage.options>([]);
 
     const options = stage.options || []
     const correctOption = options.find((opt) => opt.correct)
 
-    // Reset state when stage changes
+    // Reset state when stage changes and shuffle options
     useEffect(() => {
         setAttempts(0)
         setSelectedId(null)
         setFeedback(null)
         setShowHint(false)
+        // Shuffle options for randomization
+        setShuffledOptions(shuffleArray(options))
     }, [stage.id])
 
     const handleOptionClick = (optionId: string) => {
@@ -93,7 +97,7 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
 
             {/* Options */}
             <div className="grid grid-cols-1 gap-4 max-w-2xl w-full">
-                {options.map((option) => {
+                {shuffledOptions.map((option) => {
                     const isSelected = selectedId === option.id
                     const isCorrectAnswer = option.correct && showHint
 

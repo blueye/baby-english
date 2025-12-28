@@ -19,6 +19,7 @@ export type StageType =
   | 'multiple-choice'
   | 'drag-match'
   | 'voice-repeat'
+  | 'animal-identification' // New: Show image, answer with audio sentences
 
 export interface LessonOption {
   id: string

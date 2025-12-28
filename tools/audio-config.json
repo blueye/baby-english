@@ -183,6 +183,93 @@
                 "text": "yellow",
                 "path": "/audio/s1/colors/say-yellow.mp3"
             }
+        ],
+        "animals": [
+            {
+                "filename": "hamster-intro.mp3",
+                "text": "Hamster",
+                "path": "/audio/s1/animals/hamster-intro.mp3"
+            },
+            {
+                "filename": "turtle-intro.mp3",
+                "text": "Turtle",
+                "path": "/audio/s1/animals/turtle-intro.mp3"
+            },
+            {
+                "filename": "goldfish-intro.mp3",
+                "text": "Goldfish",
+                "path": "/audio/s1/animals/goldfish-intro.mp3"
+            },
+            {
+                "filename": "what-is-this-animal.mp3",
+                "text": "What's this animal?",
+                "path": "/audio/s1/animals/what-is-this-animal.mp3"
+            },
+            {
+                "filename": "find-the-hamster.mp3",
+                "text": "Find the hamster",
+                "path": "/audio/s1/animals/find-the-hamster.mp3"
+            },
+            {
+                "filename": "find-the-turtle.mp3",
+                "text": "Find the turtle",
+                "path": "/audio/s1/animals/find-the-turtle.mp3"
+            },
+            {
+                "filename": "find-the-goldfish.mp3",
+                "text": "Find the goldfish",
+                "path": "/audio/s1/animals/find-the-goldfish.mp3"
+            },
+            {
+                "filename": "its-a-hamster.mp3",
+                "text": "It's a hamster",
+                "path": "/audio/s1/animals/its-a-hamster.mp3"
+            },
+            {
+                "filename": "its-a-turtle.mp3",
+                "text": "It's a turtle",
+                "path": "/audio/s1/animals/its-a-turtle.mp3"
+            },
+            {
+                "filename": "its-a-goldfish.mp3",
+                "text": "It's a goldfish",
+                "path": "/audio/s1/animals/its-a-goldfish.mp3"
+            },
+            {
+                "filename": "lesson1-intro.mp3",
+                "text": "Let's learn about animals! Hamster, turtle, goldfish",
+                "path": "/audio/s1/animals/lesson1-intro.mp3"
+            },
+            {
+                "filename": "lesson1-voice-prompt.mp3",
+                "text": "Now repeat after me. Hamster, turtle, goldfish",
+                "path": "/audio/s1/animals/lesson1-voice-prompt.mp3"
+            },
+            {
+                "filename": "lesson2-intro.mp3",
+                "text": "Let's practice the animals we learned!",
+                "path": "/audio/s1/animals/lesson2-intro.mp3"
+            },
+            {
+                "filename": "lesson2-drag-prompt.mp3",
+                "text": "Drag the words to match the animals",
+                "path": "/audio/s1/animals/lesson2-drag-prompt.mp3"
+            },
+            {
+                "filename": "lesson3-intro.mp3",
+                "text": "Great job! Let's review all the animals",
+                "path": "/audio/s1/animals/lesson3-intro.mp3"
+            },
+            {
+                "filename": "lesson3-voice-prompt.mp3",
+                "text": "Say the animal names out loud",
+                "path": "/audio/s1/animals/lesson3-voice-prompt.mp3"
+            },
+            {
+                "filename": "which-is-turtle.mp3",
+                "text": "Which one is the turtle?",
+                "path": "/audio/s1/animals/which-is-turtle.mp3"
+            }
         ]
     }
 }

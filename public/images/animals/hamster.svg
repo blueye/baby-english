@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Cute hamster illustration -->
+  <g id="hamster">
+    <!-- Body -->
+    <ellipse cx="100" cy="120" rx="55" ry="50" fill="#f4a460" stroke="#d2691e" stroke-width="2"/>
+    
+    <!-- Head -->
+    <circle cx="100" cy="70" r="40" fill="#f4a460" stroke="#d2691e" stroke-width="2"/>
+    
+    <!-- Ears -->
+    <ellipse cx="75" cy="45" rx="15" ry="20" fill="#f4a460" stroke="#d2691e" stroke-width="2"/>
+    <ellipse cx="125" cy="45" rx="15" ry="20" fill="#f4a460" stroke="#d2691e" stroke-width="2"/>
+    <ellipse cx="75" cy="48" rx="8" ry="12" fill="#ffb6c1"/>
+    <ellipse cx="125" cy="48" rx="8" ry="12" fill="#ffb6c1"/>
+    
+    <!-- Eyes -->
+    <circle cx="85" cy="65" r="6" fill="#000"/>
+    <circle cx="115" cy="65" r="6" fill="#000"/>
+    <circle cx="87" cy="63" r="2" fill="#fff"/>
+    <circle cx="117" cy="63" r="2" fill="#fff"/>
+    
+    <!-- Nose -->
+    <ellipse cx="100" cy="80" rx="4" ry="3" fill="#ff69b4"/>
+    
+    <!-- Mouth -->
+    <path d="M 100 80 Q 95 85 90 82" stroke="#d2691e" stroke-width="1.5" fill="none"/>
+    <path d="M 100 80 Q 105 85 110 82" stroke="#d2691e" stroke-width="1.5" fill="none"/>
+    
+    <!-- Cheeks (pouches) -->
+    <ellipse cx="65" cy="75" rx="18" ry="15" fill="#ffb88c" opacity="0.8"/>
+    <ellipse cx="135" cy="75" rx="18" ry="15" fill="#ffb88c" opacity="0.8"/>
+    
+    <!-- Front paws -->
+    <ellipse cx="75" cy="145" rx="12" ry="18" fill="#f4a460" stroke="#d2691e" stroke-width="2"/>
+    <ellipse cx="125" cy="145" rx="12" ry="18" fill="#f4a460" stroke="#d2691e" stroke-width="2"/>
+    
+    <!-- Whiskers -->
+    <line x1="65" y1="75" x2="35" y2="70" stroke="#000" stroke-width="1"/>
+    <line x1="65" y1="78" x2="35" y2="80" stroke="#000" stroke-width="1"/>
+    <line x1="135" y1="75" x2="165" y2="70" stroke="#000" stroke-width="1"/>
+    <line x1="135" y1="78" x2="165" y2="80" stroke="#000" stroke-width="1"/>
+  </g>
+</svg>

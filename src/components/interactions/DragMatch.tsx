@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion, PanInfo } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
+import { shuffleArray } from '@/utils/array'
 
 interface DragMatchProps {
     stage: LessonStage
@@ -42,9 +43,8 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
             }))
         setDropZones(zones)
 
-        // Shuffle drag items
-        const items = [...options].sort(() => Math.random() - 0.5)
-        setDragItems(items)
+        // Shuffle drag items using shared utility
+        setDragItems(shuffleArray(options))
     }, [stage.id])
 
     const handleDragEnd = (

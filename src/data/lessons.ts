@@ -707,6 +707,538 @@ const s1ColorsLesson3: LessonConfig = {
   },
 }
 
+// S1 Animals Lesson 1 - Hamster, Turtle, Goldfish Introduction
+const s1AnimalsLesson1: LessonConfig = {
+  id: 's1-animals-1',
+  level: 'S1',
+  theme: 'Animals',
+  title: '小动物 1',
+  description: '学习动物: hamster (仓鼠), turtle (乌龟), goldfish (金鱼)',
+  targetWords: ['hamster', 'turtle', 'goldfish'],
+  order: 1,
+  stages: [
+    // Stage 1: Listen and learn - Hamster
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '点击 hamster (仓鼠)',
+      promptAudio: '/audio/s1/animals/find-the-hamster.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hamster',
+          text: 'Hamster',
+          image: '/images/animals/hamster.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'turtle',
+          text: 'Turtle',
+          image: '/images/animals/turtle.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'goldfish',
+          text: 'Goldfish',
+          image: '/images/animals/goldfish.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! Hamster!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen and learn - Turtle
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '点击 turtle (乌龟)',
+      promptAudio: '/audio/s1/animals/find-the-turtle.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hamster',
+          text: 'Hamster',
+          image: '/images/animals/hamster.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'turtle',
+          text: 'Turtle',
+          image: '/images/animals/turtle.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'goldfish',
+          text: 'Goldfish',
+          image: '/images/animals/goldfish.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! Turtle!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: NEW INTERACTION - Animal Identification with full sentences
+    {
+      id: 'stage-3',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/hamster.svg', // Show hamster image
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hamster',
+          text: "It's a hamster",
+          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'turtle',
+          text: "It's a turtle",
+          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'goldfish',
+          text: "It's a goldfish",
+          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s a hamster!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '听听其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Animal Identification - Turtle
+    {
+      id: 'stage-4',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/turtle.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hamster',
+          text: "It's a hamster",
+          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'turtle',
+          text: "It's a turtle",
+          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'goldfish',
+          text: "It's a goldfish",
+          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s a turtle!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '听听其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 5: Animal Identification - Goldfish
+    {
+      id: 'stage-5',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/goldfish.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'goldfish',
+          text: "It's a goldfish",
+          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'turtle',
+          text: "It's a turtle",
+          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'hamster',
+          text: "It's a hamster",
+          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s a goldfish!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '听听其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 6: Voice repeat (optional)
+    {
+      id: 'stage-6',
+      type: 'voice-repeat',
+      prompt: '跟读: Hamster, Turtle, Goldfish',
+      promptAudio: '/audio/s1/animals/lesson1-voice-prompt.mp3',
+      targetWords: ['hamster', 'turtle', 'goldfish'],
+      feedback: {
+        correct: {
+          message: '发音很棒!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '很好! 继续加油!',
+          audioUrl: '/audio/feedback/good-try.mp3',
+        },
+      },
+      required: false,
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 30,
+    stickers: ['sticker-animals-1'],
+  },
+}
+
+// S1 Animals Lesson 2 - Review and Practice
+const s1AnimalsLesson2: LessonConfig = {
+  id: 's1-animals-2',
+  level: 'S1',
+  theme: 'Animals',
+  title: '小动物 2',
+  description: '复习巩固: hamster, turtle, goldfish',
+  targetWords: ['hamster', 'turtle', 'goldfish'],
+  order: 2,
+  stages: [
+    // Stage 1: Multiple animal identifications
+    {
+      id: 'stage-1',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/goldfish.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hamster',
+          text: "It's a hamster",
+          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'goldfish',
+          text: "It's a goldfish",
+          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'turtle',
+          text: "It's a turtle",
+          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再听一听!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    {
+      id: 'stage-2',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/hamster.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'turtle',
+          text: "It's a turtle",
+          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'hamster',
+          text: "It's a hamster",
+          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'goldfish',
+          text: "It's a goldfish",
+          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再听一听!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Drag and match
+    {
+      id: 'stage-3',
+      type: 'drag-match',
+      prompt: '把单词拖到对应的动物图片上',
+      promptAudio: '/audio/s1/animals/lesson2-drag-prompt.mp3',
+      options: [
+        {
+          id: 'drag-1',
+          value: 'hamster',
+          text: 'Hamster',
+          image: '/images/animals/hamster.svg',
+          correct: true,
+        },
+        {
+          id: 'drag-2',
+          value: 'turtle',
+          text: 'Turtle',
+          image: '/images/animals/turtle.svg',
+          correct: true,
+        },
+        {
+          id: 'drag-3',
+          value: 'goldfish',
+          text: 'Goldfish',
+          image: '/images/animals/goldfish.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '完美匹配!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '试试其他位置!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 30,
+    stickers: ['sticker-animals-2'],
+  },
+}
+
+// S1 Animals Lesson 3 - Advanced Practice
+const s1AnimalsLesson3: LessonConfig = {
+  id: 's1-animals-3',
+  level: 'S1',
+  theme: 'Animals',
+  title: '小动物 3',
+  description: '综合练习: hamster, turtle, goldfish',
+  targetWords: ['hamster', 'turtle', 'goldfish'],
+  order: 3,
+  stages: [
+    // Multiple choice with all three animals
+    {
+      id: 'stage-1',
+      type: 'multiple-choice',
+      prompt: '哪个是 turtle?',
+      promptAudio: '/audio/s1/animals/which-is-turtle.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hamster',
+          text: 'Hamster',
+          image: '/images/animals/hamster.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'turtle',
+          text: 'Turtle',
+          image: '/images/animals/turtle.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'goldfish',
+          text: 'Goldfish',
+          image: '/images/animals/goldfish.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再想想!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    {
+      id: 'stage-2',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/turtle.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'goldfish',
+          text: "It's a goldfish",
+          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'turtle',
+          text: "It's a turtle",
+          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'hamster',
+          text: "It's a hamster",
+          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '完美!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '听听看!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Voice repeat
+    {
+      id: 'stage-3',
+      type: 'voice-repeat',
+      prompt: '大声说出你看到的动物',
+      promptAudio: '/audio/s1/animals/lesson3-voice-prompt.mp3',
+      targetWords: ['hamster', 'turtle', 'goldfish'],
+      feedback: {
+        correct: {
+          message: '太棒了!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '继续努力!',
+          audioUrl: '/audio/feedback/good-try.mp3',
+        },
+      },
+      required: false,
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 35,
+    stickers: ['sticker-animals-complete'],
+  },
+}
+
 // Lesson database (expand as needed)
 const LESSONS: Record<string, LessonConfig> = {
   's1-numbers-1': s1NumbersLesson1,
@@ -716,6 +1248,9 @@ const LESSONS: Record<string, LessonConfig> = {
   's1-colors-1': s1ColorsLesson1,
   's1-colors-2': s1ColorsLesson2,
   's1-colors-3': s1ColorsLesson3,
+  's1-animals-1': s1AnimalsLesson1,
+  's1-animals-2': s1AnimalsLesson2,
+  's1-animals-3': s1AnimalsLesson3,
 }
 
 export function getLessonById(id: string): LessonConfig | null {
