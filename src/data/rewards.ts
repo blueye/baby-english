@@ -243,6 +243,11 @@ export function checkBadgeEarned(
     lessons: Record<string, any>
   }
 ): boolean {
+  if (!badge || !badge.condition) {
+    console.warn('[Rewards] Invalid badge configuration:', badge)
+    return false
+  }
+
   const { condition } = badge
 
   switch (condition.type) {

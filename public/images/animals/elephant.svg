@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Realistic Elephant - Improved -->
+  <g transform="translate(50, 50) scale(0.8)">
+    <!-- Back Legs (Darker) -->
+    <path d="M140,320 L140,440 L190,440 L190,320" fill="#777" stroke="#555" stroke-width="4"/>
+    <path d="M330,320 L330,440 L380,440 L380,320" fill="#777" stroke="#555" stroke-width="4"/>
+    
+    <!-- Body -->
+    <path d="M100,200 Q150,120 250,120 Q350,120 400,200 Q420,300 380,380 L120,380 Q80,300 100,200 Z" fill="#999" stroke="#666" stroke-width="4"/>
+    
+    <!-- Front Legs -->
+    <path d="M160,360 L160,460 L210,460 L210,360" fill="#999" stroke="#666" stroke-width="4"/>
+    <path d="M300,360 L300,460 L350,460 L350,360" fill="#999" stroke="#666" stroke-width="4"/>
+    
+    <!-- Head -->
+    <circle cx="150" cy="180" r="90" fill="#999" stroke="#666" stroke-width="4"/>
+    
+    <!-- Big Ear -->
+    <path d="M150,120 Q280,20 300,180 Q280,320 180,280" fill="#999" stroke="#666" stroke-width="4"/>
+    
+    <!-- Trunk -->
+    <path d="M90,220 Q40,250 50,350 Q60,380 80,360" fill="none" stroke="#999" stroke-width="30" stroke-linecap="round"/>
+    
+    <!-- Tusks -->
+    <path d="M100,240 Q120,280 150,260" fill="#eee" stroke="#ccc" stroke-width="3"/>
+    
+    <!-- Eye -->
+    <circle cx="130" cy="160" r="6" fill="black"/>
+    <circle cx="132" cy="158" r="2" fill="white"/>
+  </g>
+</svg>

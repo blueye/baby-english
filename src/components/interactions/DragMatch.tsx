@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { motion, PanInfo } from 'framer-motion'
-import { LessonStage } from '@/types'
+import { LessonStage, LessonOption } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
 import { shuffleArray } from '@/utils/array'
 
@@ -19,109 +19,229 @@ interface DropZone {
 const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
     const [attempts, setAttempts] = useState(0)
     const [dropZones, setDropZones] = useState<DropZone[]>([])
-    const [dragItems, setDragItems] = useState<typeof stage.options>([])
+    const [dragItems, setDragItems] = useState<LessonOption[]>([])
     const [feedback, setFeedback] = useState<Record<string, 'correct' | 'incorrect'>>({})
     const [completedCount, setCompletedCount] = useState(0)
+    const [successMessage, setSuccessMessage] = useState<string>('')
 
     const options = stage.options || []
 
     // Initialize drop zones and drag items
     useEffect(() => {
+        console.log('[DragMatch] Initializing stage:', stage.id)
+        console.log('[DragMatch] Options:', options)
+
         // Reset state
         setAttempts(0)
         setFeedback({})
         setCompletedCount(0)
 
-        // Create drop zones from correct options
+        // Create drop zones from correct options with zone- prefix
         const zones = options
             .filter(opt => opt.correct)
             .map(opt => ({
-                id: opt.id,
+                id: `zone-${opt.id}`,  // Prefix to distinguish from drag items
                 image: opt.image || '',
                 value: opt.value,
                 matched: false,
             }))
         setDropZones(zones)
 
-        // Shuffle drag items using shared utility
-        setDragItems(shuffleArray(options))
-    }, [stage.id])
+        // Shuffle drag items using shared utility - keep original IDs for drag items
+        const shuffled = shuffleArray(options)
+        setDragItems(shuffled)
+
+        console.log('[DragMatch] Drop zones:', zones)
+        console.log('[DragMatch] Shuffled drag items:', shuffled)
+    }, [stage.id, options.length])
 
     const handleDragEnd = (
         dragItemId: string,
         info: PanInfo,
-        dragElement: HTMLElement
+        event: MouseEvent | TouchEvent | PointerEvent
     ) => {
-        const dragRect = dragElement.getBoundingClientRect()
-        const dragCenter = {
-            x: dragRect.left + dragRect.width / 2,
-            y: dragRect.top + dragRect.height / 2,
+        // Calculate viewport coordinates correctly from the event
+        let clientX = 0
+        let clientY = 0
+
+        if ('changedTouches' in event) {
+            const touchEvent = event as TouchEvent
+            if (touchEvent.changedTouches.length > 0) {
+                clientX = touchEvent.changedTouches[0].clientX
+                clientY = touchEvent.changedTouches[0].clientY
+            }
+        } else {
+            const mouseEvent = event as MouseEvent
+            clientX = mouseEvent.clientX
+            clientY = mouseEvent.clientY
         }
 
-        // Find which drop zone (if any) the item was dropped on
-        const dropZoneElements = document.querySelectorAll('[data-drop-zone]')
-        let matchedZone: DropZone | null = null
+        // Get the element at the drop position using viewport coordinates
+        const dropPoint = { x: clientX, y: clientY }
 
-        dropZoneElements.forEach((element) => {
-            const rect = element.getBoundingClientRect()
-            // Add 20px padding for forgiveness (child-friendly)
-            const padding = 20
-            if (
-                dragCenter.x >= rect.left - padding &&
-                dragCenter.x <= rect.right + padding &&
-                dragCenter.y >= rect.top - padding &&
-                dragCenter.y <= rect.bottom + padding
-            ) {
-                const zoneId = element.getAttribute('data-drop-zone-id')
-                matchedZone = dropZones.find((z) => z.id === zoneId) || null
+        // Use elementsFromPoint to find the drop zone even if something is covering it
+        const elementsAtPoint = document.elementsFromPoint(dropPoint.x, dropPoint.y)
+
+        // Walk through elements to find a drop zone
+        let matchedZone: DropZone | undefined
+
+        for (const element of elementsAtPoint) {
+            // Check the element itself and its parents up to a certain depth
+            let currentElement: Element | null = element
+            let depth = 0
+            const maxDepth = 5
+
+            while (currentElement && depth < maxDepth) {
+                const zoneId = currentElement.getAttribute('data-drop-zone-id')
+                if (zoneId) {
+                    matchedZone = dropZones.find((z) => z.id === zoneId)
+                    console.log(`[DragMatch] Found drop zone in stack: ${zoneId}`, matchedZone)
+                    break
+                }
+                currentElement = currentElement.parentElement
+                depth++
             }
+            if (matchedZone) break
+        }
+
+        // If no zone found using elementsFromPoint, fall back to distance-based detection
+        if (!matchedZone) {
+            console.log('[DragMatch] No zone found via elementFromPoint, trying distance-based detection')
+            const dropZoneElements = document.querySelectorAll('[data-drop-zone]')
+            let closestDistance = Infinity
+            let closestZone: DropZone | undefined
+
+            for (const element of Array.from(dropZoneElements)) {
+                const rect = element.getBoundingClientRect()
+                const zoneId = element.getAttribute('data-drop-zone-id')
+                const zone = dropZones.find((z) => z.id === zoneId)
+
+                if (!zone || zone.matched) continue
+
+                // Check if point is inside the rectangle with generous padding
+                const padding = 40 // 40px padding for child-friendly touch
+                const isInside =
+                    dropPoint.x >= rect.left - padding &&
+                    dropPoint.x <= rect.right + padding &&
+                    dropPoint.y >= rect.top - padding &&
+                    dropPoint.y <= rect.bottom + padding
+
+                if (isInside) {
+                    // Calculate distance to center for tiebreaking
+                    const centerX = rect.left + rect.width / 2
+                    const centerY = rect.top + rect.height / 2
+                    const distance = Math.sqrt(
+                        Math.pow(dropPoint.x - centerX, 2) +
+                        Math.pow(dropPoint.y - centerY, 2)
+                    )
+
+                    console.log(`[DragMatch] Zone ${zoneId} is within bounds, distance: ${distance}px`)
+
+                    if (distance < closestDistance) {
+                        closestDistance = distance
+                        closestZone = zone
+                    }
+                }
+            }
+
+            matchedZone = closestZone
+            if (matchedZone) {
+                console.log(`[DragMatch] Found zone via distance detection: ${matchedZone.id} (distance: ${closestDistance}px)`)
+            }
+        }
+
+        console.log('[DragMatch] Final matched zone:', matchedZone)
+
+        // Check if we have a valid, unmatched zone
+        if (!matchedZone) {
+            console.log('[DragMatch] No zone matched - resetting position')
+            return
+        }
+
+        if (matchedZone.matched) {
+            console.log('[DragMatch] Zone already matched - resetting position')
+            return
+        }
+
+        // At this point matchedZone is definitely not null and not matched
+        const targetZone: DropZone = matchedZone
+        const dragItem = dragItems.find((item) => item.id === dragItemId)
+
+        console.log('[DragMatch] Drag item details:', dragItem)
+        console.log('[DragMatch] Target zone details:', targetZone)
+
+        if (!dragItem) {
+            console.log('[DragMatch] ✗ Drag item not found with id:', dragItemId)
+            return
+        }
+
+        const newAttempts = attempts + 1
+        setAttempts(newAttempts)
+
+        // Check if correct match (case-insensitive)
+        const isCorrect = dragItem.value.toLowerCase() === targetZone.value.toLowerCase()
+
+        console.log('[DragMatch] Checking match:', {
+            dragItemId: dragItem.id,
+            dragItemValue: dragItem.value,
+            targetZoneId: targetZone.id,
+            targetZoneValue: targetZone.value,
+            isCorrect,
+            attempts: newAttempts
         })
 
-        if (matchedZone && !matchedZone.matched) {
-            const dragItem = dragItems.find((item) => item.id === dragItemId)
-            if (!dragItem) return
-
-            const newAttempts = attempts + 1
-            setAttempts(newAttempts)
-
-            // Check if correct match
-            const isCorrect = dragItem.value === matchedZone.value
-
-            if (isCorrect) {
-                // Correct match!
-                setFeedback((prev) => ({ ...prev, [dragItemId]: 'correct' }))
-                setDropZones((prev) =>
-                    prev.map((zone) =>
-                        zone.id === matchedZone.id ? { ...zone, matched: true } : zone
-                    )
+        if (isCorrect) {
+            // Correct match!
+            console.log('[DragMatch] ✓ Correct match!')
+            setFeedback((prev) => ({ ...prev, [dragItemId]: 'correct' }))
+            setDropZones((prev) =>
+                prev.map((zone) =>
+                    zone.id === targetZone.id ? { ...zone, matched: true } : zone
                 )
-                setCompletedCount((prev) => prev + 1)
+            )
+
+            // Show success message
+            setSuccessMessage(stage.feedback?.correct?.message || '完美匹配!')
+            setTimeout(() => setSuccessMessage(''), 2000)
+
+            // Play success sound if available
+            if (stage.feedback?.correct?.audioUrl) {
+                const audio = new Audio(stage.feedback.correct.audioUrl)
+                audio.play().catch(e => console.log('[DragMatch] Audio play failed:', e))
+            }
+
+            setCompletedCount((prev) => {
+                const newCount = prev + 1
+                console.log('[DragMatch] Completed count:', newCount, '/', dropZones.length)
 
                 // Check if all matched
-                if (completedCount + 1 >= dropZones.length) {
+                if (newCount >= dropZones.length) {
                     setTimeout(() => {
                         onComplete(true, newAttempts)
                     }, 1000)
                 }
-            } else {
-                // Incorrect match
-                setFeedback((prev) => ({ ...prev, [dragItemId]: 'incorrect' }))
 
-                // Reset feedback after animation
+                return newCount
+            })
+        } else {
+            // Incorrect match - show feedback and allow retry
+            console.log('[DragMatch] ✗ Incorrect match - will reset position')
+            setFeedback((prev) => ({ ...prev, [dragItemId]: 'incorrect' }))
+
+            // Reset feedback after animation to allow new attempt
+            setTimeout(() => {
+                setFeedback((prev) => {
+                    const newFeedback = { ...prev }
+                    delete newFeedback[dragItemId]
+                    return newFeedback
+                })
+            }, 1000)
+
+            // Auto-pass after too many errors
+            if (newAttempts >= 8) {
                 setTimeout(() => {
-                    setFeedback((prev) => {
-                        const newFeedback = { ...prev }
-                        delete newFeedback[dragItemId]
-                        return newFeedback
-                    })
-                }, 1000)
-
-                // Auto-pass after too many errors
-                if (newAttempts >= 8) {
-                    setTimeout(() => {
-                        onComplete(false, newAttempts)
-                    }, 1500)
-                }
+                    onComplete(false, newAttempts)
+                }, 1500)
             }
         }
     }
@@ -159,7 +279,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
                                 data-drop-zone-id={zone.id}
                                 className={`
                   relative rounded-3xl border-4 p-6 min-h-[150px]
-                  flex items-center justify-center
+                  flex flex-col items-center justify-center
                   transition-all duration-300
                   ${zone.matched
                                         ? 'border-success bg-green-50'
@@ -192,7 +312,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
                     <div className="space-y-6">
                         <h3 className="text-2xl font-bold text-center mb-4">单词卡片</h3>
                         <div className="space-y-4">
-                            {dragItems.map((item) => {
+                            {dragItems?.map((item) => {
                                 const itemFeedback = feedback[item.id]
                                 const matched = isItemMatched(item.id)
 
@@ -204,28 +324,31 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
                                 return (
                                     <motion.div
                                         key={item.id}
+                                        id={item.id}
                                         drag
-                                        dragElastic={0.1}
-                                        dragConstraints={{ left: -400, right: 400, top: -300, bottom: 300 }}
-                                        onDragEnd={(event, info) => {
-                                            const element = event.currentTarget as HTMLElement
-                                            handleDragEnd(item.id, info, element)
-                                        }}
+                                        dragElastic={0.2}
+                                        dragMomentum={false}
+                                        dragSnapToOrigin={true}
                                         whileDrag={{ scale: 1.1, cursor: 'grabbing', zIndex: 50 }}
                                         animate={
                                             itemFeedback === 'incorrect'
-                                                ? { x: [0, -20, 20, -20, 20, 0], transition: { duration: 0.5 } }
+                                                ? { x: [0, -20, 20, -20, 20, 0], y: 0, transition: { duration: 0.5 } }
                                                 : { x: 0, y: 0 }
                                         }
+                                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                                         className={`
-                      rounded-3xl border-4 p-6 min-h-[100px]
+                      relative rounded-2xl border-4 px-6 py-4 min-h-[80px]
                       flex items-center justify-center
                       cursor-grab bg-white shadow-lg
                       transition-all duration-300
-                      ${itemFeedback === 'incorrect' ? 'border-error' : 'border-primary'}
+                      touch-none
+                      ${itemFeedback === 'incorrect' ? 'border-red-500 bg-red-50' : 'border-blue-500 bg-blue-50'}
                     `}
+                                        onDragEnd={(event, info) => {
+                                            handleDragEnd(item.id, info, event)
+                                        }}
                                     >
-                                        <div className="text-2xl font-bold select-none">
+                                        <div className="text-xl font-bold select-none pointer-events-none">
                                             {item.text || item.value}
                                         </div>
                                     </motion.div>
@@ -244,6 +367,18 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
             >
                 已完成: {completedCount} / {dropZones.length}
             </motion.div>
+
+            {/* Success message */}
+            {successMessage && (
+                <motion.div
+                    className="mt-4 text-2xl font-bold text-green-600"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                >
+                    ✓ {successMessage}
+                </motion.div>
+            )}
 
             {/* Attempts counter */}
             <div className="mt-2 text-sm text-gray-500">

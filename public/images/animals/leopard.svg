@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Realistic Leopard - Improved Connection -->
+  <g transform="translate(50, 100) scale(0.8)">
+    <!-- Tail -->
+    <path d="M350,220 Q460,180 460,120" fill="none" stroke="#DAA520" stroke-width="18" stroke-linecap="round"/>
+    
+    <!-- Back Legs (Darker) -->
+    <path d="M190,320 L190,440" fill="none" stroke="#B8860B" stroke-width="28" stroke-linecap="round"/>
+    <path d="M320,320 L320,440" fill="none" stroke="#B8860B" stroke-width="28" stroke-linecap="round"/>
+    
+    <!-- Body -->
+    <path d="M100,200 Q150,150 250,150 Q350,150 350,250 Q350,360 250,360 L150,360 Q100,360 100,200 Z" fill="#DAA520" stroke="#8B4513" stroke-width="4"/>
+    
+    <!-- Front Legs -->
+    <path d="M160,340 L160,460" fill="none" stroke="#DAA520" stroke-width="28" stroke-linecap="round"/>
+    <path d="M290,340 L290,460" fill="none" stroke="#DAA520" stroke-width="28" stroke-linecap="round"/>
+    
+    <!-- Spots -->
+    <circle cx="180" cy="200" r="6" fill="#8B4513"/>
+    <circle cx="220" cy="180" r="7" fill="#8B4513"/>
+    <circle cx="260" cy="220" r="6" fill="#8B4513"/>
+    <circle cx="300" cy="190" r="8" fill="#8B4513"/>
+    <circle cx="200" cy="250" r="7" fill="#8B4513"/>
+    <circle cx="280" cy="280" r="6" fill="#8B4513"/>
+    <circle cx="240" cy="300" r="5" fill="#8B4513"/>
+    
+    <!-- Head -->
+    <circle cx="100" cy="180" r="55" fill="#DAA520" stroke="#8B4513" stroke-width="4"/>
+    
+    <!-- Ears -->
+    <path d="M55,145 L65,125 L85,135" fill="#DAA520" stroke="#8B4513" stroke-width="3"/>
+    <path d="M115,135 L135,125 L145,145" fill="#DAA520" stroke="#8B4513" stroke-width="3"/>
+    
+    <!-- Eyes -->
+    <circle cx="85" cy="170" r="5" fill="#00FF00"/>
+    <circle cx="115" cy="170" r="5" fill="#00FF00"/>
+    
+    <!-- Nose -->
+    <path d="M95,190 L105,190 L100,200 Z" fill="pink"/>
+    
+    <!-- Whiskers -->
+    <path d="M70,190 L30,185 M70,195 L30,195 M70,200 L30,205" stroke="black" stroke-width="1"/>
+    <path d="M130,190 L170,185 M130,195 L170,195 M130,200 L170,205" stroke="black" stroke-width="1"/>
+  </g>
+</svg>

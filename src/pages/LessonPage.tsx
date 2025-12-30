@@ -26,13 +26,18 @@ const LessonPage: React.FC = () => {
 
     // Load lesson data
     useEffect(() => {
+        console.log('[LessonPage] Loading lesson:', lessonId)
+        
         if (lessonId) {
             const lessonData = getLessonById(lessonId)
+            console.log('[LessonPage] Lesson data:', lessonData ? { id: lessonData.id, title: lessonData.title, stages: lessonData.stages.length } : 'NOT FOUND')
+            
             if (lessonData) {
                 setLesson(lessonData)
                 startLesson(lessonId)
             } else {
                 // Lesson not found, redirect back
+                console.error('[LessonPage] Lesson not found, redirecting to map')
                 navigate('/map')
             }
         }

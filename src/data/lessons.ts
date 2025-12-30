@@ -225,7 +225,7 @@ const s1NumbersLesson2: LessonConfig = {
       id: 'stage-3',
       type: 'voice-repeat',
       prompt: '跟我读：Six',
-      promptAudio: '/audio/s1/numbers/prompt-six.mp3',
+      promptAudio: '/audio/s1/numbers/say-six.mp3',
       targetWords: ['six'],
       feedback: {
         correct: { message: '发音很棒!' },
@@ -276,6 +276,13 @@ const s1NumbersLesson3: LessonConfig = {
           value: 'NINE',
           text: '9 - Nine',
           image: '/images/numbers/nine.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-4',
+          value: 'TEN',
+          text: '10 - Ten',
+          image: '/images/numbers/ten.svg',
           correct: true,
         },
       ],
@@ -513,9 +520,43 @@ const s1ColorsLesson1: LessonConfig = {
     },
     {
       id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击黄色 (Yellow)',
+      promptAudio: '/audio/s1/colors/prompt-yellow.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'RED',
+          text: 'Red',
+          image: '/images/colors/red.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'BLUE',
+          text: 'Blue',
+          image: '/images/colors/blue.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'YELLOW',
+          text: 'Yellow',
+          image: '/images/colors/yellow.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: { message: '正确！这是黄色！' },
+        incorrect: { message: '再试试！' },
+      },
+      hints: { after: 2, type: 'highlight' },
+    },
+    {
+      id: 'stage-4',
       type: 'voice-repeat',
       prompt: '跟我读：Yellow',
-      promptAudio: '/audio/s1/colors/prompt-yellow.mp3',
+      promptAudio: '/audio/s1/colors/say-yellow.mp3',
       targetWords: ['yellow'],
       feedback: {
         correct: { message: '发音很棒!' },
@@ -531,21 +572,21 @@ const s1ColorsLesson1: LessonConfig = {
   },
 }
 
-// S1 Colors Lesson 2: More Colors (Green, Orange, Purple)
+// S1 Colors Lesson 2: More Colors (Green, Orange, Purple, Brown)
 const s1ColorsLesson2: LessonConfig = {
   id: 's1-colors-2',
   level: 'S1',
   theme: 'Colors',
   title: '更多颜色',
-  description: '学习绿色、橙色、紫色',
-  targetWords: ['green', 'orange', 'purple'],
+  description: '学习绿色、橙色、紫色、棕色',
+  targetWords: ['green', 'orange', 'purple', 'brown'],
   order: 2,
   stages: [
     {
       id: 'stage-1',
-      type: 'drag-match',
-      prompt: '把颜色单词拖到对应的图片',
-      promptAudio: '/audio/s1/colors/prompt-drag-colors.mp3',
+      type: 'listen-tap',
+      prompt: '点击绿色 (Green)',
+      promptAudio: '/audio/s1/colors/prompt-green.mp3',
       options: [
         {
           id: 'opt-1',
@@ -559,20 +600,21 @@ const s1ColorsLesson2: LessonConfig = {
           value: 'ORANGE',
           text: 'Orange',
           image: '/images/colors/orange.svg',
-          correct: true,
+          correct: false,
         },
         {
           id: 'opt-3',
           value: 'PURPLE',
           text: 'Purple',
           image: '/images/colors/purple.svg',
-          correct: true,
+          correct: false,
         },
       ],
       feedback: {
-        correct: { message: '匹配正确！' },
-        incorrect: { message: '试试看！' },
+        correct: { message: '正确！这是绿色！' },
+        incorrect: { message: '再试试！' },
       },
+      hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-2',
@@ -608,10 +650,78 @@ const s1ColorsLesson2: LessonConfig = {
       },
       hints: { after: 2, type: 'highlight' },
     },
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击紫色 (Purple)',
+      promptAudio: '/audio/s1/colors/prompt-purple.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'GREEN',
+          text: 'Green',
+          image: '/images/colors/green.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'PURPLE',
+          text: 'Purple',
+          image: '/images/colors/purple.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'BROWN',
+          text: 'Brown',
+          image: '/images/colors/brown.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: { message: '太棒了！这是紫色！' },
+        incorrect: { message: '再试试！' },
+      },
+      hints: { after: 2, type: 'highlight' },
+    },
+    {
+      id: 'stage-4',
+      type: 'multiple-choice',
+      prompt: '找出棕色 (Brown)',
+      promptAudio: '/audio/s1/colors/prompt-brown.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'ORANGE',
+          text: 'Orange - 橙色',
+          image: '/images/colors/orange.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'BROWN',
+          text: 'Brown - 棕色',
+          image: '/images/colors/brown.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'BLACK',
+          text: 'Black - 黑色',
+          image: '/images/colors/black.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: { message: '正确！', audioUrl: '/audio/feedback/correct.mp3' },
+        incorrect: { message: '想想看！', audioUrl: '/audio/feedback/try-again.mp3' },
+      },
+      hints: { after: 2, type: 'highlight' },
+    },
   ],
   reward: {
     stars: 3,
-    coins: 35,
+    coins: 40,
     stickers: ['sticker-colors-2'],
   },
 }
@@ -690,9 +800,9 @@ const s1ColorsLesson3: LessonConfig = {
     {
       id: 'stage-3',
       type: 'voice-repeat',
-      prompt: '跟我读颜色：Red, Blue, Green',
-      promptAudio: '/audio/s1/colors/review-colors.mp3',
-      targetWords: ['red', 'blue', 'green'],
+      prompt: '跟我读：Red',
+      promptAudio: '/audio/s1/colors/say-red.mp3',
+      targetWords: ['red'],
       feedback: {
         correct: { message: '读得真棒!' },
         incorrect: { message: '继续练习!' },
@@ -1239,6 +1349,446 @@ const s1AnimalsLesson3: LessonConfig = {
   },
 }
 
+// S1 Animals Lesson 4 - Hippo, Elephant, Monkey, Leopard Introduction
+const s1AnimalsLesson4: LessonConfig = {
+  id: 's1-animals-4',
+  level: 'S1',
+  theme: 'Animals',
+  title: '小动物 4',
+  description: '学习动物: hippo (河马), elephant (大象), monkey (猴子), leopard (豹子)',
+  targetWords: ['hippo', 'elephant', 'monkey', 'leopard'],
+  order: 4,
+  stages: [
+    // Stage 1: Listen and learn - Hippo
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '点击 hippo (河马)',
+      promptAudio: '/audio/s1/animals/find-the-hippo.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hippo',
+          text: 'Hippo',
+          image: '/images/animals/hippo.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'elephant',
+          text: 'Elephant',
+          image: '/images/animals/elephant.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'monkey',
+          text: 'Monkey',
+          image: '/images/animals/monkey.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! Hippo!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen and learn - Elephant
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '点击 elephant (大象)',
+      promptAudio: '/audio/s1/animals/find-the-elephant.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hippo',
+          text: 'Hippo',
+          image: '/images/animals/hippo.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'elephant',
+          text: 'Elephant',
+          image: '/images/animals/elephant.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'leopard',
+          text: 'Leopard',
+          image: '/images/animals/leopard.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! Elephant!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Listen and learn - Monkey
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击 monkey (猴子)',
+      promptAudio: '/audio/s1/animals/find-the-monkey.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'monkey',
+          text: 'Monkey',
+          image: '/images/animals/monkey.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'leopard',
+          text: 'Leopard',
+          image: '/images/animals/leopard.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'hippo',
+          text: 'Hippo',
+          image: '/images/animals/hippo.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! Monkey!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Listen and learn - Leopard
+    {
+      id: 'stage-4',
+      type: 'listen-tap',
+      prompt: '点击 leopard (豹子)',
+      promptAudio: '/audio/s1/animals/find-the-leopard.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'leopard',
+          text: 'Leopard',
+          image: '/images/animals/leopard.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'monkey',
+          text: 'Monkey',
+          image: '/images/animals/monkey.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'elephant',
+          text: 'Elephant',
+          image: '/images/animals/elephant.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! Leopard!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 5: Animal Identification - Hippo
+    {
+      id: 'stage-5',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/hippo.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hippo',
+          text: "It's a hippo",
+          audioUrl: '/audio/s1/animals/its-a-hippo.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'elephant',
+          text: "It's an elephant",
+          audioUrl: '/audio/s1/animals/its-an-elephant.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'monkey',
+          text: "It's a monkey",
+          audioUrl: '/audio/s1/animals/its-a-monkey.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s a hippo!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '听听其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 6: Animal Identification - Elephant
+    {
+      id: 'stage-6',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/elephant.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hippo',
+          text: "It's a hippo",
+          audioUrl: '/audio/s1/animals/its-a-hippo.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'elephant',
+          text: "It's an elephant",
+          audioUrl: '/audio/s1/animals/its-an-elephant.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'leopard',
+          text: "It's a leopard",
+          audioUrl: '/audio/s1/animals/its-a-leopard.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s an elephant!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '听听其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 7: Animal Identification - Monkey
+    {
+      id: 'stage-7',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/monkey.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'monkey',
+          text: "It's a monkey",
+          audioUrl: '/audio/s1/animals/its-a-monkey.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'leopard',
+          text: "It's a leopard",
+          audioUrl: '/audio/s1/animals/its-a-leopard.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'hippo',
+          text: "It's a hippo",
+          audioUrl: '/audio/s1/animals/its-a-hippo.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s a monkey!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '听听其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 8: Animal Identification - Leopard
+    {
+      id: 'stage-8',
+      type: 'animal-identification',
+      prompt: "What's this animal?",
+      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
+      promptImage: '/images/animals/leopard.svg',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'leopard',
+          text: "It's a leopard",
+          audioUrl: '/audio/s1/animals/its-a-leopard.mp3',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'monkey',
+          text: "It's a monkey",
+          audioUrl: '/audio/s1/animals/its-a-monkey.mp3',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'elephant',
+          text: "It's an elephant",
+          audioUrl: '/audio/s1/animals/its-an-elephant.mp3',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s a leopard!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '听听其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 9: Drag and Match - All four animals
+    {
+      id: 'stage-9',
+      type: 'drag-match',
+      prompt: '把单词拖到对应的动物图片',
+      promptAudio: '/audio/s1/animals/drag-animals-prompt.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'hippo',
+          text: 'Hippo',
+          image: '/images/animals/hippo.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'elephant',
+          text: 'Elephant',
+          image: '/images/animals/elephant.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'monkey',
+          text: 'Monkey',
+          image: '/images/animals/monkey.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-4',
+          value: 'leopard',
+          text: 'Leopard',
+          image: '/images/animals/leopard.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: { 
+          message: '匹配正确!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: { 
+          message: '试试看!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+    },
+    // Stage 10: Voice repeat (optional)
+    {
+      id: 'stage-10',
+      type: 'voice-repeat',
+      prompt: '跟读: Hippo, Elephant, Monkey, Leopard',
+      promptAudio: '/audio/s1/animals/lesson4-voice-prompt.mp3',
+      targetWords: ['hippo', 'elephant', 'monkey', 'leopard'],
+      feedback: {
+        correct: {
+          message: '太棒了!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '继续努力!',
+          audioUrl: '/audio/feedback/good-try.mp3',
+        },
+      },
+      required: false,
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 40,
+    stickers: ['sticker-animals-wild'],
+  },
+}
+
 // Lesson database (expand as needed)
 const LESSONS: Record<string, LessonConfig> = {
   's1-numbers-1': s1NumbersLesson1,
@@ -1251,10 +1801,15 @@ const LESSONS: Record<string, LessonConfig> = {
   's1-animals-1': s1AnimalsLesson1,
   's1-animals-2': s1AnimalsLesson2,
   's1-animals-3': s1AnimalsLesson3,
+  's1-animals-4': s1AnimalsLesson4,
 }
 
 export function getLessonById(id: string): LessonConfig | null {
-  return LESSONS[id] || null
+  console.log('[Lessons] getLessonById called with:', id)
+  const lesson = LESSONS[id] || null
+  console.log('[Lessons] Found lesson:', lesson ? lesson.id : 'NOT FOUND')
+  console.log('[Lessons] Available lesson IDs:', Object.keys(LESSONS))
+  return lesson
 }
 
 export function getAllLessons(): LessonConfig[] {
@@ -1262,7 +1817,14 @@ export function getAllLessons(): LessonConfig[] {
 }
 
 export function getLessonsByTheme(theme: string): LessonConfig[] {
-  return Object.values(LESSONS)
+  const allLessons = Object.values(LESSONS)
+  console.log('[Lessons] All available lessons:', allLessons.map(l => l.id))
+  console.log('[Lessons] Filtering by theme:', theme)
+  
+  const filtered = allLessons
     .filter(lesson => lesson.theme.toLowerCase() === theme.toLowerCase())
     .sort((a, b) => a.order - b.order)
+  
+  console.log('[Lessons] Filtered lessons:', filtered.map(l => ({ id: l.id, order: l.order, title: l.title })))
+  return filtered
 }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Realistic Monkey -->
+  <g transform="translate(100, 50) scale(0.8)">
+    <!-- Tail -->
+    <path d="M150,350 Q50,400 50,300 Q50,200 100,250" fill="none" stroke="#8B4513" stroke-width="15" stroke-linecap="round"/>
+    <!-- Body -->
+    <ellipse cx="200" cy="300" rx="60" ry="80" fill="#8B4513" stroke="#5A2D0C" stroke-width="4"/>
+    <!-- Head -->
+    <circle cx="200" cy="200" r="50" fill="#8B4513" stroke="#5A2D0C" stroke-width="4"/>
+    <!-- Face -->
+    <path d="M170,180 Q200,160 230,180 Q240,210 200,230 Q160,210 170,180 Z" fill="#DEB887" stroke="#5A2D0C" stroke-width="2"/>
+    <!-- Ears -->
+    <circle cx="150" cy="200" r="15" fill="#8B4513" stroke="#5A2D0C" stroke-width="3"/>
+    <circle cx="250" cy="200" r="15" fill="#8B4513" stroke="#5A2D0C" stroke-width="3"/>
+    <!-- Eyes -->
+    <circle cx="185" cy="190" r="4" fill="black"/>
+    <circle cx="215" cy="190" r="4" fill="black"/>
+    <!-- Mouth -->
+    <path d="M190,215 Q200,225 210,215" fill="none" stroke="black" stroke-width="2"/>
+    <!-- Arms -->
+    <path d="M160,260 L100,300" fill="none" stroke="#8B4513" stroke-width="12" stroke-linecap="round"/>
+    <path d="M240,260 L300,220" fill="none" stroke="#8B4513" stroke-width="12" stroke-linecap="round"/>
+    <!-- Legs -->
+    <path d="M180,360 L160,420" fill="none" stroke="#8B4513" stroke-width="12" stroke-linecap="round"/>
+    <path d="M220,360 L240,420" fill="none" stroke="#8B4513" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

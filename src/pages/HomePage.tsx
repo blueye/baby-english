@@ -10,11 +10,16 @@ const HomePage: React.FC = () => {
     const { profile, initializeUser, updateConsecutiveDays } = useUserStore()
 
     useEffect(() => {
+        console.log('[HomePage] Component mounted')
+        console.log('[HomePage] Profile:', profile)
+        
         // Initialize user if not exists
         if (!profile) {
+            console.log('[HomePage] Initializing new user')
             initializeUser('小宝贝')
         } else {
             // Update consecutive days
+            console.log('[HomePage] Updating consecutive days')
             updateConsecutiveDays()
         }
     }, [])

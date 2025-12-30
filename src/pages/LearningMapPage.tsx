@@ -9,7 +9,7 @@ import { useUserStore } from '@/stores/userStore'
 const S1_THEMES = [
     { id: 'numbers', name: '数字', icon: '🔢', lessons: 4 },
     { id: 'colors', name: '颜色', icon: '🎨', lessons: 3 },
-    { id: 'animals', name: '动物', icon: '🐱', lessons: 3 },
+    { id: 'animals', name: '动物', icon: '🐱', lessons: 4 },
     { id: 'farm', name: '农场', icon: '🚜', lessons: 3 },
     { id: 'fruits', name: '水果', icon: '🍎', lessons: 3 },
     { id: 'social', name: '社交', icon: '👋', lessons: 3 },
@@ -20,8 +20,32 @@ const LearningMapPage: React.FC = () => {
     const { profile } = useUserStore()
 
     const handleThemeClick = (themeId: string) => {
-        // Navigate to first lesson of theme
-        navigate(`/lesson/s1-${themeId}-1`)
+        console.log('[LearningMapPage] Theme clicked:', themeId)
+        
+        const theme = S1_THEMES.find(t => t.id === themeId)
+        if (!theme) return
+
+        // Find first incomplete lesson
+        let targetLesson = 1
+        if (profile?.lessons) {
+            console.log('[LearningMapPage] Profile lessons:', profile.lessons)
+            // Check lessons 1 to N
+            for (let i = 1; i <= theme.lessons; i++) {
+                const lessonId = `s1-${themeId}-${i}`
+                console.log('[LearningMapPage] Checking lesson:', lessonId, 'completed:', profile.lessons[lessonId]?.completed)
+                if (!profile.lessons[lessonId]?.completed) {
+                    targetLesson = i
+                    break
+                }
+            }
+            // If all completed (loop finished without finding incomplete), targetLesson remains 1 (review)
+            // Or we could set it to the last lesson? 
+            // If I finished all 4, and I click, maybe I want to play lesson 1 again.
+        }
+
+        const finalLessonId = `s1-${themeId}-${targetLesson}`
+        console.log('[LearningMapPage] Navigating to lesson:', finalLessonId)
+        navigate(`/lesson/${finalLessonId}`)
     }
 
     return (

@@ -110,6 +110,21 @@
                 "filename": "say-three.mp3",
                 "text": "three",
                 "path": "/audio/s1/numbers/say-three.mp3"
+            },
+            {
+                "filename": "say-four.mp3",
+                "text": "four",
+                "path": "/audio/s1/numbers/say-four.mp3"
+            },
+            {
+                "filename": "say-five.mp3",
+                "text": "five",
+                "path": "/audio/s1/numbers/say-five.mp3"
+            },
+            {
+                "filename": "say-six.mp3",
+                "text": "six",
+                "path": "/audio/s1/numbers/say-six.mp3"
             }
         ],
         "colors": [
@@ -159,6 +174,11 @@
                 "path": "/audio/s1/colors/prompt-white.mp3"
             },
             {
+                "filename": "prompt-brown.mp3",
+                "text": "Click on the brown color",
+                "path": "/audio/s1/colors/prompt-brown.mp3"
+            },
+            {
                 "filename": "prompt-drag-colors.mp3",
                 "text": "Match the colors. Red, blue, yellow",
                 "path": "/audio/s1/colors/prompt-drag-colors.mp3"
@@ -182,6 +202,26 @@
                 "filename": "say-yellow.mp3",
                 "text": "yellow",
                 "path": "/audio/s1/colors/say-yellow.mp3"
+            },
+            {
+                "filename": "say-green.mp3",
+                "text": "green",
+                "path": "/audio/s1/colors/say-green.mp3"
+            },
+            {
+                "filename": "say-orange.mp3",
+                "text": "orange",
+                "path": "/audio/s1/colors/say-orange.mp3"
+            },
+            {
+                "filename": "say-purple.mp3",
+                "text": "purple",
+                "path": "/audio/s1/colors/say-purple.mp3"
+            },
+            {
+                "filename": "say-brown.mp3",
+                "text": "brown",
+                "path": "/audio/s1/colors/say-brown.mp3"
             }
         ],
         "animals": [
@@ -269,6 +309,56 @@
                 "filename": "which-is-turtle.mp3",
                 "text": "Which one is the turtle?",
                 "path": "/audio/s1/animals/which-is-turtle.mp3"
+            },
+            {
+                "filename": "find-the-hippo.mp3",
+                "text": "Click on the hippo",
+                "path": "/audio/s1/animals/find-the-hippo.mp3"
+            },
+            {
+                "filename": "find-the-elephant.mp3",
+                "text": "Click on the elephant",
+                "path": "/audio/s1/animals/find-the-elephant.mp3"
+            },
+            {
+                "filename": "find-the-monkey.mp3",
+                "text": "Click on the monkey",
+                "path": "/audio/s1/animals/find-the-monkey.mp3"
+            },
+            {
+                "filename": "find-the-leopard.mp3",
+                "text": "Click on the leopard",
+                "path": "/audio/s1/animals/find-the-leopard.mp3"
+            },
+            {
+                "filename": "its-a-hippo.mp3",
+                "text": "It's a hippo",
+                "path": "/audio/s1/animals/its-a-hippo.mp3"
+            },
+            {
+                "filename": "its-an-elephant.mp3",
+                "text": "It's an elephant",
+                "path": "/audio/s1/animals/its-an-elephant.mp3"
+            },
+            {
+                "filename": "its-a-monkey.mp3",
+                "text": "It's a monkey",
+                "path": "/audio/s1/animals/its-a-monkey.mp3"
+            },
+            {
+                "filename": "its-a-leopard.mp3",
+                "text": "It's a leopard",
+                "path": "/audio/s1/animals/its-a-leopard.mp3"
+            },
+            {
+                "filename": "drag-animals-prompt.mp3",
+                "text": "Drag the words to match the animal pictures",
+                "path": "/audio/s1/animals/drag-animals-prompt.mp3"
+            },
+            {
+                "filename": "lesson4-voice-prompt.mp3",
+                "text": "Repeat after me: Hippo, Elephant, Monkey, Leopard",
+                "path": "/audio/s1/animals/lesson4-voice-prompt.mp3"
             }
         ]
     }

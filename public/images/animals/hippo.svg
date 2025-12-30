@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Realistic Hippo - Improved Connection -->
+  <g transform="translate(50, 100) scale(0.8)">
+    <!-- Back Legs (Darker) -->
+    <path d="M130,300 L130,410 L170,410 L170,300" fill="#666" stroke="#555" stroke-width="4"/>
+    <path d="M330,300 L330,410 L370,410 L370,300" fill="#666" stroke="#555" stroke-width="4"/>
+    
+    <!-- Body (Overlapping legs) -->
+    <path d="M100,200 Q80,150 150,120 Q250,80 350,120 Q420,150 400,250 Q380,360 300,360 L200,360 Q120,360 100,200 Z" fill="#7a7a7a" stroke="#555" stroke-width="4"/>
+    
+    <!-- Front Legs (Same color as body) -->
+    <path d="M160,340 L160,430 L200,430 L200,340" fill="#7a7a7a" stroke="#555" stroke-width="4"/>
+    <path d="M300,340 L300,430 L340,430 L340,340" fill="#7a7a7a" stroke="#555" stroke-width="4"/>
+    
+    <!-- Head (Connected to body) -->
+    <path d="M60,210 Q50,160 110,140 Q170,120 190,190 Q200,240 160,260 Q110,280 60,210 Z" fill="#7a7a7a" stroke="#555" stroke-width="4"/>
+    
+    <!-- Snout/Mouth -->
+    <path d="M60,210 Q30,230 50,260 Q90,290 130,260" fill="#8a8a8a" stroke="#555" stroke-width="3"/>
+    
+    <!-- Ears -->
+    <ellipse cx="120" cy="140" rx="10" ry="15" fill="#7a7a7a" stroke="#555" stroke-width="3"/>
+    <ellipse cx="170" cy="130" rx="10" ry="15" fill="#7a7a7a" stroke="#555" stroke-width="3"/>
+    
+    <!-- Eye -->
+    <circle cx="140" cy="180" r="5" fill="black"/>
+    
+    <!-- Teeth -->
+    <path d="M70,250 L70,240 M100,250 L100,240" stroke="white" stroke-width="4"/>
+  </g>
+</svg>
