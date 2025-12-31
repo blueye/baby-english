@@ -111,6 +111,17 @@ export const BADGES: Record<string, BadgeConfig> = {
       theme: 'Animals',
     },
   },
+  'badge-social-complete': {
+    id: 'badge-social-complete',
+    name: '社交达人',
+    description: '完成所有社交课程',
+    icon: '👋',
+    condition: {
+      type: 'theme',
+      value: 3,
+      theme: 'Social',
+    },
+  },
 
   // Lesson count badges
   'badge-5-lessons': {
@@ -215,6 +226,29 @@ export const STICKERS: Record<string, StickerConfig> = {
     image: '/images/stickers/animals-complete.svg',
     theme: 'Animals',
     rarity: 'rare',
+  },
+
+  // Social theme stickers
+  'sticker-hello': {
+    id: 'sticker-hello',
+    name: '你好',
+    image: '/images/stickers/hello.svg',
+    theme: 'Social',
+    rarity: 'common',
+  },
+  'sticker-thank-you': {
+    id: 'sticker-thank-you',
+    name: '谢谢',
+    image: '/images/stickers/thank-you.svg',
+    theme: 'Social',
+    rarity: 'common',
+  },
+  'sticker-sorry': {
+    id: 'sticker-sorry',
+    name: '对不起',
+    image: '/images/stickers/sorry.svg',
+    theme: 'Social',
+    rarity: 'common',
   },
 
   // Special stickers

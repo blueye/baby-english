@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { motion, PanInfo } from 'framer-motion'
+import { motion, AnimatePresence, PanInfo } from 'framer-motion'
 import { LessonStage, LessonOption } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
 import { shuffleArray } from '@/utils/array'
@@ -316,48 +316,65 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
                     <div className="space-y-6">
                         <h3 className="text-2xl font-bold text-center mb-4">单词卡片</h3>
                         <div className="space-y-4">
-                            {dragItems?.map((item) => {
-                                const itemFeedback = feedback[item.id]
-                                const matched = isItemMatched(item.id)
+                            <AnimatePresence mode="popLayout">
+                                {dragItems?.map((item) => {
+                                    const itemFeedback = feedback[item.id]
+                                    const matched = isItemMatched(item.id)
 
-                                if (matched) {
-                                    // Hide matched items
-                                    return null
-                                }
+                                    if (matched) {
+                                        // Hide matched items with exit animation
+                                        return null
+                                    }
 
-                                return (
-                                    <motion.div
-                                        key={item.id}
-                                        id={item.id}
-                                        drag
-                                        dragElastic={0.2}
-                                        dragMomentum={false}
-                                        dragSnapToOrigin={true}
-                                        whileDrag={{ scale: 1.1, cursor: 'grabbing', zIndex: 50 }}
-                                        animate={
-                                            itemFeedback === 'incorrect'
-                                                ? { x: [0, -20, 20, -20, 20, 0], y: 0, transition: { duration: 0.5 } }
-                                                : { x: 0, y: 0 }
-                                        }
-                                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                                        className={`
-                      relative rounded-2xl border-4 px-6 py-4 min-h-[80px]
-                      flex items-center justify-center
-                      cursor-grab bg-white shadow-lg
-                      transition-all duration-300
-                      touch-none
-                      ${itemFeedback === 'incorrect' ? 'border-red-500 bg-red-50' : 'border-blue-500 bg-blue-50'}
-                    `}
-                                        onDragEnd={(event, info) => {
-                                            handleDragEnd(item.id, info, event)
-                                        }}
-                                    >
-                                        <div className="text-xl font-bold select-none pointer-events-none">
-                                            {item.text || item.value}
-                                        </div>
-                                    </motion.div>
-                                )
-                            })}
+                                    return (
+                                        <motion.div
+                                            key={item.id}
+                                            id={item.id}
+                                            layout
+                                            initial={{ opacity: 1, scale: 1 }}
+                                            exit={{
+                                                opacity: 0,
+                                                scale: 0.5,
+                                                y: -20,
+                                                transition: {
+                                                    duration: 0.4,
+                                                    ease: "easeOut"
+                                                }
+                                            }}
+                                            drag
+                                            dragElastic={0.2}
+                                            dragMomentum={false}
+                                            dragSnapToOrigin={true}
+                                            whileDrag={{ scale: 1.1, cursor: 'grabbing', zIndex: 50 }}
+                                            animate={
+                                                itemFeedback === 'incorrect'
+                                                    ? { x: [0, -20, 20, -20, 20, 0], y: 0, transition: { duration: 0.5 } }
+                                                    : { x: 0, y: 0, opacity: 1, scale: 1 }
+                                            }
+                                            transition={{
+                                                type: 'spring',
+                                                stiffness: 300,
+                                                damping: 30,
+                                                layout: { duration: 0.3 }
+                                            }}
+                                            className={`
+                          relative rounded-2xl border-4 px-6 py-4 min-h-[80px]
+                          flex items-center justify-center
+                          cursor-grab bg-white shadow-lg
+                          touch-none
+                          ${itemFeedback === 'incorrect' ? 'border-red-500 bg-red-50' : 'border-blue-500 bg-blue-50'}
+                        `}
+                                            onDragEnd={(event, info) => {
+                                                handleDragEnd(item.id, info, event)
+                                            }}
+                                        >
+                                            <div className="text-xl font-bold select-none pointer-events-none">
+                                                {item.text || item.value}
+                                            </div>
+                                        </motion.div>
+                                    )
+                                })}
+                            </AnimatePresence>
                         </div>
                     </div>
                 </div>

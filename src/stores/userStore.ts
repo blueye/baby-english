@@ -13,6 +13,7 @@ interface UserStore {
   addSticker: (stickerId: string) => void
   updateConsecutiveDays: () => void
   checkAndAwardBadges: () => void
+  resetProgress: () => void
 }
 
 const createDefaultProfile = (name: string): UserProfile => ({
@@ -174,6 +175,24 @@ export const useUserStore = create<UserStore>()(
                 ...state.profile.badges,
                 ...newlyEarnedBadges.map(b => b.id),
               ],
+            },
+          }
+        })
+      },
+
+      resetProgress: () => {
+        set((state) => {
+          if (!state.profile) return state
+          return {
+            profile: {
+              ...state.profile,
+              totalStars: 0,
+              totalCoins: 0,
+              badges: [],
+              stickers: [],
+              lessons: {},
+              consecutiveDays: 1,
+              lastActiveDate: new Date().toISOString(),
             },
           }
         })
