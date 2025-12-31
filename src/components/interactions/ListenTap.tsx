@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
 import { shuffleArray } from '@/utils/array'
+import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface ListenTapProps {
     stage: LessonStage
@@ -15,9 +16,13 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
     const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null)
     const [showHint, setShowHint] = useState(false)
     const [shuffledOptions, setShuffledOptions] = useState<typeof stage.options>([]);
+    const { t, language } = useTranslation()
 
     const options = stage.options || []
     const correctOption = options.find((opt) => opt.correct)
+
+    // Get localized prompt text
+    const promptText = getLocalizedText(stage.prompt, language)
 
     // Auto-play prompt audio on mount and shuffle options
     useEffect(() => {
@@ -74,8 +79,8 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
         <div className="flex flex-col items-center justify-center min-h-[600px] p-6">
             {/* Prompt */}
             <div className="mb-8 text-center">
-                {stage.prompt && (
-                    <h2 className="text-3xl font-bold mb-4">{stage.prompt}</h2>
+                {promptText && (
+                    <h2 className="text-3xl font-bold mb-4">{promptText}</h2>
                 )}
                 {stage.promptAudio && (
                     <AudioPlayer
@@ -168,16 +173,16 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
                     animate={{ opacity: 1, y: 0 }}
                 >
                     {feedback === 'correct' ? (
-                        <span className="text-success">太棒了! 🎉</span>
+                        <span className="text-success">{t('excellent')}</span>
                     ) : (
-                        <span className="text-warning">再试一次! 😊</span>
+                        <span className="text-warning">{t('tryAgain')}</span>
                     )}
                 </motion.div>
             )}
 
             {/* Attempts counter (for debugging) */}
             <div className="mt-4 text-sm text-gray-500">
-                尝试次数: {attempts}
+                {t('attempts')}: {attempts}
             </div>
         </div>
     )

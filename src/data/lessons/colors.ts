@@ -4,15 +4,15 @@ const s1ColorsLesson1: LessonConfig = {
   id: 's1-colors-1',
   level: 'S1',
   theme: 'Colors',
-  title: '基本颜色',
-  description: '学习红色、蓝色、黄色',
+  title: { en: 'Basic Colors', zh: '基本颜色' },
+  description: { en: 'Learn red, blue, yellow', zh: '学习红色、蓝色、黄色' },
   targetWords: ['red', 'blue', 'yellow'],
   order: 1,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击红色 (Red)',
+      prompt: { en: 'Tap Red', zh: '点击红色 (Red)' },
       promptAudio: '/audio/s1/colors/prompt-red.mp3',
       options: [
         {
@@ -38,15 +38,15 @@ const s1ColorsLesson1: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '正确！这是红色！' },
-        incorrect: { message: '再试试！' },
+        correct: { message: { en: 'Correct! This is red!', zh: '正确！这是红色！' } },
+        incorrect: { message: { en: 'Try again!', zh: '再试试！' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-2',
       type: 'multiple-choice',
-      prompt: '哪个是蓝色 (Blue)？',
+      prompt: { en: 'Which is Blue?', zh: '哪个是蓝色 (Blue)？' },
       promptAudio: '/audio/s1/colors/prompt-blue.mp3',
       options: [
         {
@@ -72,15 +72,15 @@ const s1ColorsLesson1: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '太棒了！' },
-        incorrect: { message: '想想看！' },
+        correct: { message: { en: 'Excellent!', zh: '太棒了！' } },
+        incorrect: { message: { en: 'Think again!', zh: '想想看！' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-3',
       type: 'listen-tap',
-      prompt: '点击黄色 (Yellow)',
+      prompt: { en: 'Tap Yellow', zh: '点击黄色 (Yellow)' },
       promptAudio: '/audio/s1/colors/prompt-yellow.mp3',
       options: [
         {
@@ -106,20 +106,20 @@ const s1ColorsLesson1: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '正确！这是黄色！' },
-        incorrect: { message: '再试试！' },
+        correct: { message: { en: 'Correct! This is yellow!', zh: '正确！这是黄色！' } },
+        incorrect: { message: { en: 'Try again!', zh: '再试试！' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-4',
       type: 'voice-repeat',
-      prompt: '跟我读：Yellow',
+      prompt: { en: 'Say: Yellow', zh: '跟我读：Yellow' },
       promptAudio: '/audio/s1/colors/say-yellow.mp3',
       targetWords: ['yellow'],
       feedback: {
-        correct: { message: '发音很棒!' },
-        incorrect: { message: '继续加油!' },
+        correct: { message: { en: 'Great pronunciation!', zh: '发音很棒!' } },
+        incorrect: { message: { en: 'Keep practicing!', zh: '继续加油!' } },
       },
       required: false,
     },
@@ -135,15 +135,15 @@ const s1ColorsLesson2: LessonConfig = {
   id: 's1-colors-2',
   level: 'S1',
   theme: 'Colors',
-  title: '更多颜色',
-  description: '学习绿色、橙色、紫色、棕色',
+  title: { en: 'More Colors', zh: '更多颜色' },
+  description: { en: 'Learn green, orange, purple, brown', zh: '学习绿色、橙色、紫色、棕色' },
   targetWords: ['green', 'orange', 'purple', 'brown'],
   order: 2,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击绿色 (Green)',
+      prompt: { en: 'Tap Green', zh: '点击绿色 (Green)' },
       promptAudio: '/audio/s1/colors/prompt-green.mp3',
       options: [
         {
@@ -169,15 +169,15 @@ const s1ColorsLesson2: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '正确！这是绿色！' },
-        incorrect: { message: '再试试！' },
+        correct: { message: { en: 'Correct! This is green!', zh: '正确！这是绿色！' } },
+        incorrect: { message: { en: 'Try again!', zh: '再试试！' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-2',
       type: 'multiple-choice',
-      prompt: '找出橙色 (Orange)',
+      prompt: { en: 'Find Orange', zh: '找出橙色 (Orange)' },
       promptAudio: '/audio/s1/colors/prompt-orange.mp3',
       options: [
         {
@@ -203,15 +203,15 @@ const s1ColorsLesson2: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '很好！' },
-        incorrect: { message: '再想想！' },
+        correct: { message: { en: 'Great!', zh: '很好！' } },
+        incorrect: { message: { en: 'Think again!', zh: '再想想！' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-3',
       type: 'listen-tap',
-      prompt: '点击紫色 (Purple)',
+      prompt: { en: 'Tap Purple', zh: '点击紫色 (Purple)' },
       promptAudio: '/audio/s1/colors/prompt-purple.mp3',
       options: [
         {
@@ -237,15 +237,15 @@ const s1ColorsLesson2: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '太棒了！这是紫色！' },
-        incorrect: { message: '再试试！' },
+        correct: { message: { en: 'Excellent! This is purple!', zh: '太棒了！这是紫色！' } },
+        incorrect: { message: { en: 'Try again!', zh: '再试试！' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-4',
       type: 'multiple-choice',
-      prompt: '找出棕色 (Brown)',
+      prompt: { en: 'Find Brown', zh: '找出棕色 (Brown)' },
       promptAudio: '/audio/s1/colors/prompt-brown.mp3',
       options: [
         {
@@ -271,8 +271,8 @@ const s1ColorsLesson2: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '正确！', audioUrl: '/audio/feedback/correct.mp3' },
-        incorrect: { message: '想想看！', audioUrl: '/audio/feedback/try-again.mp3' },
+        correct: { message: { en: 'Correct!', zh: '正确！' }, audioUrl: '/audio/feedback/correct.mp3' },
+        incorrect: { message: { en: 'Think again!', zh: '想想看！' }, audioUrl: '/audio/feedback/try-again.mp3' },
       },
       hints: { after: 2, type: 'highlight' },
     },
@@ -288,15 +288,15 @@ const s1ColorsLesson3: LessonConfig = {
   id: 's1-colors-3',
   level: 'S1',
   theme: 'Colors',
-  title: '黑白颜色',
-  description: '学习黑色和白色',
+  title: { en: 'Black and White', zh: '黑白颜色' },
+  description: { en: 'Learn black and white', zh: '学习黑色和白色' },
   targetWords: ['black', 'white'],
   order: 3,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击黑色 (Black)',
+      prompt: { en: 'Tap Black', zh: '点击黑色 (Black)' },
       promptAudio: '/audio/s1/colors/prompt-black.mp3',
       options: [
         {
@@ -315,15 +315,15 @@ const s1ColorsLesson3: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '正确！' },
-        incorrect: { message: '再试试！' },
+        correct: { message: { en: 'Correct!', zh: '正确！' } },
+        incorrect: { message: { en: 'Try again!', zh: '再试试！' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-2',
       type: 'multiple-choice',
-      prompt: '所有颜色中，哪个是白色？',
+      prompt: { en: 'Which one is white?', zh: '所有颜色中，哪个是白色？' },
       promptAudio: '/audio/s1/colors/prompt-white.mp3',
       options: [
         {
@@ -349,20 +349,20 @@ const s1ColorsLesson3: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '完美！' },
-        incorrect: { message: '再看看！' },
+        correct: { message: { en: 'Perfect!', zh: '完美！' } },
+        incorrect: { message: { en: 'Look again!', zh: '再看看！' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-3',
       type: 'voice-repeat',
-      prompt: '跟我读：Red',
+      prompt: { en: 'Say: Red', zh: '跟我读：Red' },
       promptAudio: '/audio/s1/colors/say-red.mp3',
       targetWords: ['red'],
       feedback: {
-        correct: { message: '读得真棒!' },
-        incorrect: { message: '继续练习!' },
+        correct: { message: { en: 'Great pronunciation!', zh: '读得真棒!' } },
+        incorrect: { message: { en: 'Keep practicing!', zh: '继续练习!' } },
       },
       required: false,
     },

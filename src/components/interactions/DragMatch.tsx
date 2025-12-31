@@ -3,6 +3,7 @@ import { motion, AnimatePresence, PanInfo } from 'framer-motion'
 import { LessonStage, LessonOption } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
 import { shuffleArray } from '@/utils/array'
+import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface DragMatchProps {
     stage: LessonStage
@@ -24,8 +25,12 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
     const [completedCount, setCompletedCount] = useState(0)
     const [successMessage, setSuccessMessage] = useState<string>('')
     const isCompletedRef = useRef(false)
+    const { t, language } = useTranslation()
 
     const options = stage.options || []
+
+    // Get localized prompt text
+    const promptText = getLocalizedText(stage.prompt, language)
 
     // Initialize drop zones and drag items
     useEffect(() => {
@@ -203,7 +208,8 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
             )
 
             // Show success message
-            setSuccessMessage(stage.feedback?.correct?.message || '完美匹配!')
+            const message = stage.feedback?.correct?.message
+            setSuccessMessage(message ? getLocalizedText(message, language) : t('perfectMatch'))
             setTimeout(() => setSuccessMessage(''), 2000)
 
             // Play success sound if available
@@ -258,8 +264,8 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
         <div className="flex flex-col items-center justify-center min-h-[600px] p-6">
             {/* Prompt */}
             <div className="mb-8 text-center">
-                {stage.prompt && (
-                    <h2 className="text-3xl font-bold mb-4">{stage.prompt}</h2>
+                {promptText && (
+                    <h2 className="text-3xl font-bold mb-4">{promptText}</h2>
                 )}
                 {stage.promptAudio && (
                     <AudioPlayer
@@ -275,7 +281,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
                 <div className="grid grid-cols-2 gap-12">
                     {/* Drop Zones (Images) */}
                     <div className="space-y-6">
-                        <h3 className="text-2xl font-bold text-center mb-4">图片</h3>
+                        <h3 className="text-2xl font-bold text-center mb-4">{t('images')}</h3>
                         {dropZones.map((zone) => (
                             <div
                                 key={zone.id}
@@ -314,7 +320,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
 
                     {/* Drag Items (Words) */}
                     <div className="space-y-6">
-                        <h3 className="text-2xl font-bold text-center mb-4">单词卡片</h3>
+                        <h3 className="text-2xl font-bold text-center mb-4">{t('wordCards')}</h3>
                         <div className="space-y-4">
                             <AnimatePresence mode="popLayout">
                                 {dragItems?.map((item) => {
@@ -386,7 +392,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
             >
-                已完成: {completedCount} / {dropZones.length}
+                {t('completedCount')}: {completedCount} / {dropZones.length}
             </motion.div>
 
             {/* Success message */}
@@ -403,7 +409,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
 
             {/* Attempts counter */}
             <div className="mt-2 text-sm text-gray-500">
-                尝试次数: {attempts}
+                {t('attempts')}: {attempts}
             </div>
         </div>
     )

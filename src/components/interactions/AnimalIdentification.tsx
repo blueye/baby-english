@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
 import { shuffleArray } from '@/utils/array'
+import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface AnimalIdentificationProps {
     stage: LessonStage
@@ -31,6 +32,10 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
     const [showHint, setShowHint] = useState(false)
     const [playingAudioId, setPlayingAudioId] = useState<string | null>(null)
     const [shuffledOptions, setShuffledOptions] = useState<typeof stage.options>([]);
+    const { t, language } = useTranslation()
+
+    // Get localized prompt text
+    const promptText = getLocalizedText(stage.prompt, language)
 
     const options = stage.options || []
 
@@ -99,7 +104,7 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
         <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 p-6">
             {/* Question prompt with audio */}
             <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold text-gray-800 mb-4">{stage.prompt}</h2>
+                <h2 className="text-3xl font-bold text-gray-800 mb-4">{promptText}</h2>
                 {stage.promptAudio && (
                     <AudioPlayer
                         audioUrl={stage.promptAudio}
@@ -233,8 +238,8 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
                             }`}
                     >
                         {feedback === 'correct'
-                            ? stage.feedback.correct.message
-                            : stage.feedback.incorrect.message}
+                            ? getLocalizedText(stage.feedback.correct.message, language)
+                            : getLocalizedText(stage.feedback.incorrect.message, language)}
                     </p>
 
                     {/* Play feedback audio */}
@@ -262,7 +267,7 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
                     animate={{ opacity: 1 }}
                     className="mt-4 text-center text-orange-600 font-medium"
                 >
-                    💡 看看闪烁的选项!
+                    {t('checkFlashingOption')}
                 </motion.div>
             )}
         </div>

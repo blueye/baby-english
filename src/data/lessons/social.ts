@@ -4,15 +4,15 @@ const s1SocialLesson1: LessonConfig = {
   id: 's1-social-1',
   level: 'S1',
   theme: 'Social',
-  title: '你好与再见',
-  description: '学习打招呼 Hello 和 Goodbye',
+  title: { en: 'Hello and Goodbye', zh: '你好与再见' },
+  description: { en: 'Learn greetings Hello and Goodbye', zh: '学习打招呼 Hello 和 Goodbye' },
   targetWords: ['hello', 'goodbye'],
   order: 1,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 Hello',
+      prompt: { en: 'Tap Hello', zh: '点击 Hello' },
       promptAudio: '/audio/s1/social/prompt-hello.mp3',
       options: [
         {
@@ -32,11 +32,11 @@ const s1SocialLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '你好!',
+          message: { en: 'Hello!', zh: '你好!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -44,7 +44,7 @@ const s1SocialLesson1: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击 Goodbye',
+      prompt: { en: 'Tap Goodbye', zh: '点击 Goodbye' },
       promptAudio: '/audio/s1/social/prompt-goodbye.mp3',
       options: [
         {
@@ -64,11 +64,11 @@ const s1SocialLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '再见!',
+          message: { en: 'Goodbye!', zh: '再见!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -76,7 +76,7 @@ const s1SocialLesson1: LessonConfig = {
     {
       id: 'stage-3',
       type: 'multiple-choice',
-      prompt: '哪个是 Hello?',
+      prompt: { en: 'Which is Hello?', zh: '哪个是 Hello?' },
       promptAudio: '/audio/s1/social/prompt-which-hello.mp3',
       options: [
         {
@@ -96,11 +96,11 @@ const s1SocialLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -108,7 +108,7 @@ const s1SocialLesson1: LessonConfig = {
     {
       id: 'stage-4',
       type: 'drag-match',
-      prompt: '拖拽单词到正确的图片',
+      prompt: { en: 'Drag words to the correct pictures', zh: '拖拽单词到正确的图片' },
       promptAudio: '/audio/s1/social/prompt-match.mp3',
       options: [
         {
@@ -128,11 +128,11 @@ const s1SocialLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '匹配成功!',
+          message: { en: 'Matched!', zh: '匹配成功!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -140,7 +140,7 @@ const s1SocialLesson1: LessonConfig = {
     {
       id: 'stage-5',
       type: 'voice-repeat',
-      prompt: '跟我读: Hello',
+      prompt: { en: 'Say: Hello', zh: '跟我读: Hello' },
       promptAudio: '/audio/s1/social/prompt-say-hello.mp3',
       options: [
         {
@@ -153,11 +153,11 @@ const s1SocialLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '发音很标准!',
+          message: { en: 'Great pronunciation!', zh: '发音很标准!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -174,15 +174,15 @@ const s1SocialLesson2: LessonConfig = {
   id: 's1-social-2',
   level: 'S1',
   theme: 'Social',
-  title: '礼貌用语',
-  description: '学习 Please 和 Thank you',
+  title: { en: 'Polite Words', zh: '礼貌用语' },
+  description: { en: 'Learn Please and Thank you', zh: '学习 Please 和 Thank you' },
   targetWords: ['please', 'thank you'],
   order: 2,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 Please',
+      prompt: { en: 'Tap Please', zh: '点击 Please' },
       promptAudio: '/audio/s1/social/prompt-please.mp3',
       options: [
         {
@@ -202,11 +202,11 @@ const s1SocialLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '请!',
+          message: { en: 'Please!', zh: '请!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -214,7 +214,7 @@ const s1SocialLesson2: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击 Thank you',
+      prompt: { en: 'Tap Thank you', zh: '点击 Thank you' },
       promptAudio: '/audio/s1/social/prompt-thank-you.mp3',
       options: [
         {
@@ -234,11 +234,11 @@ const s1SocialLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '谢谢!',
+          message: { en: 'Thank you!', zh: '谢谢!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -246,7 +246,7 @@ const s1SocialLesson2: LessonConfig = {
     {
       id: 'stage-3',
       type: 'multiple-choice',
-      prompt: '哪个是 Thank you?',
+      prompt: { en: 'Which is Thank you?', zh: '哪个是 Thank you?' },
       promptAudio: '/audio/s1/social/prompt-which-thank-you.mp3',
       options: [
         {
@@ -266,11 +266,11 @@ const s1SocialLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -278,7 +278,7 @@ const s1SocialLesson2: LessonConfig = {
     {
       id: 'stage-4',
       type: 'drag-match',
-      prompt: '拖拽单词到正确的图片',
+      prompt: { en: 'Drag words to the correct pictures', zh: '拖拽单词到正确的图片' },
       promptAudio: '/audio/s1/social/prompt-match.mp3',
       options: [
         {
@@ -298,11 +298,11 @@ const s1SocialLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '匹配成功!',
+          message: { en: 'Matched!', zh: '匹配成功!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -310,7 +310,7 @@ const s1SocialLesson2: LessonConfig = {
     {
       id: 'stage-5',
       type: 'voice-repeat',
-      prompt: '跟我读: Thank you',
+      prompt: { en: 'Say: Thank you', zh: '跟我读: Thank you' },
       promptAudio: '/audio/s1/social/prompt-say-thank-you.mp3',
       options: [
         {
@@ -323,11 +323,11 @@ const s1SocialLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '发音很标准!',
+          message: { en: 'Great pronunciation!', zh: '发音很标准!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -344,15 +344,15 @@ const s1SocialLesson3: LessonConfig = {
   id: 's1-social-3',
   level: 'S1',
   theme: 'Social',
-  title: '表达歉意',
-  description: '学习 Sorry',
+  title: { en: 'Saying Sorry', zh: '表达歉意' },
+  description: { en: 'Learn Sorry', zh: '学习 Sorry' },
   targetWords: ['sorry'],
   order: 3,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 Sorry',
+      prompt: { en: 'Tap Sorry', zh: '点击 Sorry' },
       promptAudio: '/audio/s1/social/prompt-sorry.mp3',
       options: [
         {
@@ -379,11 +379,11 @@ const s1SocialLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '对不起!',
+          message: { en: 'Sorry!', zh: '对不起!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -391,7 +391,7 @@ const s1SocialLesson3: LessonConfig = {
     {
       id: 'stage-2',
       type: 'multiple-choice',
-      prompt: '哪个是 Sorry?',
+      prompt: { en: 'Which is Sorry?', zh: '哪个是 Sorry?' },
       promptAudio: '/audio/s1/social/prompt-which-sorry.mp3',
       options: [
         {
@@ -411,11 +411,11 @@ const s1SocialLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -423,7 +423,7 @@ const s1SocialLesson3: LessonConfig = {
     {
       id: 'stage-3',
       type: 'drag-match',
-      prompt: '拖拽单词到正确的图片',
+      prompt: { en: 'Drag words to the correct pictures', zh: '拖拽单词到正确的图片' },
       promptAudio: '/audio/s1/social/prompt-match.mp3',
       options: [
         {
@@ -450,11 +450,11 @@ const s1SocialLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '匹配成功!',
+          message: { en: 'Matched!', zh: '匹配成功!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -462,7 +462,7 @@ const s1SocialLesson3: LessonConfig = {
     {
       id: 'stage-4',
       type: 'voice-repeat',
-      prompt: '跟我读: Sorry',
+      prompt: { en: 'Say: Sorry', zh: '跟我读: Sorry' },
       promptAudio: '/audio/s1/social/prompt-say-sorry.mp3',
       options: [
         {
@@ -475,11 +475,11 @@ const s1SocialLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '发音很标准!',
+          message: { en: 'Great pronunciation!', zh: '发音很标准!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },

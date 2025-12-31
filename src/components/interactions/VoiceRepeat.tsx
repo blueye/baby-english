@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
 import Button from '@/components/ui/Button'
+import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface VoiceRepeatProps {
     stage: LessonStage
@@ -15,6 +16,10 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
     const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null)
     const [attempts, setAttempts] = useState(0)
     const [permissionDenied, setPermissionDenied] = useState(false)
+    const { t, language } = useTranslation()
+
+    // Get localized prompt text
+    const promptText = getLocalizedText(stage.prompt, language)
 
     const recognitionRef = useRef<any>(null)
 
@@ -89,7 +94,7 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
 
     const startListening = () => {
         if (!recognitionRef.current) {
-            alert('您的浏览器不支持语音识别功能')
+            alert(t('browserNotSupported'))
             return
         }
 
@@ -115,16 +120,16 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
             <div className="flex flex-col items-center justify-center min-h-[600px] p-6">
                 <div className="text-center max-w-2xl">
                     <div className="text-8xl mb-6">🎤</div>
-                    <h2 className="text-3xl font-bold mb-4">需要麦克风权限</h2>
+                    <h2 className="text-3xl font-bold mb-4">{t('micPermissionNeeded')}</h2>
                     <p className="text-xl text-gray-600 mb-8">
-                        请在浏览器设置中允许使用麦克风，然后刷新页面重试。
+                        {t('micPermissionMessage')}
                     </p>
                     <Button
                         onClick={handleSkip}
                         variant="outline"
                         size="large"
                     >
-                        跳过这一关
+                        {t('skipThisLevel')}
                     </Button>
                 </div>
             </div>
@@ -135,8 +140,8 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
         <div className="flex flex-col items-center justify-center min-h-[600px] p-6">
             {/* Prompt */}
             <div className="mb-8 text-center">
-                {stage.prompt && (
-                    <h2 className="text-3xl font-bold mb-4">{stage.prompt}</h2>
+                {promptText && (
+                    <h2 className="text-3xl font-bold mb-4">{promptText}</h2>
                 )}
                 {stage.promptAudio && (
                     <AudioPlayer
@@ -147,7 +152,7 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
                     />
                 )}
                 <p className="text-xl text-gray-600">
-                    听完后，请大声重复
+                    {t('listenAndRepeat')}
                 </p>
             </div>
 
@@ -176,12 +181,12 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
                         animate={{ opacity: [0.5, 1, 0.5] }}
                         transition={{ repeat: Infinity, duration: 1.5 }}
                     >
-                        正在聆听...
+                        {t('listening')}
                     </motion.p>
                 )}
                 {transcript && !feedback && (
                     <p className="text-xl text-gray-600">
-                        识别到: "{transcript}"
+                        {t('recognized')}: "{transcript}"
                     </p>
                 )}
             </div>
@@ -196,14 +201,14 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
                     {feedback === 'correct' ? (
                         <>
                             <div className="text-8xl mb-4">🎉</div>
-                            <p className="text-3xl font-bold text-success">太棒了！发音很标准！</p>
-                            <p className="text-xl text-gray-600 mt-2">识别到: "{transcript}"</p>
+                            <p className="text-3xl font-bold text-success">{t('greatPronunciation')}</p>
+                            <p className="text-xl text-gray-600 mt-2">{t('recognized')}: "{transcript}"</p>
                         </>
                     ) : (
                         <>
                             <div className="text-8xl mb-4">😊</div>
-                            <p className="text-3xl font-bold text-warning">继续加油！</p>
-                            <p className="text-xl text-gray-600 mt-2">识别到: "{transcript}"</p>
+                            <p className="text-3xl font-bold text-warning">{t('keepItUp')}</p>
+                            <p className="text-xl text-gray-600 mt-2">{t('recognized')}: "{transcript}"</p>
                         </>
                     )}
                 </motion.div>
@@ -216,19 +221,19 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
                     variant="outline"
                     size="medium"
                 >
-                    跳过这一关 →
+                    {t('skipThisLevel')} →
                 </Button>
             )}
 
             {/* Attempts counter */}
             <div className="mt-4 text-sm text-gray-500">
-                尝试次数: {attempts}
+                {t('attempts')}: {attempts}
             </div>
 
             {/* Helper text */}
             <div className="mt-6 text-center text-sm text-gray-500 max-w-md">
-                <p>💡 提示：这是可选练习，点击"跳过"可以继续学习</p>
-                <p className="mt-2">说话时请靠近麦克风，发音清晰</p>
+                <p>{t('voiceTip')}</p>
+                <p className="mt-2">{t('speakClearly')}</p>
             </div>
         </div>
     )

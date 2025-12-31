@@ -3,23 +3,26 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
+import LanguageSwitch from '@/components/ui/LanguageSwitch'
 import { useUserStore } from '@/stores/userStore'
+import { useTranslation, TranslationKey } from '@/stores/languageStore'
 
-// Placeholder for lesson map data
+// Placeholder for lesson map data - using translation keys for names
 const S1_THEMES = [
-    { id: 'numbers', name: '数字', icon: '🔢', lessons: 4 },
-    { id: 'colors', name: '颜色', icon: '🎨', lessons: 3 },
-    { id: 'animals', name: '动物', icon: '🐱', lessons: 4 },
-    { id: 'farm', name: '农场', icon: '🚜', lessons: 3 },
-    { id: 'fruits', name: '水果', icon: '🍎', lessons: 4 },
-    { id: 'social', name: '社交', icon: '👋', lessons: 3 },
-    { id: 'body', name: '身体', icon: '💪', lessons: 3 },
-    { id: 'family', name: '家人', icon: '👨‍👩‍👧‍👦', lessons: 2 },
+    { id: 'numbers', nameKey: 'theme.numbers' as TranslationKey, icon: '🔢', lessons: 4 },
+    { id: 'colors', nameKey: 'theme.colors' as TranslationKey, icon: '🎨', lessons: 3 },
+    { id: 'animals', nameKey: 'theme.animals' as TranslationKey, icon: '🐱', lessons: 4 },
+    { id: 'farm', nameKey: 'theme.farm' as TranslationKey, icon: '🚜', lessons: 3 },
+    { id: 'fruits', nameKey: 'theme.fruits' as TranslationKey, icon: '🍎', lessons: 4 },
+    { id: 'social', nameKey: 'theme.social' as TranslationKey, icon: '👋', lessons: 3 },
+    { id: 'body', nameKey: 'theme.body' as TranslationKey, icon: '💪', lessons: 3 },
+    { id: 'family', nameKey: 'theme.family' as TranslationKey, icon: '👨‍👩‍👧‍👦', lessons: 2 },
 ]
 
 const LearningMapPage: React.FC = () => {
     const navigate = useNavigate()
     const { profile } = useUserStore()
+    const { t } = useTranslation()
 
     const handleThemeClick = (themeId: string) => {
         console.log('[LearningMapPage] Theme clicked:', themeId)
@@ -61,14 +64,14 @@ const LearningMapPage: React.FC = () => {
                         size="medium"
                         icon={<span className="text-2xl">🏠</span>}
                     >
-                        返回首页
+                        {t('backToHome')}
                     </Button>
 
                     <h1 className="text-4xl font-bold text-center">
-                        S1 学习地图
+                        {t('learningMap')}
                     </h1>
 
-                    <div className="w-40" /> {/* Spacer for centering */}
+                    <LanguageSwitch compact />
                 </div>
 
                 {/* Theme Grid */}
@@ -99,9 +102,9 @@ const LearningMapPage: React.FC = () => {
                                     className="h-64 flex flex-col items-center justify-center relative"
                                 >
                                     <div className="text-8xl mb-4">{theme.icon}</div>
-                                    <h3 className="text-3xl font-bold mb-2">{theme.name}</h3>
+                                    <h3 className="text-3xl font-bold mb-2">{t(theme.nameKey)}</h3>
                                     <p className="text-lg text-gray-600">
-                                        {completedLessons} / {theme.lessons} 完成
+                                        {completedLessons} / {theme.lessons} {t('completed')}
                                     </p>
 
                                     {/* Progress indicator */}
@@ -129,7 +132,7 @@ const LearningMapPage: React.FC = () => {
                     transition={{ delay: 0.8 }}
                 >
                     <p className="text-2xl text-gray-500">
-                        更多主题即将推出... 🚀
+                        {t('moreThemesComing')}
                     </p>
                 </motion.div>
             </div>

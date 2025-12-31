@@ -4,15 +4,15 @@ const s1AnimalsLesson1: LessonConfig = {
   id: 's1-animals-1',
   level: 'S1',
   theme: 'Animals',
-  title: '小动物 1',
-  description: '学习动物: hamster (仓鼠), turtle (乌龟), goldfish (金鱼)',
+  title: { en: 'Animals 1', zh: '小动物 1' },
+  description: { en: 'Learn animals: hamster, turtle, goldfish', zh: '学习动物: hamster (仓鼠), turtle (乌龟), goldfish (金鱼)' },
   targetWords: ['hamster', 'turtle', 'goldfish'],
   order: 1,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 hamster (仓鼠)',
+      prompt: { en: 'Tap hamster', zh: '点击 hamster (仓鼠)' },
       promptAudio: '/audio/s1/animals/find-the-hamster.mp3',
       options: [
         {
@@ -39,11 +39,11 @@ const s1AnimalsLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了! Hamster!',
+          message: { en: 'Excellent! Hamster!', zh: '太棒了! Hamster!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -55,7 +55,7 @@ const s1AnimalsLesson1: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击 turtle (乌龟)',
+      prompt: { en: 'Tap turtle', zh: '点击 turtle (乌龟)' },
       promptAudio: '/audio/s1/animals/find-the-turtle.mp3',
       options: [
         {
@@ -82,11 +82,11 @@ const s1AnimalsLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了! Turtle!',
+          message: { en: 'Excellent! Turtle!', zh: '太棒了! Turtle!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -130,7 +130,7 @@ const s1AnimalsLesson1: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '听听其他选项!',
+          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -174,7 +174,7 @@ const s1AnimalsLesson1: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '听听其他选项!',
+          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -218,7 +218,7 @@ const s1AnimalsLesson1: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '听听其他选项!',
+          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -230,16 +230,16 @@ const s1AnimalsLesson1: LessonConfig = {
     {
       id: 'stage-6',
       type: 'voice-repeat',
-      prompt: '跟读: Hamster, Turtle, Goldfish',
+      prompt: { en: 'Repeat: Hamster, Turtle, Goldfish', zh: '跟读: Hamster, Turtle, Goldfish' },
       promptAudio: '/audio/s1/animals/lesson1-voice-prompt.mp3',
       targetWords: ['hamster', 'turtle', 'goldfish'],
       feedback: {
         correct: {
-          message: '发音很棒!',
+          message: { en: 'Great pronunciation!', zh: '发音很棒!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '很好! 继续加油!',
+          message: { en: 'Great! 继续加油!', zh: '很好! 继续加油!' },
           audioUrl: '/audio/feedback/good-try.mp3',
         },
       },
@@ -257,8 +257,8 @@ const s1AnimalsLesson2: LessonConfig = {
   id: 's1-animals-2',
   level: 'S1',
   theme: 'Animals',
-  title: '小动物 2',
-  description: '复习巩固: hamster, turtle, goldfish',
+  title: { en: 'Animals 2', zh: '小动物 2' },
+  description: { en: 'Review: hamster, turtle, goldfish', zh: '复习巩固: hamster, turtle, goldfish' },
   targetWords: ['hamster', 'turtle', 'goldfish'],
   order: 2,
   stages: [
@@ -293,11 +293,11 @@ const s1AnimalsLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再听一听!',
+          message: { en: 'Listen again!', zh: '再听一听!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -337,11 +337,11 @@ const s1AnimalsLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再听一听!',
+          message: { en: 'Listen again!', zh: '再听一听!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -353,7 +353,7 @@ const s1AnimalsLesson2: LessonConfig = {
     {
       id: 'stage-3',
       type: 'drag-match',
-      prompt: '把单词拖到对应的动物图片上',
+      prompt: { en: 'Drag words to match animals', zh: '把单词拖到对应的动物图片上' },
       promptAudio: '/audio/s1/animals/lesson2-drag-prompt.mp3',
       options: [
         {
@@ -380,11 +380,11 @@ const s1AnimalsLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '完美匹配!',
+          message: { en: 'Perfect match!', zh: '完美匹配!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '试试其他位置!',
+          message: { en: 'Try another spot!', zh: '试试其他位置!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -401,15 +401,15 @@ const s1AnimalsLesson3: LessonConfig = {
   id: 's1-animals-3',
   level: 'S1',
   theme: 'Animals',
-  title: '小动物 3',
-  description: '综合练习: hamster, turtle, goldfish',
+  title: { en: 'Animals 3', zh: '小动物 3' },
+  description: { en: 'Practice: hamster, turtle, goldfish', zh: '综合练习: hamster, turtle, goldfish' },
   targetWords: ['hamster', 'turtle', 'goldfish'],
   order: 3,
   stages: [
     {
       id: 'stage-1',
       type: 'multiple-choice',
-      prompt: '哪个是 turtle?',
+      prompt: { en: 'Which is turtle?', zh: '哪个是 turtle?' },
       promptAudio: '/audio/s1/animals/which-is-turtle.mp3',
       options: [
         {
@@ -436,11 +436,11 @@ const s1AnimalsLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '正确!',
+          message: { en: 'Correct!', zh: '正确!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再想想!',
+          message: { en: 'Think again!', zh: '再想想!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -480,11 +480,11 @@ const s1AnimalsLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '完美!',
+          message: { en: 'Perfect!', zh: '完美!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '听听看!',
+          message: { en: 'Listen carefully!', zh: '听听看!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -496,16 +496,16 @@ const s1AnimalsLesson3: LessonConfig = {
     {
       id: 'stage-3',
       type: 'voice-repeat',
-      prompt: '大声说出你看到的动物',
+      prompt: { en: 'Say the animal you see', zh: '大声说出你看到的动物' },
       promptAudio: '/audio/s1/animals/lesson3-voice-prompt.mp3',
       targetWords: ['hamster', 'turtle', 'goldfish'],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '继续努力!',
+          message: { en: 'Keep trying!', zh: '继续努力!' },
           audioUrl: '/audio/feedback/good-try.mp3',
         },
       },
@@ -523,15 +523,15 @@ const s1AnimalsLesson4: LessonConfig = {
   id: 's1-animals-4',
   level: 'S1',
   theme: 'Animals',
-  title: '小动物 4',
-  description: '学习动物: hippo (河马), elephant (大象), monkey (猴子), leopard (豹子)',
+  title: { en: 'Animals 4', zh: '小动物 4' },
+  description: { en: 'Learn animals: hippo, elephant, monkey, leopard', zh: '学习动物: hippo (河马), elephant (大象), monkey (猴子), leopard (豹子)' },
   targetWords: ['hippo', 'elephant', 'monkey', 'leopard'],
   order: 4,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 hippo (河马)',
+      prompt: { en: 'Tap hippo', zh: '点击 hippo (河马)' },
       promptAudio: '/audio/s1/animals/find-the-hippo.mp3',
       options: [
         {
@@ -558,11 +558,11 @@ const s1AnimalsLesson4: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了! Hippo!',
+          message: { en: 'Excellent! Hippo!', zh: '太棒了! Hippo!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -574,7 +574,7 @@ const s1AnimalsLesson4: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击 elephant (大象)',
+      prompt: { en: 'Tap elephant', zh: '点击 elephant (大象)' },
       promptAudio: '/audio/s1/animals/find-the-elephant.mp3',
       options: [
         {
@@ -601,11 +601,11 @@ const s1AnimalsLesson4: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了! Elephant!',
+          message: { en: 'Excellent! Elephant!', zh: '太棒了! Elephant!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -617,7 +617,7 @@ const s1AnimalsLesson4: LessonConfig = {
     {
       id: 'stage-3',
       type: 'listen-tap',
-      prompt: '点击 monkey (猴子)',
+      prompt: { en: 'Tap monkey', zh: '点击 monkey (猴子)' },
       promptAudio: '/audio/s1/animals/find-the-monkey.mp3',
       options: [
         {
@@ -644,11 +644,11 @@ const s1AnimalsLesson4: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了! Monkey!',
+          message: { en: 'Excellent! Monkey!', zh: '太棒了! Monkey!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -660,7 +660,7 @@ const s1AnimalsLesson4: LessonConfig = {
     {
       id: 'stage-4',
       type: 'listen-tap',
-      prompt: '点击 leopard (豹子)',
+      prompt: { en: 'Tap leopard', zh: '点击 leopard (豹子)' },
       promptAudio: '/audio/s1/animals/find-the-leopard.mp3',
       options: [
         {
@@ -687,11 +687,11 @@ const s1AnimalsLesson4: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了! Leopard!',
+          message: { en: 'Excellent! Leopard!', zh: '太棒了! Leopard!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -735,7 +735,7 @@ const s1AnimalsLesson4: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '听听其他选项!',
+          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -779,7 +779,7 @@ const s1AnimalsLesson4: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '听听其他选项!',
+          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -823,7 +823,7 @@ const s1AnimalsLesson4: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '听听其他选项!',
+          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -867,7 +867,7 @@ const s1AnimalsLesson4: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '听听其他选项!',
+          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -879,7 +879,7 @@ const s1AnimalsLesson4: LessonConfig = {
     {
       id: 'stage-9',
       type: 'drag-match',
-      prompt: '把单词拖到对应的动物图片',
+      prompt: { en: 'Drag words to match animals', zh: '把单词拖到对应的动物图片' },
       promptAudio: '/audio/s1/animals/drag-animals-prompt.mp3',
       options: [
         {
@@ -913,11 +913,11 @@ const s1AnimalsLesson4: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '匹配正确!',
+          message: { en: 'Correct match!', zh: '匹配正确!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '试试看!',
+          message: { en: 'Try it!', zh: '试试看!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -925,16 +925,16 @@ const s1AnimalsLesson4: LessonConfig = {
     {
       id: 'stage-10',
       type: 'voice-repeat',
-      prompt: '跟读: Hippo, Elephant, Monkey, Leopard',
+      prompt: { en: 'Repeat: Hippo, Elephant, Monkey, Leopard', zh: '跟读: Hippo, Elephant, Monkey, Leopard' },
       promptAudio: '/audio/s1/animals/lesson4-voice-prompt.mp3',
       targetWords: ['hippo', 'elephant', 'monkey', 'leopard'],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '继续努力!',
+          message: { en: 'Keep trying!', zh: '继续努力!' },
           audioUrl: '/audio/feedback/good-try.mp3',
         },
       },

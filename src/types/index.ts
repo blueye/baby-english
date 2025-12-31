@@ -21,6 +21,15 @@ export type StageType =
   | 'voice-repeat'
   | 'animal-identification' // New: Show image, answer with audio sentences
 
+// Bilingual text support
+export interface BilingualText {
+  en: string
+  zh: string
+}
+
+// Helper type for optional bilingual - can be string (legacy) or bilingual object
+export type TextContent = string | BilingualText
+
 export interface LessonOption {
   id: string
   image?: string
@@ -32,12 +41,12 @@ export interface LessonOption {
 
 export interface Feedback {
   correct: {
-    message: string
+    message: TextContent
     audioUrl?: string
     animation?: string
   }
   incorrect: {
-    message: string
+    message: TextContent
     audioUrl?: string
     animation?: string
   }
@@ -52,7 +61,7 @@ export interface Hint {
 export interface LessonStage {
   id: string
   type: StageType
-  prompt?: string
+  prompt?: TextContent
   promptAudio?: string
   promptImage?: string
   options?: LessonOption[]
@@ -74,8 +83,8 @@ export interface LessonConfig {
   id: string // e.g., "s1-numbers-n1"
   level: LevelType
   theme: ThemeType
-  title: string
-  description?: string
+  title: TextContent
+  description?: TextContent
   targetWords: string[]
   stages: LessonStage[]
   reward: LessonReward

@@ -4,15 +4,15 @@ const s1NumbersLesson1: LessonConfig = {
   id: 's1-numbers-1',
   level: 'S1',
   theme: 'Numbers',
-  title: '数字 1-3',
-  description: '学习数字 1, 2, 3',
+  title: { en: 'Numbers 1-3', zh: '数字 1-3' },
+  description: { en: 'Learn numbers 1, 2, 3', zh: '学习数字 1, 2, 3' },
   targetWords: ['one', 'two', 'three'],
   order: 1,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击数字 1',
+      prompt: { en: 'Tap number 1', zh: '点击数字 1' },
       promptAudio: '/audio/s1/numbers/prompt-one.mp3',
       options: [
         {
@@ -39,11 +39,11 @@ const s1NumbersLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -55,7 +55,7 @@ const s1NumbersLesson1: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击数字 2',
+      prompt: { en: 'Tap number 2', zh: '点击数字 2' },
       promptAudio: '/audio/s1/numbers/prompt-two.mp3',
       options: [
         {
@@ -82,10 +82,10 @@ const s1NumbersLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '非常好!',
+          message: { en: 'Great job!', zh: '非常好!' },
         },
         incorrect: {
-          message: '再想想!',
+          message: { en: 'Think again!', zh: '再想想!' },
         },
       },
       hints: {
@@ -96,7 +96,7 @@ const s1NumbersLesson1: LessonConfig = {
     {
       id: 'stage-3',
       type: 'listen-tap',
-      prompt: '点击数字 3',
+      prompt: { en: 'Tap number 3', zh: '点击数字 3' },
       promptAudio: '/audio/s1/numbers/prompt-three.mp3',
       options: [
         {
@@ -123,10 +123,10 @@ const s1NumbersLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '完美!',
+          message: { en: 'Perfect!', zh: '完美!' },
         },
         incorrect: {
-          message: '加油!',
+          message: { en: 'Keep trying!', zh: '加油!' },
         },
       },
       hints: {
@@ -146,15 +146,15 @@ const s1NumbersLesson2: LessonConfig = {
   id: 's1-numbers-2',
   level: 'S1',
   theme: 'Numbers',
-  title: '数字 4-6',
-  description: '学习数字 4, 5, 6',
+  title: { en: 'Numbers 4-6', zh: '数字 4-6' },
+  description: { en: 'Learn numbers 4, 5, 6', zh: '学习数字 4, 5, 6' },
   targetWords: ['four', 'five', 'six'],
   order: 2,
   stages: [
     {
       id: 'stage-1',
       type: 'multiple-choice',
-      prompt: '哪个是数字 4？',
+      prompt: { en: 'Which is number 4?', zh: '哪个是数字 4？' },
       promptAudio: '/audio/s1/numbers/prompt-four.mp3',
       options: [
         {
@@ -180,15 +180,15 @@ const s1NumbersLesson2: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '正确!' },
-        incorrect: { message: '再试一次!' },
+        correct: { message: { en: 'Correct!', zh: '正确!' } },
+        incorrect: { message: { en: 'Try again!', zh: '再试一次!' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-2',
       type: 'multiple-choice',
-      prompt: '哪个是数字 5？',
+      prompt: { en: 'Which is number 5?', zh: '哪个是数字 5？' },
       promptAudio: '/audio/s1/numbers/prompt-five.mp3',
       options: [
         {
@@ -214,20 +214,20 @@ const s1NumbersLesson2: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '很好!' },
-        incorrect: { message: '再想想!' },
+        correct: { message: { en: 'Great!', zh: '很好!' } },
+        incorrect: { message: { en: 'Think again!', zh: '再想想!' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-3',
       type: 'voice-repeat',
-      prompt: '跟我读：Six',
+      prompt: { en: 'Repeat after me: Six', zh: '跟我读：Six' },
       promptAudio: '/audio/s1/numbers/say-six.mp3',
       targetWords: ['six'],
       feedback: {
-        correct: { message: '发音很棒!' },
-        incorrect: { message: '继续加油!' },
+        correct: { message: { en: 'Great pronunciation!', zh: '发音很棒!' } },
+        incorrect: { message: { en: 'Keep practicing!', zh: '继续加油!' } },
       },
       required: false,
     },
@@ -243,15 +243,15 @@ const s1NumbersLesson3: LessonConfig = {
   id: 's1-numbers-3',
   level: 'S1',
   theme: 'Numbers',
-  title: '数字 7-10',
-  description: '学习数字 7, 8, 9, 10',
+  title: { en: 'Numbers 7-10', zh: '数字 7-10' },
+  description: { en: 'Learn numbers 7, 8, 9, 10', zh: '学习数字 7, 8, 9, 10' },
   targetWords: ['seven', 'eight', 'nine', 'ten'],
   order: 3,
   stages: [
     {
       id: 'stage-1',
       type: 'drag-match',
-      prompt: '把数字拖到对应的位置',
+      prompt: { en: 'Drag the numbers to match', zh: '把数字拖到对应的位置' },
       promptAudio: '/audio/s1/numbers/prompt-drag-7-10.mp3',
       options: [
         {
@@ -284,14 +284,14 @@ const s1NumbersLesson3: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '匹配正确!' },
-        incorrect: { message: '试试看!' },
+        correct: { message: { en: 'Correct match!', zh: '匹配正确!' } },
+        incorrect: { message: { en: 'Try again!', zh: '试试看!' } },
       },
     },
     {
       id: 'stage-2',
       type: 'multiple-choice',
-      prompt: '哪个是数字 10？',
+      prompt: { en: 'Which is number 10?', zh: '哪个是数字 10？' },
       promptAudio: '/audio/s1/numbers/prompt-ten.mp3',
       options: [
         {
@@ -317,8 +317,8 @@ const s1NumbersLesson3: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '完美!' },
-        incorrect: { message: '再试一次!' },
+        correct: { message: { en: 'Perfect!', zh: '完美!' } },
+        incorrect: { message: { en: 'Try again!', zh: '再试一次!' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
@@ -334,15 +334,15 @@ const s1NumbersLesson4: LessonConfig = {
   id: 's1-numbers-4',
   level: 'S1',
   theme: 'Numbers',
-  title: '数字复习 1-10',
-  description: '复习所有学过的数字',
+  title: { en: 'Numbers Review 1-10', zh: '数字复习 1-10' },
+  description: { en: 'Review all numbers we learned', zh: '复习所有学过的数字' },
   targetWords: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
   order: 4,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '找出数字 5',
+      prompt: { en: 'Find number 5', zh: '找出数字 5' },
       promptAudio: '/audio/s1/numbers/review-five.mp3',
       options: [
         {
@@ -375,15 +375,15 @@ const s1NumbersLesson4: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '太棒了!' },
-        incorrect: { message: '再试试!' },
+        correct: { message: { en: 'Excellent!', zh: '太棒了!' } },
+        incorrect: { message: { en: 'Try again!', zh: '再试试!' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-2',
       type: 'multiple-choice',
-      prompt: '哪个数字最大？',
+      prompt: { en: 'Which number is the biggest?', zh: '哪个数字最大？' },
       promptAudio: '/audio/s1/numbers/review-largest.mp3',
       options: [
         {
@@ -409,20 +409,20 @@ const s1NumbersLesson4: LessonConfig = {
         },
       ],
       feedback: {
-        correct: { message: '正确！10最大！' },
-        incorrect: { message: '想想哪个最大？' },
+        correct: { message: { en: 'Correct! 10 is the biggest!', zh: '正确！10最大！' } },
+        incorrect: { message: { en: 'Think about which is biggest?', zh: '想想哪个最大？' } },
       },
       hints: { after: 2, type: 'highlight' },
     },
     {
       id: 'stage-3',
       type: 'voice-repeat',
-      prompt: '数一数：One, Two, Three',
+      prompt: { en: 'Count with me: One, Two, Three', zh: '数一数：One, Two, Three' },
       promptAudio: '/audio/s1/numbers/review-count.mp3',
       targetWords: ['one', 'two', 'three'],
       feedback: {
-        correct: { message: '数得真棒!' },
-        incorrect: { message: '继续练习!' },
+        correct: { message: { en: 'Great counting!', zh: '数得真棒!' } },
+        incorrect: { message: { en: 'Keep practicing!', zh: '继续练习!' } },
       },
       required: false,
     },

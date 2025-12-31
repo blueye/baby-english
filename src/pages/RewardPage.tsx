@@ -3,12 +3,15 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
+import LanguageSwitch from '@/components/ui/LanguageSwitch'
 import { useUserStore } from '@/stores/userStore'
+import { useTranslation } from '@/stores/languageStore'
 import { getAllBadges, getAllStickers, BADGES, STICKERS } from '@/data/rewards'
 
 const RewardPage: React.FC = () => {
     const navigate = useNavigate()
     const { profile } = useUserStore()
+    const { t } = useTranslation()
 
     const allBadges = getAllBadges()
     const allStickers = getAllStickers()
@@ -27,12 +30,12 @@ const RewardPage: React.FC = () => {
                         size="medium"
                         icon={<span className="text-2xl">🏠</span>}
                     >
-                        返回首页
+                        {t('backToHome')}
                     </Button>
 
-                    <h1 className="text-4xl font-bold">🎁 奖励屋</h1>
+                    <h1 className="text-4xl font-bold">{t('rewardHouseTitle')}</h1>
 
-                    <div className="w-40" />
+                    <LanguageSwitch compact />
                 </div>
 
                 {/* Stats */}
@@ -45,26 +48,26 @@ const RewardPage: React.FC = () => {
                         <Card className="text-center p-8">
                             <div className="text-6xl mb-2">⭐</div>
                             <div className="text-4xl font-bold">{profile.totalStars}</div>
-                            <div className="text-lg text-gray-600">总星星数</div>
+                            <div className="text-lg text-gray-600">{t('totalStars')}</div>
                         </Card>
 
                         <Card className="text-center p-8">
                             <div className="text-6xl mb-2">🪙</div>
                             <div className="text-4xl font-bold">{profile.totalCoins}</div>
-                            <div className="text-lg text-gray-600">总金币数</div>
+                            <div className="text-lg text-gray-600">{t('totalCoins')}</div>
                         </Card>
 
                         <Card className="text-center p-8">
                             <div className="text-6xl mb-2">🏆</div>
                             <div className="text-4xl font-bold">{userBadges.length}</div>
-                            <div className="text-lg text-gray-600">勋章数</div>
+                            <div className="text-lg text-gray-600">{t('badgeCount')}</div>
                         </Card>
                     </motion.div>
                 )}
 
                 {/* Badges Section */}
                 <div className="mb-12">
-                    <h2 className="text-3xl font-bold mb-6">🏆 我的勋章</h2>
+                    <h2 className="text-3xl font-bold mb-6">{t('myBadges')}</h2>
                     <div className="grid grid-cols-4 gap-4">
                         {allBadges.map((badge) => {
                             const isEarned = userBadges.includes(badge.id)
@@ -92,7 +95,7 @@ const RewardPage: React.FC = () => {
                                         )}
                                         {!isEarned && (
                                             <div className="mt-2 text-xs text-gray-400 text-center">
-                                                🔒 未解锁
+                                                {t('locked')}
                                             </div>
                                         )}
                                     </Card>
@@ -104,7 +107,7 @@ const RewardPage: React.FC = () => {
 
                 {/* Stickers Section */}
                 <div>
-                    <h2 className="text-3xl font-bold mb-6">✨ 贴纸收集</h2>
+                    <h2 className="text-3xl font-bold mb-6">{t('stickerCollection')}</h2>
                     <div className="grid grid-cols-6 gap-4">
                         {allStickers.map((sticker) => {
                             const isCollected = userStickers.includes(sticker.id)

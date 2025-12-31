@@ -4,15 +4,15 @@ const s1FarmLesson1: LessonConfig = {
   id: 's1-farm-1',
   level: 'S1',
   theme: 'Farm',
-  title: '农场动物 1',
-  description: '学习农场动物: cow, pig, sheep',
+  title: { en: 'Farm Animals 1', zh: '农场动物 1' },
+  description: { en: 'Learn farm animals: cow, pig, sheep', zh: '学习农场动物: cow, pig, sheep' },
   targetWords: ['cow', 'pig', 'sheep'],
   order: 1,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 cow (奶牛)',
+      prompt: { en: 'Tap cow', zh: '点击 cow (奶牛)' },
       promptAudio: '/audio/s1/farm/prompt-cow.mp3',
       options: [
         {
@@ -43,7 +43,7 @@ const s1FarmLesson1: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -55,7 +55,7 @@ const s1FarmLesson1: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击 pig (猪)',
+      prompt: { en: 'Tap pig', zh: '点击 pig (猪)' },
       promptAudio: '/audio/s1/farm/prompt-pig.mp3',
       options: [
         {
@@ -86,7 +86,7 @@ const s1FarmLesson1: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再想想!',
+          message: { en: 'Think again!', zh: '再想想!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -98,7 +98,7 @@ const s1FarmLesson1: LessonConfig = {
     {
       id: 'stage-3',
       type: 'listen-tap',
-      prompt: '点击 sheep (绵羊)',
+      prompt: { en: 'Tap sheep', zh: '点击 sheep (绵羊)' },
       promptAudio: '/audio/s1/farm/prompt-sheep.mp3',
       options: [
         {
@@ -129,7 +129,7 @@ const s1FarmLesson1: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '试试其他选项!',
+          message: { en: 'Try other options!', zh: '试试其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -141,7 +141,7 @@ const s1FarmLesson1: LessonConfig = {
     {
       id: 'stage-4',
       type: 'multiple-choice',
-      prompt: '哪个是 pig?',
+      prompt: { en: 'Which is pig?', zh: '哪个是 pig?' },
       promptAudio: '/audio/s1/farm/which-pig.mp3',
       options: [
         {
@@ -168,11 +168,11 @@ const s1FarmLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '完美!',
+          message: { en: 'Perfect!', zh: '完美!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '听听声音提示!',
+          message: { en: 'Listen to the audio hint!', zh: '听听声音提示!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -184,7 +184,7 @@ const s1FarmLesson1: LessonConfig = {
     {
       id: 'stage-5',
       type: 'drag-match',
-      prompt: '把单词拖到对应的动物',
+      prompt: { en: 'Drag words to match animals', zh: '把单词拖到对应的动物' },
       promptAudio: '/audio/s1/farm/drag-animals-prompt.mp3',
       options: [
         {
@@ -211,11 +211,11 @@ const s1FarmLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '匹配正确!',
+          message: { en: 'Correct match!', zh: '匹配正确!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '试试看!',
+          message: { en: 'Try it!', zh: '试试看!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -223,16 +223,16 @@ const s1FarmLesson1: LessonConfig = {
     {
       id: 'stage-6',
       type: 'voice-repeat',
-      prompt: '跟读: Cow, Pig, Sheep',
+      prompt: { en: 'Repeat: Cow, Pig, Sheep', zh: '跟读: Cow, Pig, Sheep' },
       promptAudio: '/audio/s1/farm/lesson1-voice-prompt.mp3',
       targetWords: ['cow', 'pig', 'sheep'],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '继续努力!',
+          message: { en: 'Keep trying!', zh: '继续努力!' },
           audioUrl: '/audio/feedback/good-try.mp3',
         },
       },
@@ -250,15 +250,15 @@ const s1FarmLesson2: LessonConfig = {
   id: 's1-farm-2',
   level: 'S1',
   theme: 'Farm',
-  title: '农场动物 2',
-  description: '学习更多农场动物: horse, chicken, duck',
+  title: { en: 'Farm Animals 2', zh: '农场动物 2' },
+  description: { en: 'Learn more farm animals: horse, chicken, duck', zh: '学习更多农场动物: horse, chicken, duck' },
   targetWords: ['horse', 'chicken', 'duck'],
   order: 2,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 horse (马)',
+      prompt: { en: 'Tap horse', zh: '点击 horse (马)' },
       promptAudio: '/audio/s1/farm/prompt-horse.mp3',
       options: [
         {
@@ -289,7 +289,7 @@ const s1FarmLesson2: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -301,7 +301,7 @@ const s1FarmLesson2: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击 chicken (鸡)',
+      prompt: { en: 'Tap chicken', zh: '点击 chicken (鸡)' },
       promptAudio: '/audio/s1/farm/prompt-chicken.mp3',
       options: [
         {
@@ -332,7 +332,7 @@ const s1FarmLesson2: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再想想!',
+          message: { en: 'Think again!', zh: '再想想!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -344,7 +344,7 @@ const s1FarmLesson2: LessonConfig = {
     {
       id: 'stage-3',
       type: 'listen-tap',
-      prompt: '点击 duck (鸭子)',
+      prompt: { en: 'Tap duck', zh: '点击 duck (鸭子)' },
       promptAudio: '/audio/s1/farm/prompt-duck.mp3',
       options: [
         {
@@ -375,7 +375,7 @@ const s1FarmLesson2: LessonConfig = {
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '试试其他选项!',
+          message: { en: 'Try other options!', zh: '试试其他选项!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -387,7 +387,7 @@ const s1FarmLesson2: LessonConfig = {
     {
       id: 'stage-4',
       type: 'multiple-choice',
-      prompt: '哪个是 chicken?',
+      prompt: { en: 'Which is chicken?', zh: '哪个是 chicken?' },
       promptAudio: '/audio/s1/farm/which-chicken.mp3',
       options: [
         {
@@ -414,11 +414,11 @@ const s1FarmLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '完美!',
+          message: { en: 'Perfect!', zh: '完美!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '听听声音提示!',
+          message: { en: 'Listen to the audio hint!', zh: '听听声音提示!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -430,7 +430,7 @@ const s1FarmLesson2: LessonConfig = {
     {
       id: 'stage-5',
       type: 'multiple-choice',
-      prompt: '找一找 duck',
+      prompt: { en: 'Find duck', zh: '找一找 duck' },
       promptAudio: '/audio/s1/farm/find-duck.mp3',
       options: [
         {
@@ -457,11 +457,11 @@ const s1FarmLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '你记住了!',
+          message: { en: 'You remembered!', zh: '你记住了!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '仔细听!',
+          message: { en: 'Listen carefully!', zh: '仔细听!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -473,7 +473,7 @@ const s1FarmLesson2: LessonConfig = {
     {
       id: 'stage-6',
       type: 'drag-match',
-      prompt: '把单词拖到对应的动物',
+      prompt: { en: 'Drag words to match animals', zh: '把单词拖到对应的动物' },
       promptAudio: '/audio/s1/farm/drag-animals-prompt.mp3',
       options: [
         {
@@ -500,11 +500,11 @@ const s1FarmLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '匹配正确!',
+          message: { en: 'Correct match!', zh: '匹配正确!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '试试看!',
+          message: { en: 'Try it!', zh: '试试看!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -512,16 +512,16 @@ const s1FarmLesson2: LessonConfig = {
     {
       id: 'stage-7',
       type: 'voice-repeat',
-      prompt: '跟读: Horse, Chicken, Duck',
+      prompt: { en: 'Repeat: Horse, Chicken, Duck', zh: '跟读: Horse, Chicken, Duck' },
       promptAudio: '/audio/s1/farm/lesson2-voice-prompt.mp3',
       targetWords: ['horse', 'chicken', 'duck'],
       feedback: {
         correct: {
-          message: '太棒了!',
+          message: { en: 'Excellent!', zh: '太棒了!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '继续努力!',
+          message: { en: 'Keep trying!', zh: '继续努力!' },
           audioUrl: '/audio/feedback/good-try.mp3',
         },
       },
@@ -539,15 +539,15 @@ const s1FarmLesson3: LessonConfig = {
   id: 's1-farm-3',
   level: 'S1',
   theme: 'Farm',
-  title: '农场动物叫声',
-  description: '学习动物叫声: moo, oink, baa',
+  title: { en: 'Farm Animal Sounds', zh: '农场动物叫声' },
+  description: { en: 'Learn animal sounds: moo, oink, baa', zh: '学习动物叫声: moo, oink, baa' },
   targetWords: ['moo', 'oink', 'baa'],
   order: 3,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '听! 这是什么动物的叫声?',
+      prompt: { en: 'Listen! Which animal makes this sound?', zh: '听! 这是什么动物的叫声?' },
       promptAudio: '/audio/s1/farm/sound-moo.mp3',
       options: [
         {
@@ -574,11 +574,11 @@ const s1FarmLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '对了! The cow says moo!',
+          message: { en: 'Correct! The cow says moo!', zh: '对了! The cow says moo!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再听一遍!',
+          message: { en: 'Listen again!', zh: '再听一遍!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -590,7 +590,7 @@ const s1FarmLesson3: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '听! 这是什么动物的叫声?',
+      prompt: { en: 'Listen! Which animal makes this sound?', zh: '听! 这是什么动物的叫声?' },
       promptAudio: '/audio/s1/farm/sound-oink.mp3',
       options: [
         {
@@ -617,11 +617,11 @@ const s1FarmLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '正确! The pig says oink!',
+          message: { en: 'Correct! The pig says oink!', zh: '正确! The pig says oink!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再听一遍!',
+          message: { en: 'Listen again!', zh: '再听一遍!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -633,7 +633,7 @@ const s1FarmLesson3: LessonConfig = {
     {
       id: 'stage-3',
       type: 'listen-tap',
-      prompt: '听! 这是什么动物的叫声?',
+      prompt: { en: 'Listen! Which animal makes this sound?', zh: '听! 这是什么动物的叫声?' },
       promptAudio: '/audio/s1/farm/sound-baa.mp3',
       options: [
         {
@@ -660,11 +660,11 @@ const s1FarmLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '太好了! The sheep says baa!',
+          message: { en: 'Great! The sheep says baa!', zh: '太好了! The sheep says baa!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再听一遍!',
+          message: { en: 'Listen again!', zh: '再听一遍!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -676,7 +676,7 @@ const s1FarmLesson3: LessonConfig = {
     {
       id: 'stage-4',
       type: 'multiple-choice',
-      prompt: 'What does the cow say?',
+      prompt: { en: 'What does the cow say?', zh: '奶牛怎么叫?' },
       promptAudio: '/audio/s1/farm/what-cow-say.mp3',
       options: [
         {
@@ -703,11 +703,11 @@ const s1FarmLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '完美! Moo!',
+          message: { en: 'Perfect! Moo!', zh: '完美! Moo!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '想想奶牛的叫声!',
+          message: { en: 'Think about how cows sound!', zh: '想想奶牛的叫声!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -719,7 +719,7 @@ const s1FarmLesson3: LessonConfig = {
     {
       id: 'stage-5',
       type: 'multiple-choice',
-      prompt: 'What does the pig say?',
+      prompt: { en: 'What does the pig say?', zh: '猪怎么叫?' },
       promptAudio: '/audio/s1/farm/what-pig-say.mp3',
       options: [
         {
@@ -746,11 +746,11 @@ const s1FarmLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '对了! Oink oink!',
+          message: { en: 'Correct! Oink oink!', zh: '对了! Oink oink!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '想想小猪的叫声!',
+          message: { en: 'Think about how pigs sound!', zh: '想想小猪的叫声!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -762,7 +762,7 @@ const s1FarmLesson3: LessonConfig = {
     {
       id: 'stage-6',
       type: 'drag-match',
-      prompt: '把动物和它们的叫声配对',
+      prompt: { en: 'Match animals with their sounds', zh: '把动物和它们的叫声配对' },
       promptAudio: '/audio/s1/farm/match-sounds-prompt.mp3',
       options: [
         {
@@ -789,11 +789,11 @@ const s1FarmLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '完美匹配!',
+          message: { en: 'Perfect match!', zh: '完美匹配!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试试!',
+          message: { en: 'Try again!', zh: '再试试!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -828,11 +828,11 @@ const s1FarmLesson3: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '对! A horse is on the farm!',
+          message: { en: 'Correct! A horse is on the farm!', zh: '对! A horse is on the farm!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '哪个动物住在农场?',
+          message: { en: 'Which animal lives on the farm?', zh: '哪个动物住在农场?' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -844,16 +844,16 @@ const s1FarmLesson3: LessonConfig = {
     {
       id: 'stage-8',
       type: 'voice-repeat',
-      prompt: '跟读动物叫声: Moo, Oink, Baa',
+      prompt: { en: 'Repeat: Moo, Oink, Baa', zh: '跟读动物叫声: Moo, Oink, Baa' },
       promptAudio: '/audio/s1/farm/lesson3-voice-prompt.mp3',
       targetWords: ['moo', 'oink', 'baa'],
       feedback: {
         correct: {
-          message: '太有趣了!',
+          message: { en: 'So interesting!', zh: '太有趣了!' },
           audioUrl: '/audio/feedback/excellent.mp3',
         },
         incorrect: {
-          message: '继续练习!',
+          message: { en: 'Keep practicing!', zh: '继续练习!' },
           audioUrl: '/audio/feedback/good-try.mp3',
         },
       },

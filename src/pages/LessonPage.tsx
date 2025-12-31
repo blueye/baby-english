@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useGameStore } from '@/stores/gameStore'
 import { useUserStore } from '@/stores/userStore'
+import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 import { LessonConfig, StageResult } from '@/types'
 import ListenTap from '@/components/interactions/ListenTap'
 import MultipleChoice from '@/components/interactions/MultipleChoice'
@@ -21,6 +22,7 @@ const LessonPage: React.FC = () => {
     const [showCompleteModal, setShowCompleteModal] = useState(false)
     const [finalResults, setFinalResults] = useState<{ stars: number; coins: number } | null>(null)
     const isProcessingCompletionRef = useRef(false)
+    const { t, language } = useTranslation()
 
     const { gameState, startLesson, nextStage, recordStageResult, addError, endLesson, resetGame } = useGameStore()
     const { updateProgress, addSticker, checkAndAwardBadges } = useUserStore()
@@ -145,7 +147,7 @@ const LessonPage: React.FC = () => {
     if (!lesson || !gameState) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <div className="text-3xl">加载中...</div>
+                <div className="text-3xl">{t('loading')}</div>
             </div>
         )
     }
@@ -162,7 +164,7 @@ const LessonPage: React.FC = () => {
         }
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <div className="text-3xl">加载中...</div>
+                <div className="text-3xl">{t('loading')}</div>
             </div>
         )
     }
@@ -180,7 +182,7 @@ const LessonPage: React.FC = () => {
                         variant="outline"
                         size="small"
                     >
-                        ← 退出
+                        {t('exit')}
                     </Button>
 
                     <div className="flex-1 mx-8">
@@ -193,7 +195,7 @@ const LessonPage: React.FC = () => {
                     </div>
 
                     <div className="text-xl font-bold bg-white px-6 py-3 rounded-2xl shadow">
-                        {lesson.title}
+                        {getLocalizedText(lesson.title, language)}
                     </div>
                 </div>
 
@@ -258,7 +260,7 @@ const LessonPage: React.FC = () => {
                         🎉
                     </motion.div>
 
-                    <h2 className="text-5xl font-bold mb-6">太棒了!</h2>
+                    <h2 className="text-5xl font-bold mb-6">{t('awesome')}</h2>
 
                     {finalResults && (
                         <div className="space-y-6 mb-8">
@@ -287,7 +289,7 @@ const LessonPage: React.FC = () => {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 1 }}
                             >
-                                获得 {finalResults.coins} 金币 🪙
+                                {t('earned')} {finalResults.coins} {t('coins')} 🪙
                             </motion.div>
                         </div>
                     )}
@@ -298,7 +300,7 @@ const LessonPage: React.FC = () => {
                         size="large"
                         fullWidth
                     >
-                        继续探险
+                        {t('continueAdventure')}
                     </Button>
                 </div>
             </Modal>

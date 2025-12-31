@@ -3,9 +3,12 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
+import LanguageSwitch from '@/components/ui/LanguageSwitch'
+import { useTranslation } from '@/stores/languageStore'
 
 const ReviewPage: React.FC = () => {
     const navigate = useNavigate()
+    const { t } = useTranslation()
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 p-6">
@@ -18,12 +21,12 @@ const ReviewPage: React.FC = () => {
                         size="medium"
                         icon={<span className="text-2xl">🏠</span>}
                     >
-                        返回首页
+                        {t('backToHome')}
                     </Button>
 
-                    <h1 className="text-4xl font-bold">📝 复习岛</h1>
+                    <h1 className="text-4xl font-bold">{t('reviewIslandTitle')}</h1>
 
-                    <div className="w-40" />
+                    <LanguageSwitch compact />
                 </div>
 
                 {/* Coming Soon */}
@@ -33,9 +36,9 @@ const ReviewPage: React.FC = () => {
                     animate={{ opacity: 1, scale: 1 }}
                 >
                     <div className="text-9xl mb-8">🚧</div>
-                    <h2 className="text-5xl font-bold mb-4">即将推出</h2>
+                    <h2 className="text-5xl font-bold mb-4">{t('comingSoon')}</h2>
                     <p className="text-2xl text-gray-600">
-                        复习功能正在开发中...
+                        {t('reviewComingSoonMessage')}
                     </p>
                 </motion.div>
             </div>

@@ -4,15 +4,15 @@ const s1FamilyLesson1: LessonConfig = {
   id: 's1-family-1',
   level: 'S1',
   theme: 'Family',
-  title: '我的家人',
-  description: '学习 Mom, Dad, Brother, Sister',
+  title: { en: 'My Family', zh: '我的家人' },
+  description: { en: 'Learn Mom, Dad, Brother, Sister', zh: '学习 Mom, Dad, Brother, Sister' },
   targetWords: ['mom', 'dad', 'brother', 'sister'],
   order: 1,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 Mom',
+      prompt: { en: 'Tap Mom', zh: '点击 Mom' },
       promptAudio: '/audio/s1/family/prompt-mom.mp3',
       options: [
         {
@@ -39,11 +39,11 @@ const s1FamilyLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '妈妈!',
+          message: { en: 'Mom!', zh: '妈妈!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -51,7 +51,7 @@ const s1FamilyLesson1: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击 Dad',
+      prompt: { en: 'Tap Dad', zh: '点击 Dad' },
       promptAudio: '/audio/s1/family/prompt-dad.mp3',
       options: [
         {
@@ -78,11 +78,11 @@ const s1FamilyLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '爸爸!',
+          message: { en: 'Dad!', zh: '爸爸!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -90,7 +90,7 @@ const s1FamilyLesson1: LessonConfig = {
     {
       id: 'stage-3',
       type: 'listen-tap',
-      prompt: '点击 Brother',
+      prompt: { en: 'Tap Brother', zh: '点击 Brother' },
       promptAudio: '/audio/s1/family/prompt-brother.mp3',
       options: [
         {
@@ -117,11 +117,11 @@ const s1FamilyLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '哥哥/弟弟!',
+          message: { en: 'Brother!', zh: '哥哥/弟弟!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -129,7 +129,7 @@ const s1FamilyLesson1: LessonConfig = {
     {
       id: 'stage-4',
       type: 'multiple-choice',
-      prompt: '哪个是 Sister?',
+      prompt: { en: 'Which is Sister?', zh: '哪个是 Sister?' },
       promptAudio: '/audio/s1/family/prompt-which-sister.mp3',
       options: [
         {
@@ -156,11 +156,11 @@ const s1FamilyLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '姐姐/妹妹!',
+          message: { en: 'Sister!', zh: '姐姐/妹妹!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -168,7 +168,7 @@ const s1FamilyLesson1: LessonConfig = {
     {
       id: 'stage-5',
       type: 'drag-match',
-      prompt: '拖拽单词到正确的图片',
+      prompt: { en: 'Drag words to the correct pictures', zh: '拖拽单词到正确的图片' },
       promptAudio: '/audio/s1/family/prompt-match.mp3',
       options: [
         {
@@ -202,11 +202,11 @@ const s1FamilyLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '匹配成功!',
+          message: { en: 'Matched!', zh: '匹配成功!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -214,7 +214,7 @@ const s1FamilyLesson1: LessonConfig = {
     {
       id: 'stage-6',
       type: 'voice-repeat',
-      prompt: '跟我读: Mom',
+      prompt: { en: 'Say: Mom', zh: '跟我读: Mom' },
       promptAudio: '/audio/s1/family/prompt-say-mom.mp3',
       options: [
         {
@@ -227,11 +227,11 @@ const s1FamilyLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '发音真棒!',
+          message: { en: 'Great pronunciation!', zh: '发音真棒!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '继续加油!',
+          message: { en: 'Keep practicing!', zh: '继续加油!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -239,7 +239,7 @@ const s1FamilyLesson1: LessonConfig = {
     {
       id: 'stage-7',
       type: 'voice-repeat',
-      prompt: '跟我读: Dad',
+      prompt: { en: 'Say: Dad', zh: '跟我读: Dad' },
       promptAudio: '/audio/s1/family/prompt-say-dad.mp3',
       options: [
         {
@@ -252,11 +252,11 @@ const s1FamilyLesson1: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '发音真棒!',
+          message: { en: 'Great pronunciation!', zh: '发音真棒!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '继续加油!',
+          message: { en: 'Keep practicing!', zh: '继续加油!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -273,15 +273,15 @@ const s1FamilyLesson2: LessonConfig = {
   id: 's1-family-2',
   level: 'S1',
   theme: 'Family',
-  title: '爷爷奶奶',
-  description: '学习 Grandpa, Grandma',
+  title: { en: 'Grandparents', zh: '爷爷奶奶' },
+  description: { en: 'Learn Grandpa, Grandma', zh: '学习 Grandpa, Grandma' },
   targetWords: ['grandpa', 'grandma'],
   order: 2,
   stages: [
     {
       id: 'stage-1',
       type: 'listen-tap',
-      prompt: '点击 Grandpa',
+      prompt: { en: 'Tap Grandpa', zh: '点击 Grandpa' },
       promptAudio: '/audio/s1/family/prompt-grandpa.mp3',
       options: [
         {
@@ -308,11 +308,11 @@ const s1FamilyLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '爷爷/外公!',
+          message: { en: 'Grandpa!', zh: '爷爷/外公!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -320,7 +320,7 @@ const s1FamilyLesson2: LessonConfig = {
     {
       id: 'stage-2',
       type: 'listen-tap',
-      prompt: '点击 Grandma',
+      prompt: { en: 'Tap Grandma', zh: '点击 Grandma' },
       promptAudio: '/audio/s1/family/prompt-grandma.mp3',
       options: [
         {
@@ -347,11 +347,11 @@ const s1FamilyLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '奶奶/外婆!',
+          message: { en: 'Grandma!', zh: '奶奶/外婆!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -359,7 +359,7 @@ const s1FamilyLesson2: LessonConfig = {
     {
       id: 'stage-3',
       type: 'multiple-choice',
-      prompt: '哪个是 Grandpa?',
+      prompt: { en: 'Which is Grandpa?', zh: '哪个是 Grandpa?' },
       promptAudio: '/audio/s1/family/prompt-which-grandpa.mp3',
       options: [
         {
@@ -386,11 +386,11 @@ const s1FamilyLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '爷爷/外公!',
+          message: { en: 'Grandpa!', zh: '爷爷/外公!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -398,7 +398,7 @@ const s1FamilyLesson2: LessonConfig = {
     {
       id: 'stage-4',
       type: 'multiple-choice',
-      prompt: '哪个是 Grandma?',
+      prompt: { en: 'Which is Grandma?', zh: '哪个是 Grandma?' },
       promptAudio: '/audio/s1/family/prompt-which-grandma.mp3',
       options: [
         {
@@ -425,11 +425,11 @@ const s1FamilyLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '奶奶/外婆!',
+          message: { en: 'Grandma!', zh: '奶奶/外婆!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -437,7 +437,7 @@ const s1FamilyLesson2: LessonConfig = {
     {
       id: 'stage-5',
       type: 'drag-match',
-      prompt: '拖拽单词到正确的图片',
+      prompt: { en: 'Drag words to the correct pictures', zh: '拖拽单词到正确的图片' },
       promptAudio: '/audio/s1/family/prompt-match-2.mp3',
       options: [
         {
@@ -457,11 +457,11 @@ const s1FamilyLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '匹配成功!',
+          message: { en: 'Matched!', zh: '匹配成功!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '再试一次!',
+          message: { en: 'Try again!', zh: '再试一次!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -469,7 +469,7 @@ const s1FamilyLesson2: LessonConfig = {
     {
       id: 'stage-6',
       type: 'voice-repeat',
-      prompt: '跟我读: Grandpa',
+      prompt: { en: 'Say: Grandpa', zh: '跟我读: Grandpa' },
       promptAudio: '/audio/s1/family/prompt-say-grandpa.mp3',
       options: [
         {
@@ -482,11 +482,11 @@ const s1FamilyLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '发音真棒!',
+          message: { en: 'Great pronunciation!', zh: '发音真棒!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '继续加油!',
+          message: { en: 'Keep practicing!', zh: '继续加油!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },
@@ -494,7 +494,7 @@ const s1FamilyLesson2: LessonConfig = {
     {
       id: 'stage-7',
       type: 'voice-repeat',
-      prompt: '跟我读: Grandma',
+      prompt: { en: 'Say: Grandma', zh: '跟我读: Grandma' },
       promptAudio: '/audio/s1/family/prompt-say-grandma.mp3',
       options: [
         {
@@ -507,11 +507,11 @@ const s1FamilyLesson2: LessonConfig = {
       ],
       feedback: {
         correct: {
-          message: '发音真棒!',
+          message: { en: 'Great pronunciation!', zh: '发音真棒!' },
           audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: '继续加油!',
+          message: { en: 'Keep practicing!', zh: '继续加油!' },
           audioUrl: '/audio/feedback/try-again.mp3',
         },
       },

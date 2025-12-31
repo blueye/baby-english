@@ -2,12 +2,15 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useUserStore } from '@/stores/userStore'
+import { useTranslation } from '@/stores/languageStore'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
+import LanguageSwitch from '@/components/ui/LanguageSwitch'
 
 const HomePage: React.FC = () => {
     const navigate = useNavigate()
     const { profile, initializeUser, updateConsecutiveDays, resetProgress } = useUserStore()
+    const { t } = useTranslation()
     const [showResetModal, setShowResetModal] = useState(false)
 
     const handleReset = () => {
@@ -36,7 +39,7 @@ const HomePage: React.FC = () => {
             <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 flex items-center justify-center">
                 <div className="text-center">
                     <div className="text-8xl mb-4 animate-bounce">🎓</div>
-                    <p className="text-2xl text-gray-600">加载中...</p>
+                    <p className="text-2xl text-gray-600">{t('loading')}</p>
                 </div>
             </div>
         )
@@ -45,18 +48,23 @@ const HomePage: React.FC = () => {
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-6">
             <div className="max-w-6xl mx-auto">
+                {/* Language Switch */}
+                <div className="flex justify-end mb-4">
+                    <LanguageSwitch />
+                </div>
+
                 {/* Header */}
                 <motion.div
-                    className="text-center mb-12 pt-8"
+                    className="text-center mb-12 pt-4"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                 >
                     <h1 className="text-6xl font-bold mb-4 text-primary">
-                        🎓 Baby English
+                        🎓 {t('appTitle')}
                     </h1>
                     <p className="text-2xl text-gray-600">
-                        和我一起学英语吧！
+                        {t('appSubtitle')}
                     </p>
                 </motion.div>
 
@@ -73,7 +81,7 @@ const HomePage: React.FC = () => {
                                     <div className="text-6xl">👶</div>
                                     <div>
                                         <h2 className="text-3xl font-bold">{profile.name}</h2>
-                                        <p className="text-lg text-gray-600">Level: {profile.level}</p>
+                                        <p className="text-lg text-gray-600">{t('level')}: {profile.level}</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-6">
@@ -108,8 +116,8 @@ const HomePage: React.FC = () => {
                             className="h-64 flex flex-col items-center justify-center cursor-pointer"
                         >
                             <div className="text-8xl mb-4">🗺️</div>
-                            <h3 className="text-3xl font-bold">开始学习</h3>
-                            <p className="text-lg text-gray-600 mt-2">探索学习地图</p>
+                            <h3 className="text-3xl font-bold">{t('startLearning')}</h3>
+                            <p className="text-lg text-gray-600 mt-2">{t('exploreLearningMap')}</p>
                         </Card>
                     </motion.div>
 
@@ -124,8 +132,8 @@ const HomePage: React.FC = () => {
                             className="h-64 flex flex-col items-center justify-center cursor-pointer"
                         >
                             <div className="text-8xl mb-4">🎁</div>
-                            <h3 className="text-3xl font-bold">奖励屋</h3>
-                            <p className="text-lg text-gray-600 mt-2">查看你的收藏</p>
+                            <h3 className="text-3xl font-bold">{t('rewardHouse')}</h3>
+                            <p className="text-lg text-gray-600 mt-2">{t('viewCollection')}</p>
                         </Card>
                     </motion.div>
                 </div>
@@ -144,7 +152,7 @@ const HomePage: React.FC = () => {
                         fullWidth
                         icon={<span className="text-3xl">📝</span>}
                     >
-                        复习岛
+                        {t('reviewIsland')}
                     </Button>
                     <Button
                         onClick={() => setShowResetModal(true)}
@@ -153,7 +161,7 @@ const HomePage: React.FC = () => {
                         fullWidth
                         icon={<span className="text-3xl">🔄</span>}
                     >
-                        重置进度
+                        {t('resetProgress')}
                     </Button>
                 </motion.div>
 
@@ -192,9 +200,9 @@ const HomePage: React.FC = () => {
                             >
                                 <div className="text-center">
                                     <div className="text-6xl mb-4">⚠️</div>
-                                    <h3 className="text-2xl font-bold mb-4">确定要重置吗？</h3>
+                                    <h3 className="text-2xl font-bold mb-4">{t('resetConfirmTitle')}</h3>
                                     <p className="text-gray-600 mb-6">
-                                        这将清除所有学习进度、星星、金币和徽章。此操作无法撤销！
+                                        {t('resetConfirmMessage')}
                                     </p>
                                     <div className="flex gap-4 justify-center">
                                         <Button
@@ -202,7 +210,7 @@ const HomePage: React.FC = () => {
                                             variant="outline"
                                             size="large"
                                         >
-                                            取消
+                                            {t('cancel')}
                                         </Button>
                                         <Button
                                             onClick={handleReset}
@@ -210,7 +218,7 @@ const HomePage: React.FC = () => {
                                             size="large"
                                             className="!bg-red-500 hover:!bg-red-600"
                                         >
-                                            确认重置
+                                            {t('confirmReset')}
                                         </Button>
                                     </div>
                                 </div>
