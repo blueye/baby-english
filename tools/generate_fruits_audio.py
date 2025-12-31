@@ -30,22 +30,26 @@ AUDIO_FILES = {
     "prompt-banana.mp3": "Click on banana",
     "prompt-orange.mp3": "Click on orange",
     "question-banana.mp3": "Which one is a banana?",
+    "question-whats-this-apple.mp3": "What's this fruit?",
     # Lesson 2: grape, watermelon, strawberry
     "prompt-grape.mp3": "Click on grape",
     "prompt-watermelon.mp3": "Click on watermelon",
     "prompt-strawberry.mp3": "Click on strawberry",
     "question-watermelon.mp3": "Which one is big and green?",
+    "question-whats-this-grape.mp3": "What's this fruit?",
     # Lesson 3: pear, peach, mango
     "prompt-pear.mp3": "Click on pear",
     "prompt-peach.mp3": "Click on peach",
     "prompt-mango.mp3": "Click on mango",
     "question-mango.mp3": "Which one is sweet and orange?",
-    # Lesson 4: lemon, pineapple, cherry
-    "prompt-lemon.mp3": "Click on lemon",
-    "prompt-pineapple.mp3": "Click on pineapple",
-    "prompt-cherry.mp3": "Click on cherry",
-    "question-lemon.mp3": "Which one is yellow and sour?",
-    # Word pronunciation (for future use)
+    "question-whats-this-pear.mp3": "What's this fruit?",
+    # Lesson 4: kiwi, blueberry, melon
+    "prompt-kiwi.mp3": "Click on kiwi",
+    "prompt-blueberry.mp3": "Click on blueberry",
+    "prompt-melon.mp3": "Click on melon",
+    "question-kiwi.mp3": "Which one is brown and fuzzy?",
+    "question-whats-this-kiwi.mp3": "What's this fruit?",
+    # Word pronunciation
     "word-apple.mp3": "Apple",
     "word-banana.mp3": "Banana",
     "word-orange.mp3": "Orange",
@@ -55,9 +59,22 @@ AUDIO_FILES = {
     "word-pear.mp3": "Pear",
     "word-peach.mp3": "Peach",
     "word-mango.mp3": "Mango",
-    "word-lemon.mp3": "Lemon",
-    "word-pineapple.mp3": "Pineapple",
-    "word-cherry.mp3": "Cherry",
+    "word-kiwi.mp3": "Kiwi",
+    "word-blueberry.mp3": "Blueberry",
+    "word-melon.mp3": "Melon",
+    # Sentence responses for "What's this fruit?"
+    "sentence-its-an-apple.mp3": "It's an apple",
+    "sentence-its-a-banana.mp3": "It's a banana",
+    "sentence-its-an-orange.mp3": "It's an orange",
+    "sentence-its-a-grape.mp3": "It's a grape",
+    "sentence-its-a-watermelon.mp3": "It's a watermelon",
+    "sentence-its-a-strawberry.mp3": "It's a strawberry",
+    "sentence-its-a-pear.mp3": "It's a pear",
+    "sentence-its-a-peach.mp3": "It's a peach",
+    "sentence-its-a-mango.mp3": "It's a mango",
+    "sentence-its-a-kiwi.mp3": "It's a kiwi",
+    "sentence-its-a-blueberry.mp3": "It's a blueberry",
+    "sentence-its-a-melon.mp3": "It's a melon",
 }
 
 

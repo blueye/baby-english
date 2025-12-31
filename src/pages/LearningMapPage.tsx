@@ -11,7 +11,7 @@ const S1_THEMES = [
     { id: 'colors', name: '颜色', icon: '🎨', lessons: 3 },
     { id: 'animals', name: '动物', icon: '🐱', lessons: 4 },
     { id: 'farm', name: '农场', icon: '🚜', lessons: 3 },
-    { id: 'fruits', name: '水果', icon: '🍎', lessons: 3 },
+    { id: 'fruits', name: '水果', icon: '🍎', lessons: 4 },
     { id: 'social', name: '社交', icon: '👋', lessons: 3 },
 ]
 

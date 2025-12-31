@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Kiwi fruit - brown fuzzy outside, green inside -->
+  <defs>
+    <radialGradient id="kiwiGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#c4e17f;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#8bc34a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#689f38;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Outer brown fuzzy skin -->
+  <ellipse cx="100" cy="100" rx="65" ry="75" fill="#8d6e63" opacity="0.9"/>
+  
+  <!-- Texture dots for fuzzy appearance -->
+  <circle cx="80" cy="70" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="95" cy="65" r="1.5" fill="#5d4037" opacity="0.6"/>
+  <circle cx="110" cy="72" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="75" cy="90" r="1.5" fill="#5d4037" opacity="0.6"/>
+  <circle cx="125" cy="85" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="90" cy="105" r="1.5" fill="#5d4037" opacity="0.6"/>
+  <circle cx="115" cy="110" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="85" cy="125" r="1.5" fill="#5d4037" opacity="0.6"/>
+  <circle cx="105" cy="130" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="120" cy="120" r="1.5" fill="#5d4037" opacity="0.6"/>
+  
+  <!-- Cross-section showing green inside -->
+  <ellipse cx="100" cy="100" rx="45" ry="55" fill="url(#kiwiGradient)"/>
+  
+  <!-- Center white core -->
+  <ellipse cx="100" cy="100" rx="12" ry="15" fill="#f5f5f5"/>
+  
+  <!-- Black seeds radiating from center -->
+  <circle cx="100" cy="85" r="1.5" fill="#212121"/>
+  <circle cx="108" cy="88" r="1.5" fill="#212121"/>
+  <circle cx="113" cy="95" r="1.5" fill="#212121"/>
+  <circle cx="115" cy="105" r="1.5" fill="#212121"/>
+  <circle cx="110" cy="113" r="1.5" fill="#212121"/>
+  <circle cx="100" cy="118" r="1.5" fill="#212121"/>
+  <circle cx="90" cy="115" r="1.5" fill="#212121"/>
+  <circle cx="85" cy="107" r="1.5" fill="#212121"/>
+  <circle cx="87" cy="95" r="1.5" fill="#212121"/>
+  <circle cx="92" cy="88" r="1.5" fill="#212121"/>
+  <circle cx="105" cy="100" r="1.5" fill="#212121"/>
+  <circle cx="95" cy="100" r="1.5" fill="#212121"/>
+</svg>

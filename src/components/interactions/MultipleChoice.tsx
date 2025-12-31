@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
@@ -15,6 +15,7 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
     const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null)
     const [showHint, setShowHint] = useState(false)
     const [shuffledOptions, setShuffledOptions] = useState<typeof stage.options>([]);
+    const audioRef = useRef<HTMLAudioElement | null>(null)
 
     const options = stage.options || []
     const correctOption = options.find((opt) => opt.correct)
@@ -28,6 +29,15 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
         // Shuffle options for randomization
         setShuffledOptions(shuffleArray(options))
     }, [stage.id])
+
+    const playOptionAudio = (audioUrl: string, e: React.MouseEvent) => {
+        e.stopPropagation() // Prevent option selection
+        if (audioRef.current) {
+            audioRef.current.pause()
+        }
+        audioRef.current = new Audio(audioUrl)
+        audioRef.current.play().catch(console.error)
+    }
 
     const handleOptionClick = (optionId: string) => {
         if (feedback) return // Already answered
@@ -134,6 +144,17 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
                                     : {}
                             }
                         >
+                            {/* Audio Play Button (if option has audio) */}
+                            {option.audioUrl && (
+                                <button
+                                    onClick={(e) => playOptionAudio(option.audioUrl!, e)}
+                                    className="flex-shrink-0 w-14 h-14 rounded-full bg-blue-100 hover:bg-blue-200 flex items-center justify-center text-2xl transition-colors"
+                                    disabled={!!feedback}
+                                >
+                                    🔊
+                                </button>
+                            )}
+
                             {/* Image (if provided) */}
                             {option.image && (
                                 <div className="flex-shrink-0">

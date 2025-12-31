@@ -37,6 +37,11 @@ Baby English 是一个专为幼儿园宝宝设计的分级英语学习网站（�
 - 📚 Things（物品）
 - 🚗 Vehicles（交通工具）
 
+### 📌 近期更新 (2026-01-01)
+- 已完成 **18 门 S1 课程**：Numbers(4) + Colors(3) + Animals(4) + Farm(3) + Fruits(4)。
+- 课程数据按主题拆分至 `src/data/lessons/*`，由 `src/data/lessons.ts` 聚合导出 `getLessonById` 等方法，保证原有 API 不变。
+- 学习地图与课程页面已使用聚合数据源。
+
 ---
 
 ## 🏗️ 技术架构
@@ -178,6 +183,20 @@ baby-english/
 ├── tsconfig.json                           # TypeScript 配置（待创建）
 ├── vite.config.ts                          # Vite 配置（待创建）
 └── .gitignore                              # Git 忽略文件
+```
+
+### 当前关键目录（已实现）
+
+```
+src/data/
+├── lessons/           # 按主题拆分的课程数据
+│   ├── numbers.ts
+│   ├── colors.ts
+│   ├── animals.ts
+│   ├── farm.ts
+│   └── fruits.ts
+├── lessons.ts         # 聚合入口 (getLessonById/getAllLessons/getLessonsByTheme)
+└── rewards.ts         # 勋章与贴纸配置
 ```
 
 ---

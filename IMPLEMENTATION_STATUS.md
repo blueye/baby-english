@@ -1,6 +1,6 @@
 # Baby English - 实施进度
 
-> **最后更新**: 2025-12-31
+> **最后更新**: 2026-01-01
 
 ## ✅ 已完成的功能
 
@@ -39,9 +39,12 @@
 - [x] S1-Numbers 完整4课数据 (1-10数字)
 - [x] S1-Colors 完整3课数据 (8种颜色)
 - [x] S1-Animals 完整4课数据 (7种动物: hamster, turtle, goldfish, hippo, elephant, monkey, leopard)
+- [x] S1-Farm 完整3课数据 (cow, pig, sheep, horse, chicken, duck, sounds)
+- [x] S1-Fruits 完整4课数据 (apple, banana, orange, grape, watermelon, strawberry, pear, peach, mango, lemon, pineapple, cherry)
 - [x] 勋章系统数据配置 (13个勋章)
 - [x] 贴纸系统数据配置 (10+贴纸)
 - [x] 自动勋章解锁机制
+- [x] 课程数据重构：按主题拆分至 `src/data/lessons/*` 并在 `src/data/lessons.ts` 聚合
 
 ### 阶段六：Bug修复与优化 (2025-12-31)
 - [x] **修复 Drag-Match 完成后崩溃** - 添加 currentStage 安全检查
@@ -51,29 +54,21 @@
 
 ---
 
-## 📊 项目统计（2025-12-31 更新）
+## 📊 项目统计（2026-01-01 更新）
 
 - **总文件数**: 30+ 个 TypeScript/TSX 文件
 - **代码行数**: 约 5000+ 行
 - **组件数量**: 17 个
 - **页面数量**: 5 个
 - **状态Store**: 2 个
-- **课程数据**: **11 课** (Numbers 4课 + Colors 3课 + Animals 4课)
+- **课程数据**: **18 课** (Numbers 4 + Colors 3 + Animals 4 + Farm 3 + Fruits 4)
 - **交互类型**: **5 种** (全部完成)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)
   - Drag-Match (拖拽匹配)
   - Voice-Repeat (语音跟读)
   - Animal-Identification (动物识别)
-- **音频资源**: 50+ 个 MP3 文件
-  - Feedback: 4 个 (correct, try-again, excellent, good-try)
-  - Numbers: 17 个
-  - Colors: 14 个
-  - Animals: 15+ 个
-- **图片资源**: 27 个 SVG 图标
-  - Numbers: 10 个 (1-10)
-  - Colors: 10 个 (red, blue, yellow, green, orange, purple, brown, black, white)
-  - Animals: 7 个 (hamster, turtle, goldfish, hippo, elephant, monkey, leopard)
+- **音频/图片资源**: 覆盖 Numbers、Colors、Animals、Farm、Fruits 主题所需的核心素材
 - **完成度**: **~70%** (核心功能完整，内容待扩展)
 
 ---
@@ -81,10 +76,8 @@
 ## 🚧 待实现的功能
 
 ### 高优先级 (P0)
-1. **剩余 S1 课程内容** (16课待开发)
+1. **剩余 S1 课程内容** (待开发主题)
    - [ ] S1-Social 3课 (hello, goodbye, please, thank you, sorry)
-   - [ ] S1-Fruits 3课 (apple, banana, orange, grape, watermelon)
-   - [ ] S1-Farm 3课 (cow, pig, sheep, chicken, horse)
    - [ ] S1-Body 2课 (head, hand, foot, eye, ear, mouth)
    - [ ] S1-Family 2课 (mom, dad, brother, sister, grandpa, grandma)
    - [ ] S1-Things 2课 (ball, book, toy, chair, table)
@@ -167,7 +160,8 @@ src/
 │   ├── userStore.ts
 │   └── gameStore.ts
 ├── data/                # 数据 ✅
-│   ├── lessons.ts       # 11课完整数据
+│   ├── lessons/         # 按主题拆分的数据模块 (numbers/colors/animals/farm/fruits)
+│   ├── lessons.ts       # 聚合入口，导出查询方法
 │   └── rewards.ts       # 勋章和贴纸配置
 ├── utils/               # 工具函数 ✅
 │   ├── array.ts         # 数组操作 (shuffleArray)
@@ -236,7 +230,7 @@ yarn build
 3. 移动端触摸体验优化
 
 ### 短期计划 (1-2周)
-1. 完成 Fruits 和 Farm 主题课程
+1. 交付 Social 主题 3 课并启动 Body/Family 课程编写
 2. 实现复习系统基础功能
 3. 添加音效系统（背景音乐+音效分层）
 
@@ -262,4 +256,4 @@ yarn build
 ---
 
 **当前版本**: v0.3.0 (核心功能完整，内容开发中)  
-**最后更新**: 2025-12-31
+**最后更新**: 2026-01-01
