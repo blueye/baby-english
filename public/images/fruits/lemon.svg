@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Lemon body -->
+  <ellipse cx="100" cy="105" rx="50" ry="60" fill="#ffeb3b" stroke="#fdd835" stroke-width="3"/>
+  
+  <!-- Pointy ends -->
+  <ellipse cx="100" cy="45" rx="12" ry="18" fill="#ffeb3b" stroke="#fdd835" stroke-width="3"/>
+  <ellipse cx="100" cy="165" rx="12" ry="18" fill="#ffeb3b" stroke="#fdd835" stroke-width="3"/>
+  
+  <!-- Texture -->
+  <circle cx="100" cy="105" r="50" fill="none" stroke="#f9a825" stroke-width="1" opacity="0.2" stroke-dasharray="1,2"/>
+  
+  <!-- Texture dots -->
+  <circle cx="85" cy="95" r="2" fill="#f57f17" opacity="0.3"/>
+  <circle cx="110" cy="100" r="2" fill="#f57f17" opacity="0.3"/>
+  <circle cx="95" cy="115" r="2" fill="#f57f17" opacity="0.3"/>
+  <circle cx="105" cy="120" r="2" fill="#f57f17" opacity="0.3"/>
+  <circle cx="100" cy="135" r="2" fill="#f57f17" opacity="0.3"/>
+  <circle cx="90" cy="125" r="2" fill="#f57f17" opacity="0.3"/>
+  <circle cx="110" cy="115" r="2" fill="#f57f17" opacity="0.3"/>
+  
+  <!-- Small leaf -->
+  <ellipse cx="105" cy="48" rx="10" ry="14" fill="#66bb6a" stroke="#4caf50" stroke-width="2" transform="rotate(30 105 48)"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="80" cy="85" rx="18" ry="25" fill="white" opacity="0.4"/>
+</svg>

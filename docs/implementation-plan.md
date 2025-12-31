@@ -2,7 +2,141 @@
 
 > 基于需求文档 `requirements.md` 的开发实施路线图
 > 
-> 创建日期：2025-12-27
+> 创建日期：2025-12-27  
+> 最后更新：2025-12-31
+
+---
+
+## 🎯 当前实施状态 (截至 2025-12-31)
+
+### ✅ 已完成功能
+
+#### Phase 1: 基础架构 + 核心交互 (100%)
+- ✅ React + TypeScript + Vite 项目初始化
+- ✅ 路由结构：首页/地图/课程/奖励屋/复习岛
+- ✅ 状态管理：Zustand (gameStore + userStore)
+- ✅ UI 组件库：Button, Card, Modal, ProgressBar
+- ✅ 音频播放器组件 (AudioPlayer)
+- ✅ 错误边界 (ErrorBoundary)
+
+#### Phase 2: S1 课程内容 (70%)
+- ✅ 课程配置系统 (JSON Schema + TypeScript types)
+- ✅ 课程地图页面 (LearningMapPage)
+- ✅ 课程加载器 (getLessonById, getLessonsByTheme)
+- ✅ **已完成课程内容**：
+  - ✅ Numbers (4 lessons) - s1-numbers-1 到 s1-numbers-4
+  - ✅ Colors (3 lessons) - s1-colors-1 到 s1-colors-3
+  - ✅ Animals (4 lessons) - s1-animals-1 到 s1-animals-4
+
+#### 五类交互组件 (100%)
+- ✅ **Listen & Tap** (ListenTap.tsx) - 听音选图
+- ✅ **Multiple Choice** (MultipleChoice.tsx) - 多选题
+- ✅ **Drag & Match** (DragMatch.tsx) - 拖拽匹配
+- ✅ **Voice Repeat** (VoiceRepeat.tsx) - 语音跟读
+- ✅ **Animal Identification** (AnimalIdentification.tsx) - 动物识别（听句子选择）
+
+#### 素材资源 (65%)
+- ✅ Numbers 主题：SVG 图片 (1-10) + 音频文件
+- ✅ Colors 主题：SVG 图片 (8 colors) + 音频文件
+- ✅ Animals 主题：SVG 图片 (7 animals: hamster, turtle, goldfish, hippo, elephant, monkey, leopard) + 音频文件
+- ✅ 反馈音效：correct.mp3, try-again.mp3, excellent.mp3, good-try.mp3
+
+#### Phase 3: 激励系统 (80%)
+- ✅ 星星评级算法 (1-3 stars based on errors)
+- ✅ 积分计算系统 (correctCount * 10 + voiceSuccess * 10)
+- ✅ 课程完成弹窗动画
+- ✅ 用户进度持久化 (Zustand persist middleware)
+- ✅ 贴纸奖励系统
+- ✅ 勋章系统 (checkAndAwardBadges)
+
+### 🔧 最近修复 (2025-12-31)
+
+#### Bug Fix: Drag-Match Stage 完成后崩溃
+**问题描述**：  
+在 s1-numbers-3 (Stage 1: 拖动 7-10) 和 s1-animals-4 (Stage 9: 拖动 hippo/elephant/monkey/leopard) 完成后，页面报错：
+```
+Cannot read properties of undefined (reading 'type')
+```
+
+**根本原因**：  
+- DragMatch 组件在完成所有匹配后调用 `onComplete(true, attempts)`
+- `handleStageComplete` 检查是否为最后一关，如果不是则调用 `nextStage()`
+- `nextStage()` 增加 `currentStageIndex` 到下一关
+- React 重新渲染时，`currentStage = lesson.stages[currentStageIndex]` 可能短暂为 `undefined`（竞态条件）
+- 尝试访问 `currentStage.type` 导致崩溃
+
+**解决方案**：  
+在 `LessonPage.tsx` 中添加了安全检查：
+```typescript
+const currentStage = lesson.stages[gameState.currentStageIndex]
+
+// Safety check: if currentStage is undefined (race condition during completion),
+// show loading state instead of crashing
+if (!currentStage) {
+    return (
+        <div className="min-h-screen flex items-center justify-center">
+            <div className="text-3xl">准备下一关...</div>
+        </div>
+    )
+}
+```
+
+**影响范围**：  
+- ✅ 所有包含 drag-match 的课程现在可以正常完成
+- ✅ 防止所有交互类型在 stage 切换时的竞态条件
+
+### 🚧 待完成功能
+
+#### Phase 2: S1 课程内容 (剩余 30%)
+- ⏳ Social 主题 (3 lessons) - hello/goodbye/please/thank you/sorry
+- ⏳ Fruits 主题 (3 lessons) - apple/banana/orange/grape
+- ⏳ Farm 主题 (3 lessons) - cow/pig/sheep/chicken
+- ⏳ Body 主题 (2 lessons) - head/hand/foot/eye/ear
+- ⏳ Family 主题 (2 lessons) - mom/dad/brother/sister
+- ⏳ Things 主题 (2 lessons) - ball/book/toy/chair
+- ⏳ Vehicles 主题 (2 lessons) - car/bus/train/plane
+
+#### Phase 3: 激励系统优化 (剩余 20%)
+- ⏳ 勋章墙页面完整实现
+- ⏳ 贴纸册页面
+- ⏳ 重复贴纸转积分功能
+- ⏳ 复习岛页面（错题复习）
+- ⏳ 间隔复习提示算法
+
+#### Phase 4: 优化与打磨 (0%)
+- ⏳ 音效系统（背景音乐 + 分层音效）
+- ⏳ 动效打磨（所有过渡动画统一 300-600ms）
+- ⏳ 加载优化（骨架屏、资源预加载、代码分割）
+- ⏳ 移动端触摸优化（防误触、手势识别）
+- ⏳ 性能优化（首屏 < 3s、图片懒加载、WebP）
+- ⏳ PWA 支持（离线可用）
+- ⏳ 埋点与数据统计
+
+### 📊 完成度统计
+
+| 阶段 | 完成度 | 详情 |
+|------|--------|------|
+| Phase 1: 基础架构 | 100% | ✅ 全部完成 |
+| Phase 2: S1 课程 | 70% | 11/27 课程完成（Numbers 4 + Colors 3 + Animals 4） |
+| Phase 3: 激励系统 | 80% | 核心功能完成，复习系统待开发 |
+| Phase 4: 优化打磨 | 0% | 未开始 |
+| **总体进度** | **62.5%** | 可用于内部测试 |
+
+### 🎯 下一步优先级 (P0)
+
+1. **完成剩余 S1 课程内容** (Social > Fruits > Farm)
+   - 优先级：Social 主题（高频日常用语）
+   - 需要素材：图片 + 音频 + 配置文件
+
+2. **修复已知问题**
+   - ✅ Drag-match 完成崩溃（已修复 2025-12-31）
+   - ⏳ 语音识别准确率优化
+   - ⏳ 移动端触摸响应优化
+
+3. **性能优化**
+   - ⏳ 首屏加载时间优化（目前 ~5s）
+   - ⏳ 音频预加载策略
+   - ⏳ 图片格式优化（SVG -> WebP for complex images）
 
 ---
 

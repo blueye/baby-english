@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Apple body -->
+  <ellipse cx="100" cy="120" rx="60" ry="65" fill="#e74c3c" stroke="#c0392b" stroke-width="3"/>
+  <ellipse cx="80" cy="110" rx="25" ry="30" fill="#ff6b6b" opacity="0.4"/>
+  
+  <!-- Leaf -->
+  <ellipse cx="110" cy="50" rx="15" ry="25" fill="#27ae60" stroke="#229954" stroke-width="2" transform="rotate(30 110 50)"/>
+  
+  <!-- Stem -->
+  <rect x="97" y="45" width="6" height="20" fill="#795548" rx="3"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="85" cy="95" rx="20" ry="25" fill="white" opacity="0.3"/>
+</svg>

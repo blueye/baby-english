@@ -21,7 +21,7 @@ const LearningMapPage: React.FC = () => {
 
     const handleThemeClick = (themeId: string) => {
         console.log('[LearningMapPage] Theme clicked:', themeId)
-        
+
         const theme = S1_THEMES.find(t => t.id === themeId)
         if (!theme) return
 

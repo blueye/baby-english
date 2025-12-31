@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { motion, PanInfo } from 'framer-motion'
 import { LessonStage, LessonOption } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
@@ -23,6 +23,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
     const [feedback, setFeedback] = useState<Record<string, 'correct' | 'incorrect'>>({})
     const [completedCount, setCompletedCount] = useState(0)
     const [successMessage, setSuccessMessage] = useState<string>('')
+    const isCompletedRef = useRef(false)
 
     const options = stage.options || []
 
@@ -35,6 +36,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
         setAttempts(0)
         setFeedback({})
         setCompletedCount(0)
+        isCompletedRef.current = false
 
         // Create drop zones from correct options with zone- prefix
         const zones = options
@@ -57,7 +59,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
 
     const handleDragEnd = (
         dragItemId: string,
-        info: PanInfo,
+        _info: PanInfo,
         event: MouseEvent | TouchEvent | PointerEvent
     ) => {
         // Calculate viewport coordinates correctly from the event
@@ -215,7 +217,9 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
                 console.log('[DragMatch] Completed count:', newCount, '/', dropZones.length)
 
                 // Check if all matched
-                if (newCount >= dropZones.length) {
+                if (newCount >= dropZones.length && !isCompletedRef.current) {
+                    console.log('[DragMatch] All items matched! Calling onComplete...')
+                    isCompletedRef.current = true
                     setTimeout(() => {
                         onComplete(true, newAttempts)
                     }, 1000)

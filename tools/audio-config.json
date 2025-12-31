@@ -360,6 +360,108 @@
                 "text": "Repeat after me: Hippo, Elephant, Monkey, Leopard",
                 "path": "/audio/s1/animals/lesson4-voice-prompt.mp3"
             }
+        ],
+        "farm": [
+            {
+                "filename": "prompt-cow.mp3",
+                "text": "Click on the cow",
+                "path": "/audio/s1/farm/prompt-cow.mp3"
+            },
+            {
+                "filename": "prompt-pig.mp3",
+                "text": "Click on the pig",
+                "path": "/audio/s1/farm/prompt-pig.mp3"
+            },
+            {
+                "filename": "prompt-sheep.mp3",
+                "text": "Click on the sheep",
+                "path": "/audio/s1/farm/prompt-sheep.mp3"
+            },
+            {
+                "filename": "which-pig.mp3",
+                "text": "Which one is the pig?",
+                "path": "/audio/s1/farm/which-pig.mp3"
+            },
+            {
+                "filename": "prompt-horse.mp3",
+                "text": "Click on the horse",
+                "path": "/audio/s1/farm/prompt-horse.mp3"
+            },
+            {
+                "filename": "prompt-chicken.mp3",
+                "text": "Click on the chicken",
+                "path": "/audio/s1/farm/prompt-chicken.mp3"
+            },
+            {
+                "filename": "prompt-duck.mp3",
+                "text": "Click on the duck",
+                "path": "/audio/s1/farm/prompt-duck.mp3"
+            },
+            {
+                "filename": "which-chicken.mp3",
+                "text": "Which one is the chicken?",
+                "path": "/audio/s1/farm/which-chicken.mp3"
+            },
+            {
+                "filename": "find-duck.mp3",
+                "text": "Find the duck",
+                "path": "/audio/s1/farm/find-duck.mp3"
+            },
+            {
+                "filename": "sound-moo.mp3",
+                "text": "Listen! Moo moo. What animal makes this sound?",
+                "path": "/audio/s1/farm/sound-moo.mp3"
+            },
+            {
+                "filename": "sound-oink.mp3",
+                "text": "Listen! Oink oink. What animal makes this sound?",
+                "path": "/audio/s1/farm/sound-oink.mp3"
+            },
+            {
+                "filename": "sound-baa.mp3",
+                "text": "Listen! Baa baa. What animal makes this sound?",
+                "path": "/audio/s1/farm/sound-baa.mp3"
+            },
+            {
+                "filename": "what-cow-say.mp3",
+                "text": "What does the cow say?",
+                "path": "/audio/s1/farm/what-cow-say.mp3"
+            },
+            {
+                "filename": "what-pig-say.mp3",
+                "text": "What does the pig say?",
+                "path": "/audio/s1/farm/what-pig-say.mp3"
+            },
+            {
+                "filename": "match-sounds-prompt.mp3",
+                "text": "Match the animals to their sounds",
+                "path": "/audio/s1/farm/match-sounds-prompt.mp3"
+            },
+            {
+                "filename": "whats-on-farm.mp3",
+                "text": "What's on the farm?",
+                "path": "/audio/s1/farm/whats-on-farm.mp3"
+            },
+            {
+                "filename": "drag-animals-prompt.mp3",
+                "text": "Drag the words to match the animals",
+                "path": "/audio/s1/farm/drag-animals-prompt.mp3"
+            },
+            {
+                "filename": "lesson1-voice-prompt.mp3",
+                "text": "Repeat after me: Cow, Pig, Sheep",
+                "path": "/audio/s1/farm/lesson1-voice-prompt.mp3"
+            },
+            {
+                "filename": "lesson2-voice-prompt.mp3",
+                "text": "Repeat after me: Horse, Chicken, Duck",
+                "path": "/audio/s1/farm/lesson2-voice-prompt.mp3"
+            },
+            {
+                "filename": "lesson3-voice-prompt.mp3",
+                "text": "Repeat the animal sounds: Moo, Oink, Baa",
+                "path": "/audio/s1/farm/lesson3-voice-prompt.mp3"
+            }
         ]
     }
 }

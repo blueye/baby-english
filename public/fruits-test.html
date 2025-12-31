@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruits Resources Test - Baby English</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #fa709a;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .status {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .fruit-card {
+            background: #fff9f0;
+            border: 2px solid #fee140;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .fruit-card h3 {
+            color: #fa709a;
+            margin-bottom: 15px;
+        }
+
+        .fruit-image {
+            width: 150px;
+            height: 150px;
+            margin: 15px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+            border: 2px solid #fee140;
+        }
+
+        .fruit-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .audio-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .audio-btn {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: #27ae60;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .summary {
+            background: #fff3e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .summary h2 {
+            color: #fa709a;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #fa709a;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🍎 水果主题资源测试</h1>
+
+        <div class="status">
+            <strong>✅ 资源生成完成！</strong><br>
+            所有音频和图片文件已成功创建。点击下方按钮测试每个资源。
+        </div>
+
+        <div class="grid" id="fruitsGrid"></div>
+
+        <div class="summary">
+            <h2>📊 测试统计</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="imageSuccess">0</div>
+                    <div class="stat-label">图片加载成功</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="audioSuccess">0</div>
+                    <div class="stat-label">音频加载成功</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="totalTests">0</div>
+                    <div class="stat-label">总测试数</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fruits = [
+            { name: 'apple', chinese: '苹果', lesson: 1 },
+            { name: 'banana', chinese: '香蕉', lesson: 1 },
+            { name: 'orange', chinese: '橙子', lesson: 1 },
+            { name: 'grape', chinese: '葡萄', lesson: 2 },
+            { name: 'watermelon', chinese: '西瓜', lesson: 2 },
+            { name: 'strawberry', chinese: '草莓', lesson: 2 },
+            { name: 'pear', chinese: '梨', lesson: 3 },
+            { name: 'peach', chinese: '桃子', lesson: 3 },
+            { name: 'mango', chinese: '芒果', lesson: 3 },
+            { name: 'lemon', chinese: '柠檬', lesson: 4 },
+            { name: 'pineapple', chinese: '菠萝', lesson: 4 },
+            { name: 'cherry', chinese: '樱桃', lesson: 4 }
+        ];
+
+        let imageSuccessCount = 0;
+        let audioSuccessCount = 0;
+        let totalTests = 0;
+
+        function updateStats() {
+            document.getElementById('imageSuccess').textContent = imageSuccessCount;
+            document.getElementById('audioSuccess').textContent = audioSuccessCount;
+            document.getElementById('totalTests').textContent = totalTests;
+        }
+
+        function playAudio(url, button) {
+            const audio = new Audio(url);
+            button.textContent = '▶️ 播放中...';
+            button.disabled = true;
+
+            audio.onended = () => {
+                button.textContent = '🔊 ' + button.dataset.originalText;
+                button.disabled = false;
+                audioSuccessCount++;
+                totalTests++;
+                updateStats();
+            };
+
+            audio.onerror = (e) => {
+                button.textContent = '❌ 加载失败';
+                button.style.background = '#e74c3c';
+                console.error('Audio error:', url, e);
+                totalTests++;
+                updateStats();
+            };
+
+            audio.play();
+        }
+
+        function createFruitCard(fruit) {
+            const card = document.createElement('div');
+            card.className = 'fruit-card';
+
+            const title = document.createElement('h3');
+            title.textContent = `${fruit.name.charAt(0).toUpperCase() + fruit.name.slice(1)} (${fruit.chinese})`;
+            card.appendChild(title);
+
+            const lessonTag = document.createElement('div');
+            lessonTag.style.cssText = 'color: #666; font-size: 0.9em; margin-bottom: 10px;';
+            lessonTag.textContent = `Lesson ${fruit.lesson}`;
+            card.appendChild(lessonTag);
+
+            // Image
+            const imageContainer = document.createElement('div');
+            imageContainer.className = 'fruit-image';
+            const img = document.createElement('img');
+            const imagePath = `/images/fruits/${fruit.name}.svg`;
+            img.src = imagePath;
+            img.alt = fruit.name;
+            img.onload = () => {
+                imageSuccessCount++;
+                totalTests++;
+                updateStats();
+                const msg = document.createElement('div');
+                msg.className = 'success';
+                msg.textContent = '✅ 图片加载成功';
+                card.appendChild(msg);
+            };
+            img.onerror = () => {
+                totalTests++;
+                updateStats();
+                const msg = document.createElement('div');
+                msg.className = 'error';
+                msg.textContent = '❌ 图片加载失败';
+                card.appendChild(msg);
+            };
+            imageContainer.appendChild(img);
+            card.appendChild(imageContainer);
+
+            // Audio controls
+            const audioControls = document.createElement('div');
+            audioControls.className = 'audio-controls';
+
+            // Prompt audio
+            const promptBtn = document.createElement('button');
+            promptBtn.className = 'audio-btn';
+            promptBtn.textContent = `🔊 提示音`;
+            promptBtn.dataset.originalText = '提示音';
+            promptBtn.onclick = () => playAudio(`/audio/s1/fruits/prompt-${fruit.name}.mp3`, promptBtn);
+            audioControls.appendChild(promptBtn);
+
+            // Word audio
+            const wordBtn = document.createElement('button');
+            wordBtn.className = 'audio-btn';
+            wordBtn.textContent = `🔊 单词发音`;
+            wordBtn.dataset.originalText = '单词发音';
+            wordBtn.onclick = () => playAudio(`/audio/s1/fruits/word-${fruit.name}.mp3`, wordBtn);
+            audioControls.appendChild(wordBtn);
+
+            card.appendChild(audioControls);
+            return card;
+        }
+
+        // Initialize
+        const grid = document.getElementById('fruitsGrid');
+        fruits.forEach(fruit => {
+            grid.appendChild(createFruitCard(fruit));
+        });
+
+        console.log('🍎 Fruits Resources Test loaded');
+        console.log('📊 Total fruits:', fruits.length);
+        console.log('📂 Image path: /images/fruits/');
+        console.log('📂 Audio path: /audio/s1/fruits/');
+    </script>
+</body>
+
+</html>

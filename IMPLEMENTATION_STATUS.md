@@ -1,5 +1,7 @@
 # Baby English - 实施进度
 
+> **最后更新**: 2025-12-31
+
 ## ✅ 已完成的功能
 
 ### 阶段一：基础架构 (已完成 100%)
@@ -15,71 +17,86 @@
 - [x] Card 组件 - 支持多种变体和状态
 - [x] ProgressBar 组件 - 进度可视化
 - [x] Modal 组件 - 对话框和弹窗
+- [x] 错误边界组件 (ErrorBoundary)
 
 ### 阶段三：核心功能组件 (已完成 100%)
 - [x] 音频播放器 (AudioPlayer) - 基于 Howler.js
-- [x] Listen-Tap 交互组件 - 完整实现
-- [x] Multiple-Choice 交互组件 - 完整实现
-- [x] Drag-Match 交互组件 - 完整实现
+- [x] Listen-Tap 交互组件 - 完整实现，选项随机化
+- [x] Multiple-Choice 交互组件 - 完整实现，选项随机化
+- [x] Drag-Match 交互组件 - 完整实现，智能碰撞检测
 - [x] Voice-Repeat 交互组件 - 完整实现（可选）
+- [x] Animal-Identification 交互组件 - 新增，句子级别识别
 
 ### 阶段四：页面实现 (已完成 100%)
 - [x] 首页 (HomePage) - 用户信息展示和导航
-- [x] 学习地图页 (LearningMapPage) - S1主题展示
-- [x] 课程页面 (LessonPage) - 支持所有交互类型
+- [x] 学习地图页 (LearningMapPage) - S1主题展示，支持多主题
+- [x] 课程页面 (LessonPage) - 支持5种交互类型
 - [x] 奖励屋页面 (RewardPage) - 显示勋章和贴纸
 - [x] 复习岛页面 (ReviewPage) - 占位页面
 
 ### 阶段五：数据和状态 (已完成 100%)
 - [x] LocalStorage 持久化 (通过 Zustand persist)
-- [x] S1-Numbers 完整4课数据
-- [x] S1-Colors 完整3课数据
+- [x] S1-Numbers 完整4课数据 (1-10数字)
+- [x] S1-Colors 完整3课数据 (8种颜色)
+- [x] S1-Animals 完整4课数据 (7种动物: hamster, turtle, goldfish, hippo, elephant, monkey, leopard)
 - [x] 勋章系统数据配置 (13个勋章)
 - [x] 贴纸系统数据配置 (10+贴纸)
 - [x] 自动勋章解锁机制
 
+### 阶段六：Bug修复与优化 (2025-12-31)
+- [x] **修复 Drag-Match 完成后崩溃** - 添加 currentStage 安全检查
+- [x] **修复 TypeScript 编译错误** - Date 类型转换和未使用变量
+- [x] **选项随机化** - ListenTap 和 MultipleChoice 使用 Fisher-Yates 算法
+- [x] **数组工具函数测试** - 完整的单元测试覆盖
+
 ---
 
-## 📊 项目统计（更新）
+## 📊 项目统计（2025-12-31 更新）
 
-- **总文件数**: 26 个 TypeScript/TSX 文件
-- **代码行数**: 约 3500+ 行
-- **组件数量**: 15 个
+- **总文件数**: 30+ 个 TypeScript/TSX 文件
+- **代码行数**: 约 5000+ 行
+- **组件数量**: 17 个
 - **页面数量**: 5 个
 - **状态Store**: 2 个
-- **课程数据**: 7 课 (Numbers 4课 + Colors 3课)
-- **交互类型**: 4 种 (全部完成)
-- **音频资源**: 34 个 MP3 文件 (feedback 3 + numbers 17 + colors 14)
-- **图片资源**: 20 个 SVG 图标 (numbers 10 + colors 10)
-- **完成度**: ~92%
+- **课程数据**: **11 课** (Numbers 4课 + Colors 3课 + Animals 4课)
+- **交互类型**: **5 种** (全部完成)
+  - Listen-Tap (听音选图)
+  - Multiple-Choice (多选题)
+  - Drag-Match (拖拽匹配)
+  - Voice-Repeat (语音跟读)
+  - Animal-Identification (动物识别)
+- **音频资源**: 50+ 个 MP3 文件
+  - Feedback: 4 个 (correct, try-again, excellent, good-try)
+  - Numbers: 17 个
+  - Colors: 14 个
+  - Animals: 15+ 个
+- **图片资源**: 27 个 SVG 图标
+  - Numbers: 10 个 (1-10)
+  - Colors: 10 个 (red, blue, yellow, green, orange, purple, brown, black, white)
+  - Animals: 7 个 (hamster, turtle, goldfish, hippo, elephant, monkey, leopard)
+- **完成度**: **~70%** (核心功能完整，内容待扩展)
 
 ---
 
 ## 🚧 待实现的功能
 
-### 高优先级 (P0) - 全部完成 ✅
-1. **完善交互组件**
-   - [x] Multiple-Choice 交互组件
-   - [x] Drag-Match 交互组件
-   - [x] Voice-Repeat 交互组件（可选）
+### 高优先级 (P0)
+1. **剩余 S1 课程内容** (16课待开发)
+   - [ ] S1-Social 3课 (hello, goodbye, please, thank you, sorry)
+   - [ ] S1-Fruits 3课 (apple, banana, orange, grape, watermelon)
+   - [ ] S1-Farm 3课 (cow, pig, sheep, chicken, horse)
+   - [ ] S1-Body 2课 (head, hand, foot, eye, ear, mouth)
+   - [ ] S1-Family 2课 (mom, dad, brother, sister, grandpa, grandma)
+   - [ ] S1-Things 2课 (ball, book, toy, chair, table)
+   - [ ] S1-Vehicles 2课 (car, bus, train, plane, bike)
 
-2. **课程数据完善**
-   - [x] S1-Numbers 完整4课数据
-   - [x] S1-Colors 3课数据
-   - [ ] S1-Social 3课数据（规划中，未实现）
+2. **Bug修复与优化**
+   - [x] Drag-Match 完成后崩溃 (已修复 2025-12-31)
+   - [ ] 语音识别准确率优化
+   - [ ] 移动端触摸响应优化
+   - [ ] 首屏加载时间优化 (目标 < 3s)
 
-3. **星星评分系统**
-   - [x] 完善评分逻辑
-   - [x] 星星动画效果
-   - [x] 评分标准实现
-
-4. **积分和奖励系统**
-   - [x] 勋章解锁逻辑
-   - [x] 贴纸收集系统
-   - [x] 勋章/贴纸数据配置
-
-### 中优先级 (P1) - 部分完成
-5. **课程播放器优化**
+### 中优先级 (P1)
    - [ ] 时间跟踪功能
    - [ ] 暂停/继续功能
    - [x] 课程进度保存（已有基础实现）
@@ -132,12 +149,14 @@ src/
 │   │   ├── Card.tsx
 │   │   ├── Modal.tsx
 │   │   └── ProgressBar.tsx
-│   ├── interactions/    # 交互组件
+│   ├── interactions/    # 交互组件 ✅
 │   │   ├── ListenTap.tsx ✅
-│   │   ├── MultipleChoice.tsx 🚧
-│   │   ├── DragMatch.tsx 🚧
-│   │   └── VoiceRepeat.tsx 🚧
-│   └── AudioPlayer.tsx  ✅
+│   │   ├── MultipleChoice.tsx ✅
+│   │   ├── DragMatch.tsx ✅
+│   │   ├── VoiceRepeat.tsx ✅
+│   │   └── AnimalIdentification.tsx ✅
+│   ├── AudioPlayer.tsx  ✅
+│   └── ErrorBoundary.tsx ✅
 ├── pages/               # 页面 ✅
 │   ├── HomePage.tsx
 │   ├── LearningMapPage.tsx
@@ -147,8 +166,12 @@ src/
 ├── stores/              # 状态管理 ✅
 │   ├── userStore.ts
 │   └── gameStore.ts
-├── data/                # 数据
-│   └── lessons.ts       # 课程数据 🚧
+├── data/                # 数据 ✅
+│   ├── lessons.ts       # 11课完整数据
+│   └── rewards.ts       # 勋章和贴纸配置
+├── utils/               # 工具函数 ✅
+│   ├── array.ts         # 数组操作 (shuffleArray)
+│   └── array.test.ts    # 单元测试
 ├── types/               # 类型定义 ✅
 │   └── index.ts
 ├── routes/              # 路由配置 ✅
@@ -207,13 +230,36 @@ yarn build
 
 ## 🎯 下一步计划
 
-1. 实现 Multiple-Choice 交互组件
-2. 完善 S1-Numbers 全部4课数据
-3. 准备音频和图片资源
-4. 实现星星评分动画
-5. 添加更多主题课程
+### 立即行动 (本周)
+1. 完成 Social 主题 3 课内容（高频日常用语）
+2. 优化首屏加载时间（资源预加载）
+3. 移动端触摸体验优化
+
+### 短期计划 (1-2周)
+1. 完成 Fruits 和 Farm 主题课程
+2. 实现复习系统基础功能
+3. 添加音效系统（背景音乐+音效分层）
+
+### 中期计划 (1个月)
+1. 完成全部 S1 课程内容 (27课)
+2. 性能优化和 PWA 支持
+3. 内部测试和 UX 调整
 
 ---
 
-**当前版本**: v0.1.0 (基础架构完成)  
-**最后更新**: 2025-12-27
+## 🐛 已知问题
+
+### 已修复
+- [x] Drag-Match 完成后页面崩溃 (2025-12-31 修复)
+- [x] TypeScript 编译错误 (2025-12-31 修复)
+- [x] ListenTap/MultipleChoice 选项顺序固定 (已实现随机化)
+
+### 待修复
+- [ ] 首屏加载时间较长 (~5s)
+- [ ] 语音识别在某些设备上准确率低
+- [ ] 移动端触摸区域偶尔不响应
+
+---
+
+**当前版本**: v0.3.0 (核心功能完整，内容开发中)  
+**最后更新**: 2025-12-31

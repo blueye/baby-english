@@ -1,0 +1,48 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="200" height="200" fill="#E1F5FE" rx="20"/>
+  
+  <!-- Water -->
+  <ellipse cx="100" cy="150" rx="70" ry="15" fill="#81D4FA" opacity="0.6"/>
+  <path d="M 30 145 Q 50 140 70 145 Q 90 150 110 145 Q 130 140 150 145 Q 165 148 170 145" stroke="#4FC3F7" stroke-width="2" fill="none"/>
+  
+  <!-- Body -->
+  <ellipse cx="105" cy="110" rx="40" ry="30" fill="#FFEB3B" stroke="#F57F17" stroke-width="2"/>
+  
+  <!-- Wing -->
+  <ellipse cx="125" cy="108" rx="18" ry="20" fill="#FDD835" stroke="#F57F17" stroke-width="1.5" transform="rotate(20 125 108)"/>
+  <path d="M 125 100 Q 135 105 130 115" stroke="#F57F17" stroke-width="1.5" fill="none"/>
+  <path d="M 128 102 Q 138 107 133 117" stroke="#F57F17" stroke-width="1.5" fill="none"/>
+  
+  <!-- Head -->
+  <circle cx="85" cy="80" r="22" fill="#FFEB3B" stroke="#F57F17" stroke-width="2"/>
+  
+  <!-- Beak -->
+  <ellipse cx="72" cy="82" rx="12" ry="8" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+  <line x1="72" y1="82" x2="78" y2="82" stroke="#E65100" stroke-width="1.5"/>
+  
+  <!-- Eye -->
+  <circle cx="88" cy="76" r="4" fill="#212121"/>
+  <circle cx="89" cy="75" r="1.5" fill="#FFF"/>
+  
+  <!-- Cheek spot -->
+  <circle cx="95" cy="85" r="3" fill="#FF9800" opacity="0.6"/>
+  
+  <!-- Neck -->
+  <path d="M 85 100 Q 88 105 95 108" stroke="#F57F17" stroke-width="2" fill="none"/>
+  
+  <!-- Legs in water -->
+  <line x1="95" y1="135" x2="90" y2="148" stroke="#FF9800" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="135" x2="115" y2="148" stroke="#FF9800" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Webbed feet -->
+  <ellipse cx="90" cy="150" rx="8" ry="4" fill="#FF9800" stroke="#E65100" stroke-width="1"/>
+  <ellipse cx="115" cy="150" rx="8" ry="4" fill="#FF9800" stroke="#E65100" stroke-width="1"/>
+  
+  <!-- Tail -->
+  <path d="M 142 115 L 155 110 L 152 120 L 145 122 Z" fill="#FDD835" stroke="#F57F17" stroke-width="1.5"/>
+  <path d="M 145 118 L 158 113 L 155 123 Z" fill="#FFEB3B" stroke="#F57F17" stroke-width="1.5"/>
+  
+  <!-- Label -->
+  <text x="100" y="185" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#F57F17">Duck</text>
+</svg>

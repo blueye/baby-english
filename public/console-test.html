@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Test - Baby English</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .card {
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .btn-orange {
+            background: #FF9800;
+        }
+        .btn-orange:hover {
+            background: #F57C00;
+        }
+        .btn-green {
+            background: #4CAF50;
+        }
+        .btn-green:hover {
+            background: #45a049;
+        }
+        h1 {
+            text-align: center;
+            font-size: 48px;
+            margin: 0 0 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .step {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        .step h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .console-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        .console-output .timestamp {
+            color: #858585;
+        }
+        .console-output .info {
+            color: #4fc3f7;
+        }
+        .console-output .success {
+            color: #81c784;
+        }
+        .console-output .error {
+            color: #e57373;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #856404;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 控制台测试页面</h1>
+    
+    <div class="card">
+        <h2>📋 测试步骤</h2>
+        <div class="step">
+            <h3>1️⃣ 打开浏览器控制台</h3>
+            <p>按 <span class="highlight">F12</span> 或 <span class="highlight">Ctrl+Shift+I</span> (Windows/Linux)</p>
+            <p>或 <span class="highlight">Cmd+Option+I</span> (Mac)</p>
+        </div>
+        
+        <div class="step">
+            <h3>2️⃣ 点击下面的按钮</h3>
+            <button class="btn btn-green" onclick="testConsole()">
+                🧪 测试控制台输出
+            </button>
+        </div>
+        
+        <div class="step">
+            <h3>3️⃣ 访问应用页面</h3>
+            <a href="/" class="btn">🏠 首页</a>
+            <a href="/#/map" class="btn">🗺️ 学习地图</a>
+            <a href="/#/lesson/s1-animals-4" class="btn btn-orange">🦛 Animals Lesson 4</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>✅ 期望看到的日志</h2>
+        <div class="console-output">
+<span class="timestamp">[main.tsx]</span> <span class="info">🚀 Baby English Starting...</span>
+<span class="timestamp">[App.tsx]</span> <span class="info">🎓 Baby English App Started!</span>
+<span class="timestamp">[HomePage]</span> <span class="info">Component mounted</span>
+<span class="timestamp">[LessonPage]</span> <span class="info">Loading lesson: s1-animals-4</span>
+<span class="timestamp">[Lessons]</span> <span class="info">getLessonById called with: s1-animals-4</span>
+<span class="timestamp">[Lessons]</span> <span class="success">Found lesson: s1-animals-4</span>
+<span class="timestamp">[DragMatch]</span> <span class="info">Initializing stage: stage-9</span>
+<span class="timestamp">[DragMatch]</span> <span class="info">Drag ended for item: opt-1</span>
+<span class="timestamp">[DragMatch]</span> <span class="success">✓ Correct match!</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🐛 如果没有看到日志</h2>
+        <ul style="line-height: 2;">
+            <li>✓ 确认控制台已打开（F12）</li>
+            <li>✓ 检查控制台的"过滤器"是否清空</li>
+            <li>✓ 确认"级别"选择了 Info/Log/Debug</li>
+            <li>✓ 尝试刷新页面（Ctrl+R）</li>
+            <li>✓ 检查是否有 JavaScript 错误（红色）</li>
+            <li>✓ 尝试点击上面的"测试控制台输出"按钮</li>
+        </ul>
+    </div>
+
+    <script>
+        function testConsole() {
+            console.clear()
+            console.log('%c====================================', 'color: #667eea; font-weight: bold')
+            console.log('%c🧪 Console Test - Working!', 'color: #4CAF50; font-size: 24px; font-weight: bold')
+            console.log('%c====================================', 'color: #667eea; font-weight: bold')
+            console.log('')
+            console.log('%c✅ 如果你能看到这条消息，说明控制台工作正常！', 'color: #4CAF50; font-size: 16px')
+            console.log('')
+            console.log('%c现在尝试访问应用的其他页面，应该能看到更多日志。', 'color: #2196F3; font-size: 14px')
+            console.log('')
+            console.table({
+                '浏览器': navigator.userAgent.split(' ').pop(),
+                '时间': new Date().toLocaleString(),
+                'URL': window.location.href,
+                '状态': '✓ 控制台正常'
+            })
+            
+            alert('✅ 控制台测试成功！\n\n请查看浏览器控制台（F12）查看详细输出。')
+        }
+        
+        // Auto-run on load
+        console.clear()
+        console.log('%c🔍 Console Test Page Loaded', 'color: #FF9800; font-size: 20px; font-weight: bold')
+        console.log('当前时间:', new Date().toLocaleString())
+        console.log('页面URL:', window.location.href)
+        console.log('')
+        console.log('%c💡 提示：点击页面上的"测试控制台输出"按钮来验证控制台是否正常工作', 'color: #2196F3')
+        console.log('')
+    </script>
+</body>
+</html>

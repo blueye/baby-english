@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Pineapple body -->
+  <ellipse cx="100" cy="120" rx="50" ry="65" fill="#ffc107" stroke="#ff9800" stroke-width="3"/>
+  
+  <!-- Diamond pattern -->
+  <path d="M 75 80 L 85 90 L 75 100 L 65 90 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  <path d="M 100 80 L 110 90 L 100 100 L 90 90 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  <path d="M 125 80 L 135 90 L 125 100 L 115 90 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  
+  <path d="M 75 105 L 85 115 L 75 125 L 65 115 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  <path d="M 100 105 L 110 115 L 100 125 L 90 115 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  <path d="M 125 105 L 135 115 L 125 125 L 115 115 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  
+  <path d="M 75 130 L 85 140 L 75 150 L 65 140 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  <path d="M 100 130 L 110 140 L 100 150 L 90 140 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  <path d="M 125 130 L 135 140 L 125 150 L 115 140 Z" fill="none" stroke="#f57c00" stroke-width="2"/>
+  
+  <!-- Dots in pattern -->
+  <circle cx="75" cy="90" r="2" fill="#6d4c41"/>
+  <circle cx="100" cy="90" r="2" fill="#6d4c41"/>
+  <circle cx="125" cy="90" r="2" fill="#6d4c41"/>
+  <circle cx="75" cy="115" r="2" fill="#6d4c41"/>
+  <circle cx="100" cy="115" r="2" fill="#6d4c41"/>
+  <circle cx="125" cy="115" r="2" fill="#6d4c41"/>
+  <circle cx="75" cy="140" r="2" fill="#6d4c41"/>
+  <circle cx="100" cy="140" r="2" fill="#6d4c41"/>
+  <circle cx="125" cy="140" r="2" fill="#6d4c41"/>
+  
+  <!-- Crown (leaves on top) -->
+  <path d="M 85 60 L 80 35 L 88 55 Z" fill="#4caf50" stroke="#388e3c" stroke-width="2"/>
+  <path d="M 92 58 L 90 30 L 94 55 Z" fill="#4caf50" stroke="#388e3c" stroke-width="2"/>
+  <path d="M 100 55 L 100 25 L 102 55 Z" fill="#4caf50" stroke="#388e3c" stroke-width="2"/>
+  <path d="M 108 58 L 110 30 L 106 55 Z" fill="#4caf50" stroke="#388e3c" stroke-width="2"/>
+  <path d="M 115 60 L 120 35 L 112 55 Z" fill="#4caf50" stroke="#388e3c" stroke-width="2"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="80" cy="95" rx="15" ry="20" fill="white" opacity="0.3"/>
+</svg>

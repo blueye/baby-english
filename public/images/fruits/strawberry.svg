@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Strawberry body -->
+  <path d="M 100 60 Q 80 70 70 90 Q 65 110 70 130 Q 80 150 100 160 Q 120 150 130 130 Q 135 110 130 90 Q 120 70 100 60 Z" fill="#e74c3c" stroke="#c0392b" stroke-width="3"/>
+  
+  <!-- Leaves on top -->
+  <path d="M 85 62 L 75 50 L 80 62 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  <path d="M 95 58 L 90 45 L 93 58 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  <path d="M 105 58 L 110 45 L 107 58 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  <path d="M 115 62 L 125 50 L 120 62 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  
+  <!-- Seeds (little dots) -->
+  <ellipse cx="85" cy="85" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="100" cy="80" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="115" cy="85" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="90" cy="100" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="110" cy="100" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="95" cy="115" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="105" cy="115" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="100" cy="130" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="85" cy="120" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="115" cy="120" rx="3" ry="4" fill="#f1c40f"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="80" cy="75" rx="10" ry="15" fill="white" opacity="0.3"/>
+</svg>

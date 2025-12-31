@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Animals Lesson 4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+        h1 {
+            color: #333;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .images {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .image-box {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+        .image-box img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+        .image-box p {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🐘 Animals Lesson 4 Test Page</h1>
+    
+    <div class="card">
+        <h2>Quick Links</h2>
+        <a href="/#/lesson/s1-animals-1" class="btn">Lesson 1: Hamster, Turtle, Goldfish</a>
+        <a href="/#/lesson/s1-animals-2" class="btn">Lesson 2: Practice</a>
+        <a href="/#/lesson/s1-animals-3" class="btn">Lesson 3: Review</a>
+        <a href="/#/lesson/s1-animals-4" class="btn" style="background: #FF9800;">Lesson 4: Hippo, Elephant, Monkey, Leopard</a>
+    </div>
+
+    <div class="card">
+        <h2>Lesson 4 Content</h2>
+        <div class="info">
+            <p><strong>Target Words:</strong> hippo (河马), elephant (大象), monkey (猴子), leopard (豹子)</p>
+            <p><strong>Stages:</strong> 10 stages total</p>
+            <ul>
+                <li>Stage 1-4: Listen and tap (individual animals)</li>
+                <li>Stage 5-8: Animal identification ("What's this animal?")</li>
+                <li>Stage 9: Drag and match (NEW - test the drag fix!)</li>
+                <li>Stage 10: Voice repeat (optional)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Animal Images</h2>
+        <div class="images">
+            <div class="image-box">
+                <img src="/images/animals/hippo.svg" alt="Hippo" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22>🦛</text></svg>'">
+                <p>Hippo 🦛</p>
+            </div>
+            <div class="image-box">
+                <img src="/images/animals/elephant.svg" alt="Elephant" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22>🐘</text></svg>'">
+                <p>Elephant 🐘</p>
+            </div>
+            <div class="image-box">
+                <img src="/images/animals/monkey.svg" alt="Monkey" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22>🐵</text></svg>'">
+                <p>Monkey 🐵</p>
+            </div>
+            <div class="image-box">
+                <img src="/images/animals/leopard.svg" alt="Leopard" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><text x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2240%22>🐆</text></svg>'">
+                <p>Leopard 🐆</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Debug Instructions</h2>
+        <ol>
+            <li>Click the orange "Lesson 4" button above</li>
+            <li>Open browser console (F12)</li>
+            <li>Look for logs starting with <code>[LessonPage]</code>, <code>[Lessons]</code>, <code>[DragMatch]</code></li>
+            <li>When you reach the drag-match stage (stage 9), try dragging words multiple times</li>
+            <li>Check console for detailed drag behavior logs</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>Expected Console Output</h2>
+        <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">
+[LessonPage] Loading lesson: s1-animals-4
+[Lessons] All available lessons: [...]
+[Lessons] Filtering by theme: Animals
+[Lessons] Filtered lessons: [{id: "s1-animals-1", ...}, ..., {id: "s1-animals-4", ...}]
+[LessonPage] Lesson data: {id: "s1-animals-4", title: "小动物 4", stages: 10}
+[DragMatch] Initializing stage: stage-9
+[DragMatch] Options: [4 items]
+[DragMatch] Drop zones: [4 zones]
+[DragMatch] Shuffled drag items: [4 items]
+[DragMatch] Drag ended for item: opt-X
+[DragMatch] Drag center position: {x: ..., y: ...}
+        </pre>
+    </div>
+
+    <script>
+        console.log('%c🦛 Animals Lesson 4 Test Page Loaded', 'color: #FF9800; font-size: 20px; font-weight: bold');
+        console.log('Click any lesson button above to start testing');
+    </script>
+</body>
+</html>

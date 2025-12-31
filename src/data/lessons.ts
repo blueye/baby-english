@@ -1789,6 +1789,1675 @@ const s1AnimalsLesson4: LessonConfig = {
   },
 }
 
+// ==================== S1 Farm Lessons ====================
+
+// S1 Farm Lesson 1: Cow, Pig, Sheep
+const s1FarmLesson1: LessonConfig = {
+  id: 's1-farm-1',
+  level: 'S1',
+  theme: 'Farm',
+  title: '农场动物 1',
+  description: '学习农场动物: cow, pig, sheep',
+  targetWords: ['cow', 'pig', 'sheep'],
+  order: 1,
+  stages: [
+    // Stage 1: Listen & Tap - Cow
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '点击 cow (奶牛)',
+      promptAudio: '/audio/s1/farm/prompt-cow.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow',
+          image: '/images/farm/cow.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig',
+          text: 'Pig',
+          image: '/images/farm/pig.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep',
+          text: 'Sheep',
+          image: '/images/farm/sheep.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! It\'s a cow!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen & Tap - Pig
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '点击 pig (猪)',
+      promptAudio: '/audio/s1/farm/prompt-pig.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow',
+          image: '/images/farm/cow.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig',
+          text: 'Pig',
+          image: '/images/farm/pig.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep',
+          text: 'Sheep',
+          image: '/images/farm/sheep.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s a pig!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再想想!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Listen & Tap - Sheep
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击 sheep (绵羊)',
+      promptAudio: '/audio/s1/farm/prompt-sheep.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow',
+          image: '/images/farm/cow.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig',
+          text: 'Pig',
+          image: '/images/farm/pig.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep',
+          text: 'Sheep',
+          image: '/images/farm/sheep.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太好了! It\'s a sheep!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '试试其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Multiple Choice Review - Mix all three
+    {
+      id: 'stage-4',
+      type: 'multiple-choice',
+      prompt: '哪个是 pig?',
+      promptAudio: '/audio/s1/farm/which-pig.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow',
+          image: '/images/farm/cow.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig',
+          text: 'Pig',
+          image: '/images/farm/pig.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep',
+          text: 'Sheep',
+          image: '/images/farm/sheep.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '完美!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '听听声音提示!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 5: Drag and Match
+    {
+      id: 'stage-5',
+      type: 'drag-match',
+      prompt: '把单词拖到对应的动物',
+      promptAudio: '/audio/s1/farm/drag-animals-prompt.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow',
+          image: '/images/farm/cow.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig',
+          text: 'Pig',
+          image: '/images/farm/pig.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep',
+          text: 'Sheep',
+          image: '/images/farm/sheep.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: { 
+          message: '匹配正确!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: { 
+          message: '试试看!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+    },
+    // Stage 6: Voice repeat (optional)
+    {
+      id: 'stage-6',
+      type: 'voice-repeat',
+      prompt: '跟读: Cow, Pig, Sheep',
+      promptAudio: '/audio/s1/farm/lesson1-voice-prompt.mp3',
+      targetWords: ['cow', 'pig', 'sheep'],
+      feedback: {
+        correct: {
+          message: '太棒了!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '继续努力!',
+          audioUrl: '/audio/feedback/good-try.mp3',
+        },
+      },
+      required: false,
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 30,
+    stickers: ['sticker-farm-1'],
+  },
+}
+
+// S1 Farm Lesson 2: Horse, Chicken, Duck
+const s1FarmLesson2: LessonConfig = {
+  id: 's1-farm-2',
+  level: 'S1',
+  theme: 'Farm',
+  title: '农场动物 2',
+  description: '学习更多农场动物: horse, chicken, duck',
+  targetWords: ['horse', 'chicken', 'duck'],
+  order: 2,
+  stages: [
+    // Stage 1: Listen & Tap - Horse
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '点击 horse (马)',
+      promptAudio: '/audio/s1/farm/prompt-horse.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'horse',
+          text: 'Horse',
+          image: '/images/farm/horse.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'chicken',
+          text: 'Chicken',
+          image: '/images/farm/chicken.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'duck',
+          text: 'Duck',
+          image: '/images/farm/duck.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! It\'s a horse!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen & Tap - Chicken
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '点击 chicken (鸡)',
+      promptAudio: '/audio/s1/farm/prompt-chicken.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'horse',
+          text: 'Horse',
+          image: '/images/farm/horse.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'chicken',
+          text: 'Chicken',
+          image: '/images/farm/chicken.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'duck',
+          text: 'Duck',
+          image: '/images/farm/duck.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! It\'s a chicken!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再想想!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Listen & Tap - Duck
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击 duck (鸭子)',
+      promptAudio: '/audio/s1/farm/prompt-duck.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'horse',
+          text: 'Horse',
+          image: '/images/farm/horse.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'chicken',
+          text: 'Chicken',
+          image: '/images/farm/chicken.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'duck',
+          text: 'Duck',
+          image: '/images/farm/duck.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太好了! It\'s a duck!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '试试其他选项!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Multiple Choice Review
+    {
+      id: 'stage-4',
+      type: 'multiple-choice',
+      prompt: '哪个是 chicken?',
+      promptAudio: '/audio/s1/farm/which-chicken.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'horse',
+          text: 'Horse',
+          image: '/images/farm/horse.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'chicken',
+          text: 'Chicken',
+          image: '/images/farm/chicken.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'duck',
+          text: 'Duck',
+          image: '/images/farm/duck.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '完美!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '听听声音提示!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 5: Mixed review with previous lesson
+    {
+      id: 'stage-5',
+      type: 'multiple-choice',
+      prompt: '找一找 duck',
+      promptAudio: '/audio/s1/farm/find-duck.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow',
+          image: '/images/farm/cow.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'horse',
+          text: 'Horse',
+          image: '/images/farm/horse.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'duck',
+          text: 'Duck',
+          image: '/images/farm/duck.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '你记住了!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '仔细听!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 6: Drag and Match
+    {
+      id: 'stage-6',
+      type: 'drag-match',
+      prompt: '把单词拖到对应的动物',
+      promptAudio: '/audio/s1/farm/drag-animals-prompt.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'horse',
+          text: 'Horse',
+          image: '/images/farm/horse.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'chicken',
+          text: 'Chicken',
+          image: '/images/farm/chicken.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'duck',
+          text: 'Duck',
+          image: '/images/farm/duck.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: { 
+          message: '匹配正确!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: { 
+          message: '试试看!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+    },
+    // Stage 7: Voice repeat (optional)
+    {
+      id: 'stage-7',
+      type: 'voice-repeat',
+      prompt: '跟读: Horse, Chicken, Duck',
+      promptAudio: '/audio/s1/farm/lesson2-voice-prompt.mp3',
+      targetWords: ['horse', 'chicken', 'duck'],
+      feedback: {
+        correct: {
+          message: '太棒了!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '继续努力!',
+          audioUrl: '/audio/feedback/good-try.mp3',
+        },
+      },
+      required: false,
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 35,
+    stickers: ['sticker-farm-2'],
+  },
+}
+
+// S1 Farm Lesson 3: Animal Sounds (Moo, Oink, Baa)
+const s1FarmLesson3: LessonConfig = {
+  id: 's1-farm-3',
+  level: 'S1',
+  theme: 'Farm',
+  title: '农场动物叫声',
+  description: '学习动物叫声: moo, oink, baa',
+  targetWords: ['moo', 'oink', 'baa'],
+  order: 3,
+  stages: [
+    // Stage 1: Listen to cow sound and identify
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '听! 这是什么动物的叫声?',
+      promptAudio: '/audio/s1/farm/sound-moo.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow - Moo',
+          image: '/images/farm/cow.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig',
+          text: 'Pig - Oink',
+          image: '/images/farm/pig.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep',
+          text: 'Sheep - Baa',
+          image: '/images/farm/sheep.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '对了! The cow says moo!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再听一遍!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen to pig sound
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '听! 这是什么动物的叫声?',
+      promptAudio: '/audio/s1/farm/sound-oink.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow - Moo',
+          image: '/images/farm/cow.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig',
+          text: 'Pig - Oink',
+          image: '/images/farm/pig.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep',
+          text: 'Sheep - Baa',
+          image: '/images/farm/sheep.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! The pig says oink!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再听一遍!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Listen to sheep sound
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '听! 这是什么动物的叫声?',
+      promptAudio: '/audio/s1/farm/sound-baa.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow',
+          text: 'Cow - Moo',
+          image: '/images/farm/cow.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig',
+          text: 'Pig - Oink',
+          image: '/images/farm/pig.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep',
+          text: 'Sheep - Baa',
+          image: '/images/farm/sheep.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太好了! The sheep says baa!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再听一遍!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Question format - What does the cow say?
+    {
+      id: 'stage-4',
+      type: 'multiple-choice',
+      prompt: 'What does the cow say?',
+      promptAudio: '/audio/s1/farm/what-cow-say.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'moo',
+          text: 'Moo',
+          image: '/images/farm/cow.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'oink',
+          text: 'Oink',
+          image: '/images/farm/pig.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'baa',
+          text: 'Baa',
+          image: '/images/farm/sheep.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '完美! Moo!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '想想奶牛的叫声!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 5: What does the pig say?
+    {
+      id: 'stage-5',
+      type: 'multiple-choice',
+      prompt: 'What does the pig say?',
+      promptAudio: '/audio/s1/farm/what-pig-say.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'moo',
+          text: 'Moo',
+          image: '/images/farm/cow.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'oink',
+          text: 'Oink',
+          image: '/images/farm/pig.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'baa',
+          text: 'Baa',
+          image: '/images/farm/sheep.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '对了! Oink oink!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '想想小猪的叫声!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 6: Match animals to their sounds
+    {
+      id: 'stage-6',
+      type: 'drag-match',
+      prompt: '把动物和它们的叫声配对',
+      promptAudio: '/audio/s1/farm/match-sounds-prompt.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'cow-moo',
+          text: 'Moo',
+          image: '/images/farm/cow.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'pig-oink',
+          text: 'Oink',
+          image: '/images/farm/pig.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'sheep-baa',
+          text: 'Baa',
+          image: '/images/farm/sheep.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: { 
+          message: '完美匹配!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: { 
+          message: '再试试!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+    },
+    // Stage 7: Review all animals learned
+    {
+      id: 'stage-7',
+      type: 'multiple-choice',
+      prompt: '在农场上有什么? (What\'s on the farm?)',
+      promptAudio: '/audio/s1/farm/whats-on-farm.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'horse',
+          text: 'Horse',
+          image: '/images/farm/horse.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'elephant',
+          text: 'Elephant',
+          image: '/images/animals/elephant.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'monkey',
+          text: 'Monkey',
+          image: '/images/animals/monkey.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '对! A horse is on the farm!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '哪个动物住在农场?',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 8: Voice repeat (optional)
+    {
+      id: 'stage-8',
+      type: 'voice-repeat',
+      prompt: '跟读动物叫声: Moo, Oink, Baa',
+      promptAudio: '/audio/s1/farm/lesson3-voice-prompt.mp3',
+      targetWords: ['moo', 'oink', 'baa'],
+      feedback: {
+        correct: {
+          message: '太有趣了!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '继续练习!',
+          audioUrl: '/audio/feedback/good-try.mp3',
+        },
+      },
+      required: false,
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 40,
+    stickers: ['sticker-farm-sounds'],
+  },
+}
+
+// ========================================
+// S1 Fruits Theme - 12 common fruits (4 lessons × 3 fruits)
+// ========================================
+
+const s1FruitsLesson1: LessonConfig = {
+  id: 's1-fruits-1',
+  level: 'S1',
+  theme: 'Fruits',
+  title: '水果 1',
+  description: '学习水果: apple, banana, orange',
+  targetWords: ['apple', 'banana', 'orange'],
+  order: 1,
+  stages: [
+    // Stage 1: Listen & Tap - Apple
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '点击 apple (苹果)',
+      promptAudio: '/audio/s1/fruits/prompt-apple.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'apple',
+          text: 'Apple',
+          image: '/images/fruits/apple.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'banana',
+          text: 'Banana',
+          image: '/images/fruits/banana.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'orange',
+          text: 'Orange',
+          image: '/images/fruits/orange.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! It\'s an apple!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen & Tap - Banana
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '点击 banana (香蕉)',
+      promptAudio: '/audio/s1/fruits/prompt-banana.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'apple',
+          text: 'Apple',
+          image: '/images/fruits/apple.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'banana',
+          text: 'Banana',
+          image: '/images/fruits/banana.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'orange',
+          text: 'Orange',
+          image: '/images/fruits/orange.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '很好! It\'s a banana!',
+          audioUrl: '/audio/feedback/great.mp3',
+        },
+        incorrect: {
+          message: '再想想!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Listen & Tap - Orange
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击 orange (橙子)',
+      promptAudio: '/audio/s1/fruits/prompt-orange.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'apple',
+          text: 'Apple',
+          image: '/images/fruits/apple.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'banana',
+          text: 'Banana',
+          image: '/images/fruits/banana.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'orange',
+          text: 'Orange',
+          image: '/images/fruits/orange.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '棒极了! It\'s an orange!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '加油!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Multiple Choice - Review all three
+    {
+      id: 'stage-4',
+      type: 'multiple-choice',
+      prompt: 'Which one is a banana?',
+      promptAudio: '/audio/s1/fruits/question-banana.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'apple',
+          text: 'Apple',
+          image: '/images/fruits/apple.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'banana',
+          text: 'Banana',
+          image: '/images/fruits/banana.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'orange',
+          text: 'Orange',
+          image: '/images/fruits/orange.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! Banana is yellow!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试试!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 30,
+    stickers: ['sticker-fruits-1'],
+  },
+}
+
+const s1FruitsLesson2: LessonConfig = {
+  id: 's1-fruits-2',
+  level: 'S1',
+  theme: 'Fruits',
+  title: '水果 2',
+  description: '学习水果: grape, watermelon, strawberry',
+  targetWords: ['grape', 'watermelon', 'strawberry'],
+  order: 2,
+  stages: [
+    // Stage 1: Listen & Tap - Grape
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '点击 grape (葡萄)',
+      promptAudio: '/audio/s1/fruits/prompt-grape.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'grape',
+          text: 'Grape',
+          image: '/images/fruits/grape.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'watermelon',
+          text: 'Watermelon',
+          image: '/images/fruits/watermelon.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'strawberry',
+          text: 'Strawberry',
+          image: '/images/fruits/strawberry.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! It\'s a grape!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen & Tap - Watermelon
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '点击 watermelon (西瓜)',
+      promptAudio: '/audio/s1/fruits/prompt-watermelon.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'grape',
+          text: 'Grape',
+          image: '/images/fruits/grape.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'watermelon',
+          text: 'Watermelon',
+          image: '/images/fruits/watermelon.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'strawberry',
+          text: 'Strawberry',
+          image: '/images/fruits/strawberry.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '很好! It\'s a watermelon!',
+          audioUrl: '/audio/feedback/great.mp3',
+        },
+        incorrect: {
+          message: '再想想!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Listen & Tap - Strawberry
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击 strawberry (草莓)',
+      promptAudio: '/audio/s1/fruits/prompt-strawberry.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'grape',
+          text: 'Grape',
+          image: '/images/fruits/grape.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'watermelon',
+          text: 'Watermelon',
+          image: '/images/fruits/watermelon.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'strawberry',
+          text: 'Strawberry',
+          image: '/images/fruits/strawberry.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '棒极了! It\'s a strawberry!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '加油!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Multiple Choice - Review
+    {
+      id: 'stage-4',
+      type: 'multiple-choice',
+      prompt: 'Which one is big and green?',
+      promptAudio: '/audio/s1/fruits/question-watermelon.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'grape',
+          text: 'Grape',
+          image: '/images/fruits/grape.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'watermelon',
+          text: 'Watermelon',
+          image: '/images/fruits/watermelon.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'strawberry',
+          text: 'Strawberry',
+          image: '/images/fruits/strawberry.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! Watermelon is big!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试试!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 30,
+    stickers: ['sticker-fruits-2'],
+  },
+}
+
+const s1FruitsLesson3: LessonConfig = {
+  id: 's1-fruits-3',
+  level: 'S1',
+  theme: 'Fruits',
+  title: '水果 3',
+  description: '学习水果: pear, peach, mango',
+  targetWords: ['pear', 'peach', 'mango'],
+  order: 3,
+  stages: [
+    // Stage 1: Listen & Tap - Pear
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '点击 pear (梨)',
+      promptAudio: '/audio/s1/fruits/prompt-pear.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'pear',
+          text: 'Pear',
+          image: '/images/fruits/pear.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'peach',
+          text: 'Peach',
+          image: '/images/fruits/peach.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'mango',
+          text: 'Mango',
+          image: '/images/fruits/mango.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! It\'s a pear!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen & Tap - Peach
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '点击 peach (桃子)',
+      promptAudio: '/audio/s1/fruits/prompt-peach.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'pear',
+          text: 'Pear',
+          image: '/images/fruits/pear.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'peach',
+          text: 'Peach',
+          image: '/images/fruits/peach.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'mango',
+          text: 'Mango',
+          image: '/images/fruits/mango.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '很好! It\'s a peach!',
+          audioUrl: '/audio/feedback/great.mp3',
+        },
+        incorrect: {
+          message: '再想想!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Listen & Tap - Mango
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击 mango (芒果)',
+      promptAudio: '/audio/s1/fruits/prompt-mango.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'pear',
+          text: 'Pear',
+          image: '/images/fruits/pear.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'peach',
+          text: 'Peach',
+          image: '/images/fruits/peach.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'mango',
+          text: 'Mango',
+          image: '/images/fruits/mango.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '棒极了! It\'s a mango!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '加油!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Multiple Choice - Review
+    {
+      id: 'stage-4',
+      type: 'multiple-choice',
+      prompt: 'Which one is sweet and orange?',
+      promptAudio: '/audio/s1/fruits/question-mango.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'pear',
+          text: 'Pear',
+          image: '/images/fruits/pear.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'peach',
+          text: 'Peach',
+          image: '/images/fruits/peach.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'mango',
+          text: 'Mango',
+          image: '/images/fruits/mango.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! Mango is sweet!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试试!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 30,
+    stickers: ['sticker-fruits-3'],
+  },
+}
+
+const s1FruitsLesson4: LessonConfig = {
+  id: 's1-fruits-4',
+  level: 'S1',
+  theme: 'Fruits',
+  title: '水果 4',
+  description: '学习水果: lemon, pineapple, cherry',
+  targetWords: ['lemon', 'pineapple', 'cherry'],
+  order: 4,
+  stages: [
+    // Stage 1: Listen & Tap - Lemon
+    {
+      id: 'stage-1',
+      type: 'listen-tap',
+      prompt: '点击 lemon (柠檬)',
+      promptAudio: '/audio/s1/fruits/prompt-lemon.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'lemon',
+          text: 'Lemon',
+          image: '/images/fruits/lemon.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'pineapple',
+          text: 'Pineapple',
+          image: '/images/fruits/pineapple.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'cherry',
+          text: 'Cherry',
+          image: '/images/fruits/cherry.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '太棒了! It\'s a lemon!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试一次!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 2: Listen & Tap - Pineapple
+    {
+      id: 'stage-2',
+      type: 'listen-tap',
+      prompt: '点击 pineapple (菠萝)',
+      promptAudio: '/audio/s1/fruits/prompt-pineapple.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'lemon',
+          text: 'Lemon',
+          image: '/images/fruits/lemon.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'pineapple',
+          text: 'Pineapple',
+          image: '/images/fruits/pineapple.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-3',
+          value: 'cherry',
+          text: 'Cherry',
+          image: '/images/fruits/cherry.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '很好! It\'s a pineapple!',
+          audioUrl: '/audio/feedback/great.mp3',
+        },
+        incorrect: {
+          message: '再想想!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 3: Listen & Tap - Cherry
+    {
+      id: 'stage-3',
+      type: 'listen-tap',
+      prompt: '点击 cherry (樱桃)',
+      promptAudio: '/audio/s1/fruits/prompt-cherry.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'lemon',
+          text: 'Lemon',
+          image: '/images/fruits/lemon.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-2',
+          value: 'pineapple',
+          text: 'Pineapple',
+          image: '/images/fruits/pineapple.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'cherry',
+          text: 'Cherry',
+          image: '/images/fruits/cherry.svg',
+          correct: true,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '棒极了! It\'s a cherry!',
+          audioUrl: '/audio/feedback/excellent.mp3',
+        },
+        incorrect: {
+          message: '加油!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+    // Stage 4: Multiple Choice - Review
+    {
+      id: 'stage-4',
+      type: 'multiple-choice',
+      prompt: 'Which one is yellow and sour?',
+      promptAudio: '/audio/s1/fruits/question-lemon.mp3',
+      options: [
+        {
+          id: 'opt-1',
+          value: 'lemon',
+          text: 'Lemon',
+          image: '/images/fruits/lemon.svg',
+          correct: true,
+        },
+        {
+          id: 'opt-2',
+          value: 'pineapple',
+          text: 'Pineapple',
+          image: '/images/fruits/pineapple.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-3',
+          value: 'cherry',
+          text: 'Cherry',
+          image: '/images/fruits/cherry.svg',
+          correct: false,
+        },
+      ],
+      feedback: {
+        correct: {
+          message: '正确! Lemon is sour!',
+          audioUrl: '/audio/feedback/correct.mp3',
+        },
+        incorrect: {
+          message: '再试试!',
+          audioUrl: '/audio/feedback/try-again.mp3',
+        },
+      },
+      hints: {
+        after: 2,
+        type: 'highlight',
+      },
+    },
+  ],
+  reward: {
+    stars: 3,
+    coins: 30,
+    stickers: ['sticker-fruits-4'],
+  },
+}
+
 // Lesson database (expand as needed)
 const LESSONS: Record<string, LessonConfig> = {
   's1-numbers-1': s1NumbersLesson1,
@@ -1802,6 +3471,13 @@ const LESSONS: Record<string, LessonConfig> = {
   's1-animals-2': s1AnimalsLesson2,
   's1-animals-3': s1AnimalsLesson3,
   's1-animals-4': s1AnimalsLesson4,
+  's1-farm-1': s1FarmLesson1,
+  's1-farm-2': s1FarmLesson2,
+  's1-farm-3': s1FarmLesson3,
+  's1-fruits-1': s1FruitsLesson1,
+  's1-fruits-2': s1FruitsLesson2,
+  's1-fruits-3': s1FruitsLesson3,
+  's1-fruits-4': s1FruitsLesson4,
 }
 
 export function getLessonById(id: string): LessonConfig | null {

@@ -12,7 +12,7 @@ const HomePage: React.FC = () => {
     useEffect(() => {
         console.log('[HomePage] Component mounted')
         console.log('[HomePage] Profile:', profile)
-        
+
         // Initialize user if not exists
         if (!profile) {
             console.log('[HomePage] Initializing new user')

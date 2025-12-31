@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Pear body -->
+  <ellipse cx="100" cy="130" rx="50" ry="55" fill="#d4e157" stroke="#c0ca33" stroke-width="3"/>
+  <ellipse cx="100" cy="75" rx="30" ry="35" fill="#d4e157" stroke="#c0ca33" stroke-width="3"/>
+  
+  <!-- Texture dots -->
+  <circle cx="85" cy="120" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  <circle cx="110" cy="125" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  <circle cx="95" cy="140" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  <circle cx="105" cy="135" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  <circle cx="100" cy="150" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  
+  <!-- Stem -->
+  <rect x="97" y="45" width="6" height="18" fill="#795548" rx="3"/>
+  
+  <!-- Leaf -->
+  <ellipse cx="108" cy="50" rx="12" ry="18" fill="#4caf50" stroke="#388e3c" stroke-width="2" transform="rotate(30 108 50)"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="80" cy="90" rx="18" ry="25" fill="white" opacity="0.3"/>
+</svg>

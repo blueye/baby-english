@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bananaGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fdd835;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ffeb3b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fdd835;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Stem Cluster -->
+  <path d="M 90 35 L 110 35 L 112 55 L 88 55 Z" fill="#795548" stroke="#5d4037" stroke-width="2"/>
+  <ellipse cx="100" cy="35" rx="10" ry="4" fill="#8d6e63"/>
+
+  <!-- Back Layer (Outer) -->
+  <path d="M 90 55 Q 40 70 35 120 Q 40 135 55 130 Q 70 90 95 60" fill="#fbc02d" stroke="#f9a825" stroke-width="2"/>
+  <path d="M 110 55 Q 160 70 165 120 Q 160 135 145 130 Q 130 90 105 60" fill="#fbc02d" stroke="#f9a825" stroke-width="2"/>
+
+  <!-- Middle Layer -->
+  <path d="M 92 60 Q 55 85 55 140 Q 65 155 80 145 Q 90 100 100 65" fill="url(#bananaGradient)" stroke="#fbc02d" stroke-width="2"/>
+  <circle cx="60" cy="148" r="3" fill="#5d4037"/>
+  
+  <path d="M 108 60 Q 145 85 145 140 Q 135 155 120 145 Q 110 100 100 65" fill="url(#bananaGradient)" stroke="#fbc02d" stroke-width="2"/>
+  <circle cx="140" cy="148" r="3" fill="#5d4037"/>
+
+  <!-- Front Layer -->
+  <path d="M 95 65 Q 75 100 80 155 Q 90 165 100 155 Q 105 100 100 65" fill="#ffeb3b" stroke="#fbc02d" stroke-width="2"/>
+  <circle cx="85" cy="160" r="3" fill="#5d4037"/>
+
+  <path d="M 105 65 Q 125 100 120 155 Q 110 165 100 155 Q 95 100 100 65" fill="#ffeb3b" stroke="#fbc02d" stroke-width="2"/>
+  <circle cx="115" cy="160" r="3" fill="#5d4037"/>
+  
+  <!-- Center Top Highlight/Green -->
+  <path d="M 88 55 Q 100 65 112 55 L 110 50 L 90 50 Z" fill="#cddc39" opacity="0.7"/>
+</svg>

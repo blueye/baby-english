@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useGameStore } from '@/stores/gameStore'
@@ -20,6 +20,7 @@ const LessonPage: React.FC = () => {
     const [lesson, setLesson] = useState<LessonConfig | null>(null)
     const [showCompleteModal, setShowCompleteModal] = useState(false)
     const [finalResults, setFinalResults] = useState<{ stars: number; coins: number } | null>(null)
+    const isProcessingCompletionRef = useRef(false)
 
     const { gameState, startLesson, nextStage, recordStageResult, addError, endLesson, resetGame } = useGameStore()
     const { updateProgress, addSticker, checkAndAwardBadges } = useUserStore()
@@ -27,11 +28,11 @@ const LessonPage: React.FC = () => {
     // Load lesson data
     useEffect(() => {
         console.log('[LessonPage] Loading lesson:', lessonId)
-        
+
         if (lessonId) {
             const lessonData = getLessonById(lessonId)
             console.log('[LessonPage] Lesson data:', lessonData ? { id: lessonData.id, title: lessonData.title, stages: lessonData.stages.length } : 'NOT FOUND')
-            
+
             if (lessonData) {
                 setLesson(lessonData)
                 startLesson(lessonId)
@@ -45,13 +46,38 @@ const LessonPage: React.FC = () => {
         return () => {
             // Cleanup on unmount
             resetGame()
+            isProcessingCompletionRef.current = false
         }
     }, [lessonId])
 
     const handleStageComplete = (correct: boolean, attempts: number) => {
         if (!gameState || !lesson) return
 
-        const currentStage = lesson.stages[gameState.currentStageIndex]
+        // Prevent duplicate calls
+        if (isProcessingCompletionRef.current) {
+            console.log('[LessonPage] Already processing completion, ignoring duplicate call')
+            return
+        }
+
+        isProcessingCompletionRef.current = true
+
+        // Get current stage index before any state changes
+        const currentStageIndex = gameState.currentStageIndex
+        const currentStage = lesson.stages[currentStageIndex]
+
+        if (!currentStage) {
+            console.error('[LessonPage] Current stage not found:', currentStageIndex)
+            isProcessingCompletionRef.current = false
+            return
+        }
+
+        console.log('[LessonPage] Stage completed:', {
+            stageId: currentStage.id,
+            currentIndex: currentStageIndex,
+            totalStages: lesson.stages.length,
+            correct,
+            attempts
+        })
 
         // Record result
         const stageResult: StageResult = {
@@ -71,8 +97,9 @@ const LessonPage: React.FC = () => {
         }
 
         // Check if lesson is complete
-        if (gameState.currentStageIndex >= lesson.stages.length - 1) {
+        if (currentStageIndex >= lesson.stages.length - 1) {
             // Lesson complete!
+            console.log('[LessonPage] Lesson complete!')
             const results = endLesson()
             setFinalResults(results)
 
@@ -85,7 +112,7 @@ const LessonPage: React.FC = () => {
                 attempts: gameState.stageResults.length,
                 errors: gameState.totalErrors,
                 voiceCompleted: false,
-                completedAt: new Date(),
+                completedAt: new Date().toISOString(),
             })
 
             // Add stickers from lesson rewards
@@ -101,7 +128,12 @@ const LessonPage: React.FC = () => {
             setShowCompleteModal(true)
         } else {
             // Move to next stage
+            console.log('[LessonPage] Moving to next stage:', currentStageIndex + 1)
             nextStage()
+            // Reset the flag after a short delay to allow the next stage to process
+            setTimeout(() => {
+                isProcessingCompletionRef.current = false
+            }, 500)
         }
     }
 
@@ -119,6 +151,21 @@ const LessonPage: React.FC = () => {
     }
 
     const currentStage = lesson.stages[gameState.currentStageIndex]
+
+    // If currentStage is undefined, something went wrong
+    if (!currentStage) {
+        console.error('[LessonPage] Invalid stage index:', gameState.currentStageIndex, 'Total stages:', lesson.stages.length)
+        // This shouldn't happen in normal flow, but if it does, reset to first stage
+        if (gameState.currentStageIndex > 0) {
+            console.log('[LessonPage] Resetting to stage 0')
+            startLesson(lesson.id)
+        }
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <div className="text-3xl">加载中...</div>
+            </div>
+        )
+    }
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-6">
@@ -154,6 +201,7 @@ const LessonPage: React.FC = () => {
                 <div className="bg-white rounded-3xl shadow-2xl p-8">
                     {currentStage.type === 'listen-tap' && (
                         <ListenTap
+                            key={currentStage.id}
                             stage={currentStage}
                             onComplete={handleStageComplete}
                         />
@@ -161,6 +209,7 @@ const LessonPage: React.FC = () => {
 
                     {currentStage.type === 'multiple-choice' && (
                         <MultipleChoice
+                            key={currentStage.id}
                             stage={currentStage}
                             onComplete={handleStageComplete}
                         />
@@ -168,6 +217,7 @@ const LessonPage: React.FC = () => {
 
                     {currentStage.type === 'drag-match' && (
                         <DragMatch
+                            key={currentStage.id}
                             stage={currentStage}
                             onComplete={handleStageComplete}
                         />
@@ -175,6 +225,7 @@ const LessonPage: React.FC = () => {
 
                     {currentStage.type === 'voice-repeat' && (
                         <VoiceRepeat
+                            key={currentStage.id}
                             stage={currentStage}
                             onComplete={handleStageComplete}
                         />
@@ -182,6 +233,7 @@ const LessonPage: React.FC = () => {
 
                     {currentStage.type === 'animal-identification' && (
                         <AnimalIdentification
+                            key={currentStage.id}
                             stage={currentStage}
                             onComplete={handleStageComplete}
                         />
