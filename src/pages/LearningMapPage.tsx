@@ -13,6 +13,8 @@ const S1_THEMES = [
     { id: 'farm', name: '农场', icon: '🚜', lessons: 3 },
     { id: 'fruits', name: '水果', icon: '🍎', lessons: 4 },
     { id: 'social', name: '社交', icon: '👋', lessons: 3 },
+    { id: 'body', name: '身体', icon: '💪', lessons: 3 },
+    { id: 'family', name: '家人', icon: '👨‍👩‍👧‍👦', lessons: 2 },
 ]
 
 const LearningMapPage: React.FC = () => {

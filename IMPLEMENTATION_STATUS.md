@@ -42,6 +42,8 @@
 - [x] S1-Farm 完整3课数据 (cow, pig, sheep, horse, chicken, duck, sounds)
 - [x] S1-Fruits 完整4课数据 (apple, banana, orange, grape, watermelon, strawberry, pear, peach, mango, lemon, pineapple, cherry)
 - [x] S1-Social 完整3课数据 (hello, goodbye, please, thank you, sorry)
+- [x] S1-Body 完整3课数据 (head, hand, foot, eye, ear, mouth, arm, shoulder, leg)
+- [x] S1-Family 完整2课数据 (mom, dad, brother, sister, grandpa, grandma)
 - [x] 勋章系统数据配置 (13个勋章)
 - [x] 贴纸系统数据配置 (10+贴纸)
 - [x] 自动勋章解锁机制
@@ -62,7 +64,7 @@
 - **组件数量**: 17 个
 - **页面数量**: 5 个
 - **状态Store**: 2 个
-- **课程数据**: **21 课** (Numbers 4 + Colors 3 + Animals 4 + Farm 3 + Fruits 4 + Social 3)
+- **课程数据**: **26 课** (Numbers 4 + Colors 3 + Animals 4 + Farm 3 + Fruits 4 + Social 3 + Body 3 + Family 2)
 - **交互类型**: **5 种** (全部完成)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)
@@ -79,9 +81,9 @@
 ### 高优先级 (P0)
 1. **剩余 S1 课程内容** (待开发主题)
    - [x] S1-Social 3课 (hello, goodbye, please, thank you, sorry)
-   - [ ] S1-Body 3课 (head, hand, foot, eye, ear, mouth, arm, shoulder, leg)
-   - [ ] S1-Family 2课 (mom, dad, brother, sister, grandpa, grandma)
-   - [ ] S1-Things 2课 (ball, book, toy, chair, table)
+   - [x] S1-Body 3课 (head, hand, foot, eye, ear, mouth, arm, shoulder, leg)
+   - [x] S1-Family 2课 (mom, dad, brother, sister, grandpa, grandma)
+   - [ ] S1-Things 2课 (basketball, football, book, toy, chair, table)
    - [ ] S1-Vehicles 2课 (car, bus, train, plane, bike)
 
 2. **Bug修复与优化**

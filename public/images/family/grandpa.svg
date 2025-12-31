@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Grandpa illustration - friendly elderly man -->
+  <defs>
+    <radialGradient id="skinGradientGP" cx="50%" cy="40%">
+      <stop offset="0%" style="stop-color:#ffe4c4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e8c4a8;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="sweaterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Shadow -->
+  <ellipse cx="100" cy="190" rx="40" ry="8" fill="#000" opacity="0.1"/>
+  
+  <!-- Body/Sweater -->
+  <path d="M 55 125 Q 48 155 52 185 L 148 185 Q 152 155 145 125 Q 122 110 100 110 Q 78 110 55 125" fill="url(#sweaterGradient)"/>
+  
+  <!-- Sweater pattern (argyle hint) -->
+  <path d="M 80 140 L 90 155 L 100 140 L 110 155 L 120 140" stroke="#fff" stroke-width="2" fill="none" opacity="0.3"/>
+  
+  <!-- Neck -->
+  <rect x="88" y="92" width="24" height="22" fill="url(#skinGradientGP)"/>
+  
+  <!-- Head -->
+  <ellipse cx="100" cy="58" rx="42" ry="46" fill="url(#skinGradientGP)"/>
+  
+  <!-- Bald head with side hair -->
+  <ellipse cx="100" cy="35" rx="35" ry="25" fill="url(#skinGradientGP)"/>
+  <path d="M 58 55 Q 50 50 52 70 Q 55 85 60 75 Q 58 65 58 55" fill="#c0c0c0"/>
+  <path d="M 142 55 Q 150 50 148 70 Q 145 85 140 75 Q 142 65 142 55" fill="#c0c0c0"/>
+  
+  <!-- Ears -->
+  <ellipse cx="56" cy="60" rx="9" ry="14" fill="url(#skinGradientGP)"/>
+  <ellipse cx="144" cy="60" rx="9" ry="14" fill="url(#skinGradientGP)"/>
+  
+  <!-- Glasses -->
+  <circle cx="80" cy="58" r="16" stroke="#8b7355" stroke-width="3" fill="none"/>
+  <circle cx="120" cy="58" r="16" stroke="#8b7355" stroke-width="3" fill="none"/>
+  <line x1="96" y1="58" x2="104" y2="58" stroke="#8b7355" stroke-width="3"/>
+  <line x1="64" y1="55" x2="56" y2="52" stroke="#8b7355" stroke-width="2"/>
+  <line x1="136" y1="55" x2="144" y2="52" stroke="#8b7355" stroke-width="2"/>
+  
+  <!-- Eyes behind glasses -->
+  <ellipse cx="80" cy="58" rx="6" ry="7" fill="#fff"/>
+  <ellipse cx="120" cy="58" rx="6" ry="7" fill="#fff"/>
+  <circle cx="81" cy="59" r="4" fill="#5c4033"/>
+  <circle cx="121" cy="59" r="4" fill="#5c4033"/>
+  <circle cx="82" cy="57" r="1.5" fill="#fff"/>
+  <circle cx="122" cy="57" r="1.5" fill="#fff"/>
+  
+  <!-- Eyebrows (bushy) -->
+  <path d="M 68 45 Q 80 40 92 46" stroke="#a0a0a0" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M 108 46 Q 120 40 132 45" stroke="#a0a0a0" stroke-width="4" fill="none" stroke-linecap="round"/>
+  
+  <!-- Nose -->
+  <path d="M 100 62 Q 93 75 100 82 Q 107 75 100 62" fill="#e0b898"/>
+  
+  <!-- Mustache -->
+  <path d="M 80 85 Q 90 92 100 88 Q 110 92 120 85" fill="#a0a0a0"/>
+  
+  <!-- Smile -->
+  <path d="M 85 95 Q 100 105 115 95" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Wrinkles (subtle) -->
+  <path d="M 65 48 Q 68 52 65 56" stroke="#d4b494" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M 135 48 Q 132 52 135 56" stroke="#d4b494" stroke-width="1" fill="none" opacity="0.5"/>
+  
+  <!-- Arms -->
+  <ellipse cx="48" cy="148" rx="14" ry="26" fill="url(#sweaterGradient)"/>
+  <ellipse cx="152" cy="148" rx="14" ry="26" fill="url(#sweaterGradient)"/>
+  
+  <!-- Hands -->
+  <circle cx="48" cy="172" r="11" fill="url(#skinGradientGP)"/>
+  <circle cx="152" cy="172" r="11" fill="url(#skinGradientGP)"/>
+</svg>

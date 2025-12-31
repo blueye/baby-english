@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Grandma illustration - friendly elderly woman -->
+  <defs>
+    <radialGradient id="skinGradientGM" cx="50%" cy="40%">
+      <stop offset="0%" style="stop-color:#ffe4c4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e8c4a8;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="cardiganGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Shadow -->
+  <ellipse cx="100" cy="190" rx="38" ry="8" fill="#000" opacity="0.1"/>
+  
+  <!-- Body/Cardigan -->
+  <path d="M 58 125 Q 50 155 55 185 L 145 185 Q 150 155 142 125 Q 122 110 100 110 Q 78 110 58 125" fill="url(#cardiganGradient)"/>
+  
+  <!-- Cardigan buttons -->
+  <circle cx="100" cy="140" r="4" fill="#8b4513"/>
+  <circle cx="100" cy="160" r="4" fill="#8b4513"/>
+  
+  <!-- Blouse collar -->
+  <ellipse cx="100" cy="118" rx="15" ry="8" fill="#fff"/>
+  
+  <!-- Neck -->
+  <rect x="88" y="92" width="24" height="22" fill="url(#skinGradientGM)"/>
+  
+  <!-- Head -->
+  <ellipse cx="100" cy="58" rx="40" ry="44" fill="url(#skinGradientGM)"/>
+  
+  <!-- Hair - gray curly -->
+  <ellipse cx="100" cy="35" rx="42" ry="30" fill="#d0d0d0"/>
+  <!-- Curls -->
+  <circle cx="62" cy="40" r="12" fill="#c0c0c0"/>
+  <circle cx="80" cy="28" r="11" fill="#c8c8c8"/>
+  <circle cx="100" cy="22" r="12" fill="#d0d0d0"/>
+  <circle cx="120" cy="28" r="11" fill="#c8c8c8"/>
+  <circle cx="138" cy="40" r="12" fill="#c0c0c0"/>
+  <circle cx="55" cy="55" r="10" fill="#c0c0c0"/>
+  <circle cx="145" cy="55" r="10" fill="#c0c0c0"/>
+  
+  <!-- Ears -->
+  <ellipse cx="58" cy="60" rx="8" ry="12" fill="url(#skinGradientGM)"/>
+  <ellipse cx="142" cy="60" rx="8" ry="12" fill="url(#skinGradientGM)"/>
+  
+  <!-- Earrings -->
+  <circle cx="58" cy="72" r="4" fill="#ffd700"/>
+  <circle cx="142" cy="72" r="4" fill="#ffd700"/>
+  
+  <!-- Glasses (cat-eye style) -->
+  <path d="M 65 55 Q 65 48 75 48 L 90 48 Q 96 48 96 55 L 96 65 Q 96 72 90 72 L 75 72 Q 65 72 65 65 Z" stroke="#8b4513" stroke-width="2.5" fill="none"/>
+  <path d="M 104 55 Q 104 48 110 48 L 125 48 Q 135 48 135 55 L 135 65 Q 135 72 125 72 L 110 72 Q 104 72 104 65 Z" stroke="#8b4513" stroke-width="2.5" fill="none"/>
+  <line x1="96" y1="58" x2="104" y2="58" stroke="#8b4513" stroke-width="2.5"/>
+  
+  <!-- Eyes behind glasses -->
+  <ellipse cx="80" cy="60" rx="6" ry="7" fill="#fff"/>
+  <ellipse cx="120" cy="60" rx="6" ry="7" fill="#fff"/>
+  <circle cx="81" cy="61" r="4" fill="#5c4033"/>
+  <circle cx="121" cy="61" r="4" fill="#5c4033"/>
+  <circle cx="82" cy="59" r="1.5" fill="#fff"/>
+  <circle cx="122" cy="59" r="1.5" fill="#fff"/>
+  
+  <!-- Eyebrows -->
+  <path d="M 70 46 Q 80 43 90 46" stroke="#a0a0a0" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 110 46 Q 120 43 130 46" stroke="#a0a0a0" stroke-width="2" fill="none" stroke-linecap="round"/>
+  
+  <!-- Nose -->
+  <path d="M 100 65 Q 95 75 100 80 Q 105 75 100 65" fill="#e0b898"/>
+  
+  <!-- Warm smile -->
+  <path d="M 82 88 Q 100 100 118 88" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Blush -->
+  <ellipse cx="68" cy="78" rx="8" ry="5" fill="#ffb6c1" opacity="0.4"/>
+  <ellipse cx="132" cy="78" rx="8" ry="5" fill="#ffb6c1" opacity="0.4"/>
+  
+  <!-- Wrinkles (subtle, kind) -->
+  <path d="M 70 85 Q 72 88 70 91" stroke="#d4b494" stroke-width="0.8" fill="none" opacity="0.4"/>
+  <path d="M 130 85 Q 128 88 130 91" stroke="#d4b494" stroke-width="0.8" fill="none" opacity="0.4"/>
+  
+  <!-- Arms -->
+  <ellipse cx="52" cy="148" rx="13" ry="25" fill="url(#cardiganGradient)"/>
+  <ellipse cx="148" cy="148" rx="13" ry="25" fill="url(#cardiganGradient)"/>
+  
+  <!-- Hands -->
+  <circle cx="52" cy="170" r="10" fill="url(#skinGradientGM)"/>
+  <circle cx="148" cy="170" r="10" fill="url(#skinGradientGM)"/>
+</svg>

@@ -122,6 +122,17 @@ export const BADGES: Record<string, BadgeConfig> = {
       theme: 'Social',
     },
   },
+  'badge-body-complete': {
+    id: 'badge-body-complete',
+    name: '身体小百科',
+    description: '完成所有身体课程',
+    icon: '💪',
+    condition: {
+      type: 'theme',
+      value: 3,
+      theme: 'Body',
+    },
+  },
 
   // Lesson count badges
   'badge-5-lessons': {
@@ -248,6 +259,29 @@ export const STICKERS: Record<string, StickerConfig> = {
     name: '对不起',
     image: '/images/stickers/sorry.svg',
     theme: 'Social',
+    rarity: 'common',
+  },
+
+  // Body theme stickers
+  'sticker-head': {
+    id: 'sticker-head',
+    name: '头',
+    image: '/images/stickers/head.svg',
+    theme: 'Body',
+    rarity: 'common',
+  },
+  'sticker-mouth': {
+    id: 'sticker-mouth',
+    name: '嘴巴',
+    image: '/images/stickers/mouth.svg',
+    theme: 'Body',
+    rarity: 'common',
+  },
+  'sticker-leg': {
+    id: 'sticker-leg',
+    name: '腿',
+    image: '/images/stickers/leg.svg',
+    theme: 'Body',
     rarity: 'common',
   },
 
