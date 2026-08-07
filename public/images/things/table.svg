@@ -1,0 +1,26 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tableTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4A574"/>
+      <stop offset="100%" style="stop-color:#B8956C"/>
+    </linearGradient>
+    <linearGradient id="tableLegGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8B4513"/>
+      <stop offset="100%" style="stop-color:#654321"/>
+    </linearGradient>
+  </defs>
+  <!-- Table top (3D perspective) -->
+  <polygon points="20,80 100,60 180,80 100,100" fill="url(#tableTopGrad)" stroke="#6B4423" stroke-width="2"/>
+  <!-- Table top edge -->
+  <polygon points="20,80 20,90 100,110 100,100" fill="#A0785C" stroke="#6B4423" stroke-width="1"/>
+  <polygon points="180,80 180,90 100,110 100,100" fill="#C4A882" stroke="#6B4423" stroke-width="1"/>
+  <!-- Table legs -->
+  <rect x="30" y="85" width="12" height="100" rx="2" fill="url(#tableLegGrad)"/>
+  <rect x="158" y="85" width="12" height="100" rx="2" fill="url(#tableLegGrad)"/>
+  <!-- Back legs (partially visible) -->
+  <rect x="60" y="65" width="10" height="90" rx="2" fill="#8B6914" opacity="0.7"/>
+  <rect x="130" y="65" width="10" height="90" rx="2" fill="#8B6914" opacity="0.7"/>
+  <!-- Decorative items on table -->
+  <ellipse cx="80" cy="75" rx="15" ry="8" fill="#60A5FA" opacity="0.6"/>
+  <ellipse cx="120" cy="78" rx="12" ry="6" fill="#34D399" opacity="0.6"/>
+</svg>

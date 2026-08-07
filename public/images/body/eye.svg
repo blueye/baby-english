@@ -1,9 +1,8 @@
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <rect width="200" height="200" rx="20" fill="#86EFAC" />
-  <text x="100" y="100" font-family="Arial, sans-serif" font-size="80" fill="white" text-anchor="middle" dominant-baseline="middle">
-    👁️
-  </text>
-  <text x="100" y="160" font-family="Arial, sans-serif" font-size="24" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">
-    Eye
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <ellipse cx="100" cy="100" rx="70" ry="40" fill="#FFFFFF" stroke="#B0B0B0" stroke-width="4"/>
+  <ellipse cx="100" cy="100" rx="24" ry="24" fill="#6CB4EE"/>
+  <circle cx="100" cy="100" r="10" fill="#1F2937"/>
+  <circle cx="92" cy="92" r="4" fill="#FFFFFF"/>
+  <path d="M30 100 Q100 40 170 100" fill="none" stroke="#E0A677" stroke-width="6" stroke-linecap="round"/>
+  <path d="M30 100 Q100 160 170 100" fill="none" stroke="#E0A677" stroke-width="6" stroke-linecap="round"/>
 </svg>

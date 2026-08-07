@@ -555,6 +555,13 @@ const s1AnimalsLesson4: LessonConfig = {
           image: '/images/animals/monkey.svg',
           correct: false,
         },
+        {
+          id: 'opt-4',
+          value: 'leopard',
+          text: 'Leopard',
+          image: '/images/animals/leopard.svg',
+          correct: false,
+        },
       ],
       feedback: {
         correct: {
@@ -596,6 +603,13 @@ const s1AnimalsLesson4: LessonConfig = {
           value: 'leopard',
           text: 'Leopard',
           image: '/images/animals/leopard.svg',
+          correct: false,
+        },
+        {
+          id: 'opt-4',
+          value: 'monkey',
+          text: 'Monkey',
+          image: '/images/animals/monkey.svg',
           correct: false,
         },
       ],

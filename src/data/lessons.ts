@@ -6,6 +6,7 @@ import { farmLessons } from './lessons/farm'
 import { fruitsLessons } from './lessons/fruits'
 import { numbersLessons } from './lessons/numbers'
 import { socialLessons } from './lessons/social'
+import { thingsLessons } from './lessons/things'
 import { LessonConfig } from '@/types'
 
 const LESSON_LIST: LessonConfig[] = [
@@ -17,6 +18,7 @@ const LESSON_LIST: LessonConfig[] = [
   ...socialLessons,
   ...bodyLessons,
   ...familyLessons,
+  ...thingsLessons,
 ]
 
 const LESSONS: Record<string, LessonConfig> = LESSON_LIST.reduce((acc, lesson) => {

@@ -1,0 +1,24 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="chairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513"/>
+      <stop offset="100%" style="stop-color:#654321"/>
+    </linearGradient>
+    <linearGradient id="seatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#EF4444"/>
+      <stop offset="100%" style="stop-color:#DC2626"/>
+    </linearGradient>
+  </defs>
+  <!-- Back legs -->
+  <rect x="45" y="50" width="12" height="140" rx="3" fill="url(#chairGrad)"/>
+  <rect x="143" y="50" width="12" height="140" rx="3" fill="url(#chairGrad)"/>
+  <!-- Backrest -->
+  <rect x="40" y="20" width="120" height="90" rx="8" fill="url(#chairGrad)"/>
+  <rect x="50" y="30" width="100" height="70" rx="5" fill="url(#seatGrad)"/>
+  <!-- Seat -->
+  <rect x="35" y="105" width="130" height="25" rx="5" fill="url(#chairGrad)"/>
+  <rect x="40" y="107" width="120" height="18" rx="4" fill="url(#seatGrad)"/>
+  <!-- Front legs -->
+  <rect x="45" y="125" width="12" height="65" rx="3" fill="url(#chairGrad)"/>
+  <rect x="143" y="125" width="12" height="65" rx="3" fill="url(#chairGrad)"/>
+</svg>

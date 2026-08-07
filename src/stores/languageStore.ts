@@ -46,6 +46,7 @@ export const translations = {
     'theme.social': 'Social',
     'theme.body': 'Body',
     'theme.family': 'Family',
+    'theme.things': 'Things',
     
     // LessonPage
     exit: '← Exit',
@@ -150,6 +151,7 @@ export const translations = {
     'theme.social': '社交',
     'theme.body': '身体',
     'theme.family': '家人',
+    'theme.things': '物品',
     
     // LessonPage
     exit: '← 退出',

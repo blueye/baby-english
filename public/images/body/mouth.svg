@@ -1,9 +1,5 @@
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <rect width="200" height="200" rx="20" fill="#F9A8D4" />
-  <text x="100" y="100" font-family="Arial, sans-serif" font-size="80" fill="white" text-anchor="middle" dominant-baseline="middle">
-    👄
-  </text>
-  <text x="100" y="160" font-family="Arial, sans-serif" font-size="24" fill="white" text-anchor="middle" dominant-baseline="middle" font-weight="bold">
-    Mouth
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <path d="M50 95 Q100 145 150 95" stroke="#D46A6A" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M60 95 Q100 125 140 95" stroke="#F28BA8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="100" cy="112" rx="26" ry="12" fill="#F7B7C6" opacity="0.5"/>
 </svg>

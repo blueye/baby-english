@@ -17,6 +17,7 @@ const S1_THEMES = [
     { id: 'social', nameKey: 'theme.social' as TranslationKey, icon: '👋', lessons: 3 },
     { id: 'body', nameKey: 'theme.body' as TranslationKey, icon: '💪', lessons: 3 },
     { id: 'family', nameKey: 'theme.family' as TranslationKey, icon: '👨‍👩‍👧‍👦', lessons: 2 },
+    { id: 'things', nameKey: 'theme.things' as TranslationKey, icon: '🎾', lessons: 2 },
 ]
 
 const LearningMapPage: React.FC = () => {
