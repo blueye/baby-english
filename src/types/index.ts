@@ -2,8 +2,9 @@
 
 export type LevelType = 'S1' | 'S2' | 'S3'
 
-export type ThemeType = 
+export type ThemeType =
   | 'Numbers'
+  | 'Letters'
   | 'Colors'
   | 'Animals'
   | 'Farm'

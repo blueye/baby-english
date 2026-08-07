@@ -39,6 +39,7 @@ export const translations = {
     
     // Theme names
     'theme.numbers': 'Numbers',
+    'theme.letters': 'Letters',
     'theme.colors': 'Colors',
     'theme.animals': 'Animals',
     'theme.farm': 'Farm',
@@ -144,6 +145,7 @@ export const translations = {
     
     // Theme names
     'theme.numbers': '数字',
+    'theme.letters': '字母',
     'theme.colors': '颜色',
     'theme.animals': '动物',
     'theme.farm': '农场',

@@ -1,6 +1,6 @@
 # Baby English - 实施进度
 
-> **最后更新**: 2026-01-01
+> **最后更新**: 2026-08-07
 
 ## ✅ 已完成的功能
 
@@ -45,10 +45,20 @@
 - [x] S1-Body 完整3课数据 (head, hand, foot, eye, ear, mouth, arm, shoulder, leg)
 - [x] S1-Family 完整2课数据 (mom, dad, brother, sister, grandpa, grandma)
 - [x] S1-Things 完整2课数据 (basketball, football, book, toy, chair, table)
-- [x] 勋章系统数据配置 (13个勋章)
-- [x] 贴纸系统数据配置 (10+贴纸)
+- [x] S1-Letters 完整6课数据 (A-Z 全字母，80 关)
+- [x] 勋章系统数据配置 (14个勋章)
+- [x] 贴纸系统数据配置 (16+贴纸)
 - [x] 自动勋章解锁机制
 - [x] 课程数据重构：按主题拆分至 `src/data/lessons/*` 并在 `src/data/lessons.ts` 聚合
+
+### 阶段七：字母主题 (2026-08-07)
+- [x] **S1-Letters 6 课**（L1 A-E / L2 F-J / L3 K-O / L4 P-T / L5 U-Z / L6 A-Z 综合复习），共 80 关
+- [x] **六类关卡形态**：听音选大写、听音选小写、大小写互找、听大小写指令、看字母选声音、例词首字母
+- [x] **易混字母隔离** - b/d、p/q、m/n、u/v/w 在 L1-L5 不互为干扰项，L6 专门做对比
+- [x] **不使用 drag-match** - 大小写配对改为"看一张卡、点一张卡"的选择式
+- [x] **ListenTap 支持 promptImage** - 对齐 MultipleChoice，用于配对题显示题干字母卡
+- [x] **修复主题解锁回归** - 自身已有进度也算解锁，避免在主题列表中间插入新主题时锁住老用户已学的主题
+- [x] 素材生成脚本 `tools/generate_letters_images.py`（59 SVG）、`tools/generate_letters_audio.py`（140 mp3）
 
 ### 阶段六：Bug修复与优化 (2025-12-31)
 - [x] **修复 Drag-Match 完成后崩溃** - 添加 currentStage 安全检查
@@ -58,21 +68,21 @@
 
 ---
 
-## 📊 项目统计（2026-01-01 更新）
+## 📊 项目统计（2026-08-07 更新）
 
 - **总文件数**: 30+ 个 TypeScript/TSX 文件
 - **代码行数**: 约 5000+ 行
 - **组件数量**: 17 个
 - **页面数量**: 5 个
 - **状态Store**: 2 个
-- **课程数据**: **28 课** (Numbers 4 + Colors 3 + Animals 4 + Farm 3 + Fruits 4 + Social 3 + Body 3 + Family 2 + Things 2)
+- **课程数据**: **34 课** (Numbers 4 + Letters 6 + Colors 3 + Animals 4 + Farm 3 + Fruits 4 + Social 3 + Body 3 + Family 2 + Things 2)
 - **交互类型**: **5 种** (全部完成)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)
   - Drag-Match (拖拽匹配)
   - Voice-Repeat (语音跟读)
   - Animal-Identification (动物识别)
-- **音频/图片资源**: 覆盖 Numbers、Colors、Animals、Farm、Fruits、Social、Body、Family、Things 主题所需的核心素材
+- **音频/图片资源**: 覆盖 Numbers、Letters、Colors、Animals、Farm、Fruits、Social、Body、Family、Things 主题所需的核心素材
 - **完成度**: **~70%** (核心功能完整，内容待扩展)
 
 ---
@@ -85,6 +95,7 @@
    - [x] S1-Body 3课 (head, hand, foot, eye, ear, mouth, arm, shoulder, leg)
    - [x] S1-Family 2课 (mom, dad, brother, sister, grandpa, grandma)
    - [x] S1-Things 2课 (basketball, football, book, toy, chair, table)
+   - [x] S1-Letters 6课 (A-Z 认读、大小写辨析、音形对应)
    - [ ] S1-Vehicles 2课 (car, bus, train, plane, bike)
 
 2. **Bug修复与优化**
@@ -260,4 +271,4 @@ yarn build
 ---
 
 **当前版本**: v0.3.0 (核心功能完整，内容开发中)  
-**最后更新**: 2026-01-01
+**最后更新**: 2026-08-07

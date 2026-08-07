@@ -79,6 +79,15 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
         <div className="flex flex-col items-center justify-center min-h-[600px] p-6">
             {/* Prompt */}
             <div className="mb-8 text-center">
+                {stage.promptImage && (
+                    <div className="mb-6">
+                        <img
+                            src={stage.promptImage}
+                            alt="Question"
+                            className="w-48 h-48 object-contain mx-auto"
+                        />
+                    </div>
+                )}
                 {promptText && (
                     <h2 className="text-3xl font-bold mb-4">{promptText}</h2>
                 )}

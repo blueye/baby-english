@@ -10,6 +10,7 @@ import { useTranslation, TranslationKey } from '@/stores/languageStore'
 // Placeholder for lesson map data - using translation keys for names
 const S1_THEMES = [
     { id: 'numbers', nameKey: 'theme.numbers' as TranslationKey, icon: '🔢', lessons: 4 },
+    { id: 'letters', nameKey: 'theme.letters' as TranslationKey, icon: '🔤', lessons: 6 },
     { id: 'colors', nameKey: 'theme.colors' as TranslationKey, icon: '🎨', lessons: 3 },
     { id: 'animals', nameKey: 'theme.animals' as TranslationKey, icon: '🐱', lessons: 4 },
     { id: 'farm', nameKey: 'theme.farm' as TranslationKey, icon: '🚜', lessons: 3 },
@@ -78,9 +79,14 @@ const LearningMapPage: React.FC = () => {
                 {/* Theme Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {S1_THEMES.map((theme, index) => {
-                        // Check if theme is unlocked (first theme always unlocked)
-                        const isUnlocked = index === 0 || (profile?.lessons &&
-                            Object.keys(profile.lessons).some(key => key.includes(S1_THEMES[index - 1].id)))
+                        // Check if theme is unlocked (first theme always unlocked).
+                        // 自身已有进度也算解锁，否则在主题列表中间插入新主题会把老用户
+                        // 已经学过的后续主题重新锁上。
+                        const hasProgress = (themeId: string) =>
+                            Object.keys(profile?.lessons ?? {}).some(key => key.includes(themeId))
+                        const isUnlocked = index === 0 ||
+                            hasProgress(S1_THEMES[index - 1].id) ||
+                            hasProgress(theme.id)
 
                         const completedLessons = profile?.lessons
                             ? Object.keys(profile.lessons).filter(key =>

@@ -4,6 +4,7 @@ import { colorsLessons } from './lessons/colors'
 import { familyLessons } from './lessons/family'
 import { farmLessons } from './lessons/farm'
 import { fruitsLessons } from './lessons/fruits'
+import { lettersLessons } from './lessons/letters'
 import { numbersLessons } from './lessons/numbers'
 import { socialLessons } from './lessons/social'
 import { thingsLessons } from './lessons/things'
@@ -11,6 +12,7 @@ import { LessonConfig } from '@/types'
 
 const LESSON_LIST: LessonConfig[] = [
   ...numbersLessons,
+  ...lettersLessons,
   ...colorsLessons,
   ...animalsLessons,
   ...farmLessons,

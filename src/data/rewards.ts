@@ -133,6 +133,17 @@ export const BADGES: Record<string, BadgeConfig> = {
       theme: 'Body',
     },
   },
+  'badge-letters-complete': {
+    id: 'badge-letters-complete',
+    name: '字母小达人',
+    description: '完成所有字母课程',
+    icon: '🔤',
+    condition: {
+      type: 'theme',
+      value: 6,
+      theme: 'Letters',
+    },
+  },
 
   // Lesson count badges
   'badge-5-lessons': {
@@ -283,6 +294,50 @@ export const STICKERS: Record<string, StickerConfig> = {
     image: '/images/stickers/leg.svg',
     theme: 'Body',
     rarity: 'common',
+  },
+
+  // Letters theme stickers
+  'sticker-letters-abc': {
+    id: 'sticker-letters-abc',
+    name: 'A B C',
+    image: '/images/stickers/letters-abc.svg',
+    theme: 'Letters',
+    rarity: 'common',
+  },
+  'sticker-letters-fgh': {
+    id: 'sticker-letters-fgh',
+    name: 'F G H',
+    image: '/images/stickers/letters-fgh.svg',
+    theme: 'Letters',
+    rarity: 'common',
+  },
+  'sticker-letters-klm': {
+    id: 'sticker-letters-klm',
+    name: 'K L M',
+    image: '/images/stickers/letters-klm.svg',
+    theme: 'Letters',
+    rarity: 'common',
+  },
+  'sticker-letters-pqr': {
+    id: 'sticker-letters-pqr',
+    name: 'P Q R',
+    image: '/images/stickers/letters-pqr.svg',
+    theme: 'Letters',
+    rarity: 'common',
+  },
+  'sticker-letters-xyz': {
+    id: 'sticker-letters-xyz',
+    name: 'X Y Z',
+    image: '/images/stickers/letters-xyz.svg',
+    theme: 'Letters',
+    rarity: 'rare',
+  },
+  'sticker-letters-complete': {
+    id: 'sticker-letters-complete',
+    name: '字母全通关',
+    image: '/images/stickers/letters-complete.svg',
+    theme: 'Letters',
+    rarity: 'epic',
   },
 
   // Special stickers
