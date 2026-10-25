@@ -30,24 +30,30 @@
 ### 阶段四：页面实现 (已完成 100%)
 - [x] 首页 (HomePage) - 用户信息展示和导航
 - [x] 学习地图页 (LearningMapPage) - S1主题展示，支持多主题
-- [x] 课程页面 (LessonPage) - 支持5种交互类型
+- [x] 课程列表页 (ThemePage) - 点主题后自选课程，标出下一课和已得星星
+- [x] 课程页面 (LessonPage) - 支持13种交互类型，完成后可直接进入同主题下一课
 - [x] 奖励屋页面 (RewardPage) - 显示勋章和贴纸
 - [x] 复习岛页面 (ReviewPage) - 占位页面
 
 ### 阶段五：数据和状态 (已完成 100%)
 - [x] LocalStorage 持久化 (通过 Zustand persist)
-- [x] S1-Numbers 完整4课数据 (1-10数字)
-- [x] S1-Colors 完整3课数据 (8种颜色)
-- [x] S1-Animals 完整4课数据 (7种动物: hamster, turtle, goldfish, hippo, elephant, monkey, leopard)
-- [x] S1-Farm 完整3课数据 (cow, pig, sheep, horse, chicken, duck, sounds)
-- [x] S1-Fruits 完整4课数据 (apple, banana, orange, grape, watermelon, strawberry, pear, peach, mango, lemon, pineapple, cherry)
-- [x] S1-Social 完整3课数据 (hello, goodbye, please, thank you, sorry)
-- [x] S1-Body 完整3课数据 (head, hand, foot, eye, ear, mouth, arm, shoulder, leg)
-- [x] S1-Family 完整2课数据 (mom, dad, brother, sister, grandpa, grandma)
-- [x] S1-Things 完整2课数据 (basketball, football, book, toy, chair, table)
-- [x] S1-Letters 完整6课数据 (A-Z 全字母，80 关)
+- [x] S1-Numbers 7课数据 (1-10 认读和数数：看故事 / 认一认 / 听一听 / 数一数 / 有几个 / 数字和数量翻牌配对 / 数字火车)
+- [x] S1-Colors 7课数据 (10 种颜色，句型 What color is it? / It's red.；看故事 / 认一认 / 听一听 / 说一说 / 涂一涂 / 找一找 / 颜料和同色东西翻牌配对)
+- [x] S1-Animals 7课数据 (10 种动物: elephant, monkey, giraffe, zebra, panda, hippo, leopard, turtle, hamster, goldfish；句型 I see an elephant. / It's a monkey.；看故事 / 认一认 / 听一听 / 说一说 / 猜影子 / 动物和影子翻牌配对 / 动物园全景)
+- [x] S1-Farm 7课数据 (cow, pig, sheep, horse, chicken, duck, goat, dog 和叫声；句型 The cow says moo.；看故事 / 认一认 / 听一听 / 谁在叫 / 怎么叫 / 翻一翻 / 农场里找动物)
+- [x] S1-Fruits 7课数据 (第 1 课儿歌 Are You Hungry?；其余 6 课 12 种水果: 认一认 / 听一听 / 说一说 I like apples. / 找一找 / 翻一翻 / 水果店)
+- [x] S1-Social 7课数据 (good morning, hello, please, thank you, you're welcome, sorry, that's OK, goodbye, good night；看故事 / 认一认 / 听一听 / 怎么说 / 接一接 / 翻一翻 / 演一演)
+- [x] S1-Body 7课数据 (12 个部位；儿歌 Head, Shoulders, Knees and Toes / 认一认 / 在全身图上点部位 / 说一说 This is my nose. / 数一数 / 翻一翻 / 跟着摸)
+- [x] S1-Family 6课数据 (课本 My Family 单元 Unit 4: 目标词 dad, family，句型 This is my dad. / I love my family.；扩充到 dad, mom, brother, sister, baby, grandpa, grandma, uncle, aunt；看故事 / 认一认 / 听一听 / 猜一猜 / 翻一翻 / 全家福)
+- [x] S1-Things 7课数据 (basketball, football, book, toy, chair, table, bag, pencil, cup, hat；句型 This is my book. / It's a book.；看故事 / 认一认 / 听一听 / 说一说 / 房间里找东西 / 翻一翻 / 说说我的东西)
+- [x] S1-Letters 8课数据 (字母歌 + A-Z 分组 5 课 + 找一找 + 综合复习；分组课以单词卡开场、大小写翻牌配对收尾)
+- [x] S1-Pet 6课数据 (课堂儿歌 I Have a Pet: dog, cat, bird, fish, lion, mouse, pet；句型 I have a pet. / It is a ...；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 我的宠物)
+- [x] S1-Habit 4课数据 (课本 Go to the Toilet 单元: playing, poo, toilet, drawing, slippers, driving, mirror, reading, potty, smiling；看故事 / 认一认 / 听一听 / 翻一翻)
+- [x] S1-Seasons 5课数据 (课本 It's Fun 单元: spring, flowers, summer, stream, fish, fall, leaves, winter, snow, crying；Unit 4 句型 It's winter. It's snowing. / I like colorful snow. / Oh, my! I am crying.；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
+- [x] S1-Bingo 6课数据 (课堂儿歌 Bingo，唱到被换掉的字母改做动作: clap, jump, pat your head, pat your legs, pat your tummy；句型 Clap your hands. / Jump up and down. / Pat your head. / Pat your legs. / Pat your tummy.；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 跟着做)
+- [x] S1-Marriage 5课数据 (课本 Marry Me 单元 Unit 1-4 复习: love, marry, teddy bear, shout, voice, throw, talk, milk, ring, veil；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
 - [x] 勋章系统数据配置 (14个勋章)
-- [x] 贴纸系统数据配置 (16+贴纸)
+- [x] 贴纸系统数据配置 (21+贴纸)
 - [x] 自动勋章解锁机制
 - [x] 课程数据重构：按主题拆分至 `src/data/lessons/*` 并在 `src/data/lessons.ts` 聚合
 
@@ -73,16 +79,24 @@
 - **总文件数**: 30+ 个 TypeScript/TSX 文件
 - **代码行数**: 约 5000+ 行
 - **组件数量**: 17 个
-- **页面数量**: 5 个
+- **页面数量**: 6 个
 - **状态Store**: 2 个
-- **课程数据**: **34 课** (Numbers 4 + Letters 6 + Colors 3 + Animals 4 + Farm 3 + Fruits 4 + Social 3 + Body 3 + Family 2 + Things 2)
-- **交互类型**: **5 种** (全部完成)
+- **课程数据**: **96 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 6 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5)
+- **交互类型**: **13 种** (全部完成)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)
   - Drag-Match (拖拽匹配)
   - Voice-Repeat (语音跟读)
   - Animal-Identification (动物识别)
-- **音频/图片资源**: 覆盖 Numbers、Letters、Colors、Animals、Farm、Fruits、Social、Body、Family、Things 主题所需的核心素材
+  - Flash-Cards (单词卡点读)
+  - Memory-Match (翻牌配对)
+  - Story (故事动画)
+  - Photo-Tap (全家福点人)
+  - Count-Tap (点着数数)
+  - Find-All (一堆里找出所有目标)
+  - Paint (选颜料给图上色)
+  - Tap-Spot (在大图上点出说到的位置)
+- **音频/图片资源**: 覆盖 Numbers、Letters、Colors、Animals、Farm、Fruits、Social、Body、Family、Things、Pet、Habit、Seasons、Bingo 主题所需的核心素材
 - **完成度**: **~70%** (核心功能完整，内容待扩展)
 
 ---
@@ -91,11 +105,11 @@
 
 ### 高优先级 (P0)
 1. **剩余 S1 课程内容** (待开发主题)
-   - [x] S1-Social 3课 (hello, goodbye, please, thank you, sorry)
-   - [x] S1-Body 3课 (head, hand, foot, eye, ear, mouth, arm, shoulder, leg)
-   - [x] S1-Family 2课 (mom, dad, brother, sister, grandpa, grandma)
-   - [x] S1-Things 2课 (basketball, football, book, toy, chair, table)
-   - [x] S1-Letters 6课 (A-Z 认读、大小写辨析、音形对应)
+   - [x] S1-Social 7课 (9 个礼貌用语，含 you're welcome / that's OK 的应答)
+   - [x] S1-Body 7课 (12 个身体部位)
+   - [x] S1-Family 6课 (dad, mom, brother, sister, baby, grandpa, grandma, uncle, aunt, family)
+   - [x] S1-Things 7课 (10 样东西)
+   - [x] S1-Letters 8课 (A-Z 认读、大小写辨析、音形对应、字母歌、找一找)
    - [ ] S1-Vehicles 2课 (car, bus, train, plane, bike)
 
 2. **Bug修复与优化**

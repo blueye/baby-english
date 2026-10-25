@@ -37,6 +37,10 @@ export const translations = {
     completed: 'completed',
     moreThemesComing: 'More themes coming soon... 🚀',
     
+    // ThemePage
+    backToMap: '← Map',
+    upNext: 'Up next ▶',
+    
     // Theme names
     'theme.numbers': 'Numbers',
     'theme.letters': 'Letters',
@@ -48,6 +52,11 @@ export const translations = {
     'theme.body': 'Body',
     'theme.family': 'Family',
     'theme.things': 'Things',
+    'theme.pet': 'Pet',
+    'theme.habit': 'Habit',
+    'theme.seasons': 'Seasons',
+    'theme.bingo': 'Bingo',
+    'theme.marriage': 'Marriage',
     
     // LessonPage
     exit: '← Exit',
@@ -55,6 +64,8 @@ export const translations = {
     earned: 'Earned',
     coins: 'coins',
     continueAdventure: 'Continue',
+    nextLesson: 'Next:',
+    lessonList: 'All lessons',
     
     // Interactions
     excellent: 'Excellent! 🎉',
@@ -82,6 +93,32 @@ export const translations = {
     
     // AnimalIdentification
     checkFlashingOption: '💡 Check the flashing option!',
+    
+    // FlashCards
+    playAll: 'Play all',
+    stopPlaying: 'Stop',
+    hideWords: 'Hide words',
+    heardCount: 'Heard',
+    nextStep: 'Next →',
+    tapEveryCard: 'Tap every card to hear it',
+    
+    // MemoryMatch
+    allMatched: 'All matched! 🎉',
+    cardNumber: 'Card',
+    
+    // StoryPlayer
+    playStory: '▶ Play the story',
+    watchAgain: 'Watch again',
+    
+    // PhotoTap
+    tapEveryone: 'Tap everyone in the photo',
+    
+    // CountTap
+    tapToCount: 'Tap each one to count',
+    countAgain: 'Count again',
+    
+    // FindAll
+    foundCount: 'Found',
     
     // RewardPage
     rewardHouseTitle: '🎁 Rewards',
@@ -143,6 +180,10 @@ export const translations = {
     completed: '完成',
     moreThemesComing: '更多主题即将推出... 🚀',
     
+    // ThemePage
+    backToMap: '← 学习地图',
+    upNext: '接下来学这一课 ▶',
+    
     // Theme names
     'theme.numbers': '数字',
     'theme.letters': '字母',
@@ -154,6 +195,11 @@ export const translations = {
     'theme.body': '身体',
     'theme.family': '家人',
     'theme.things': '物品',
+    'theme.pet': '宠物',
+    'theme.habit': '习惯',
+    'theme.seasons': '四季',
+    'theme.bingo': 'Bingo 动一动',
+    'theme.marriage': '婚礼',
     
     // LessonPage
     exit: '← 退出',
@@ -161,6 +207,8 @@ export const translations = {
     earned: '获得',
     coins: '金币',
     continueAdventure: '继续探险',
+    nextLesson: '下一课:',
+    lessonList: '课程列表',
     
     // Interactions
     excellent: '太棒了! 🎉',
@@ -188,6 +236,32 @@ export const translations = {
     
     // AnimalIdentification
     checkFlashingOption: '💡 看看闪烁的选项!',
+    
+    // FlashCards
+    playAll: '全部读一遍',
+    stopPlaying: '停下来',
+    hideWords: '遮住单词',
+    heardCount: '已听',
+    nextStep: '下一步 →',
+    tapEveryCard: '每张卡片都点一下，听一听',
+    
+    // MemoryMatch
+    allMatched: '全部配对成功! 🎉',
+    cardNumber: '卡片',
+    
+    // StoryPlayer
+    playStory: '▶ 播放故事',
+    watchAgain: '再看一遍',
+    
+    // PhotoTap
+    tapEveryone: '把照片里的每个人都点一下',
+    
+    // CountTap
+    tapToCount: '一个一个点, 数一数',
+    countAgain: '再数一遍',
+    
+    // FindAll
+    foundCount: '找到',
     
     // RewardPage
     rewardHouseTitle: '🎁 奖励屋',

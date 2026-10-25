@@ -1,15 +1,1 @@
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background circle -->
-  <circle cx="100" cy="100" r="90" fill="#FFB6B9" opacity="0.1"/>
-  <circle cx="100" cy="100" r="85" fill="none" stroke="#FFB6B9" stroke-width="4"/>
-  
-  <!-- Number 4 -->
-  <text x="100" y="140" font-family="Arial, sans-serif" font-size="120" font-weight="bold" 
-        fill="#FFB6B9" text-anchor="middle">4</text>
-  
-  <!-- Four dots for counting -->
-  <circle cx="70" cy="35" r="12" fill="#FFB6B9"/>
-  <circle cx="130" cy="35" r="12" fill="#FFB6B9"/>
-  <circle cx="70" cy="55" r="12" fill="#FFB6B9"/>
-  <circle cx="130" cy="55" r="12" fill="#FFB6B9"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="#FFFFFF"></rect><circle cx="200" cy="150" r="118" fill="#DFF5E6" stroke="#27AE60" stroke-width="8"></circle><text x="200" y="214" text-anchor="middle" font-size="182" font-weight="900" fill="#27AE60" font-family="&#x27;Arial Rounded MT Bold&#x27;, Nunito, &#x27;Arial Black&#x27;, Arial, sans-serif">4</text></svg>

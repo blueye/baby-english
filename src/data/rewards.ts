@@ -85,7 +85,7 @@ export const BADGES: Record<string, BadgeConfig> = {
     icon: '🔢',
     condition: {
       type: 'theme',
-      value: 4,
+      value: 7,
       theme: 'Numbers',
     },
   },
@@ -96,7 +96,7 @@ export const BADGES: Record<string, BadgeConfig> = {
     icon: '🎨',
     condition: {
       type: 'theme',
-      value: 3,
+      value: 7,
       theme: 'Colors',
     },
   },
@@ -107,7 +107,7 @@ export const BADGES: Record<string, BadgeConfig> = {
     icon: '🐾',
     condition: {
       type: 'theme',
-      value: 3,
+      value: 7,
       theme: 'Animals',
     },
   },
@@ -118,7 +118,7 @@ export const BADGES: Record<string, BadgeConfig> = {
     icon: '👋',
     condition: {
       type: 'theme',
-      value: 3,
+      value: 7,
       theme: 'Social',
     },
   },
@@ -129,7 +129,7 @@ export const BADGES: Record<string, BadgeConfig> = {
     icon: '💪',
     condition: {
       type: 'theme',
-      value: 3,
+      value: 7,
       theme: 'Body',
     },
   },
@@ -140,7 +140,7 @@ export const BADGES: Record<string, BadgeConfig> = {
     icon: '🔤',
     condition: {
       type: 'theme',
-      value: 6,
+      value: 8,
       theme: 'Letters',
     },
   },
@@ -184,21 +184,21 @@ export const STICKERS: Record<string, StickerConfig> = {
   // Numbers theme stickers
   'sticker-number-1': {
     id: 'sticker-number-1',
-    name: '数字1-3',
+    name: '听数字',
     image: '/images/stickers/numbers-1.svg',
     theme: 'Numbers',
     rarity: 'common',
   },
   'sticker-number-2': {
     id: 'sticker-number-2',
-    name: '数字4-6',
+    name: '数一数',
     image: '/images/stickers/numbers-2.svg',
     theme: 'Numbers',
     rarity: 'common',
   },
   'sticker-number-3': {
     id: 'sticker-number-3',
-    name: '数字7-10',
+    name: '数字配对',
     image: '/images/stickers/numbers-3.svg',
     theme: 'Numbers',
     rarity: 'common',
@@ -214,14 +214,14 @@ export const STICKERS: Record<string, StickerConfig> = {
   // Colors theme stickers
   'sticker-colors-1': {
     id: 'sticker-colors-1',
-    name: '基本颜色',
+    name: '听颜色',
     image: '/images/stickers/colors-1.svg',
     theme: 'Colors',
     rarity: 'common',
   },
   'sticker-colors-2': {
     id: 'sticker-colors-2',
-    name: '更多颜色',
+    name: '涂颜色',
     image: '/images/stickers/colors-2.svg',
     theme: 'Colors',
     rarity: 'common',
@@ -338,6 +338,60 @@ export const STICKERS: Record<string, StickerConfig> = {
     image: '/images/stickers/letters-complete.svg',
     theme: 'Letters',
     rarity: 'epic',
+  },
+
+  // Pet theme stickers
+  'sticker-pet-dog': {
+    id: 'sticker-pet-dog',
+    name: '我的小狗',
+    image: '/images/pet/dog.svg',
+    theme: 'Pet',
+    rarity: 'common',
+  },
+
+  // Habit theme stickers
+  'sticker-habit-toilet': {
+    id: 'sticker-habit-toilet',
+    name: '自己上厕所',
+    image: '/images/habit/toilet.jpg',
+    theme: 'Habit',
+    rarity: 'common',
+  },
+
+  // Seasons theme stickers
+  'sticker-seasons-snow': {
+    id: 'sticker-seasons-snow',
+    name: '一起玩雪',
+    image: '/images/seasons/snow.jpg',
+    theme: 'Seasons',
+    rarity: 'common',
+  },
+
+  // Family theme stickers
+  'sticker-family-love': {
+    id: 'sticker-family-love',
+    name: '我爱我的家',
+    image: '/images/family/family.svg',
+    theme: 'Family',
+    rarity: 'common',
+  },
+
+  // Marriage theme stickers
+  'sticker-marriage-ring': {
+    id: 'sticker-marriage-ring',
+    name: '小戒指',
+    image: '/images/marriage/ring.jpg',
+    theme: 'Marriage',
+    rarity: 'common',
+  },
+
+  // Bingo theme stickers
+  'sticker-bingo-dog': {
+    id: 'sticker-bingo-dog',
+    name: '小狗 Bingo',
+    image: '/images/bingo/bingo.svg',
+    theme: 'Bingo',
+    rarity: 'common',
   },
 
   // Special stickers

@@ -159,13 +159,14 @@ open public/fruits-preview.html
 
 ### 1. 在课程中使用
 
-水果主题的 4 节课程已在 `/src/data/lessons.ts` 中配置：
+水果主题的课程在 `/src/data/lessons/fruits.ts` 中配置，第 1 课是后来加的儿歌（详见 `/docs/s1-fruits-implementation.md`）：
 
 ```typescript
+'s1-fruits-5': s1FruitsLesson5,  // 儿歌 Are You Hungry?，排在第 1 课
 's1-fruits-1': s1FruitsLesson1,  // apple, banana, orange
 's1-fruits-2': s1FruitsLesson2,  // grape, watermelon, strawberry
 's1-fruits-3': s1FruitsLesson3,  // pear, peach, mango
-'s1-fruits-4': s1FruitsLesson4,  // lemon, pineapple, cherry
+'s1-fruits-4': s1FruitsLesson4,  // kiwi, blueberry, melon
 ```
 
 ### 2. 访问资源

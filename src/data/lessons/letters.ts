@@ -1,14 +1,19 @@
 import { Feedback, LessonConfig, LessonOption, LessonStage } from '@/types'
+import { ABC_LINES } from '@/components/story/abcSong'
 
 /**
- * S1-Letters Theme Lessons
+ * S1-Letters Theme Lessons（按显示顺序）
  * ========================
+ * 唱一唱: ABC Song，字母歌动画，唱到哪个字母哪块牌弹出来
  * Lesson 1: A B C D E
  * Lesson 2: F G H I J
  * Lesson 3: K L M N O
  * Lesson 4: P Q R S T
  * Lesson 5: U V W X Y Z
+ * 找一找: 一堆字母里找出所有的 A/a、b、d、p、m、M，专练形近字母
  * Lesson 6: A-Z review, drills the confusable pairs
+ *
+ * 每个分组课以单词卡点读开场，以大小写翻牌配对收尾。
  *
  * 字母是唯一一个 26 项、每项两种字形的主题，逐关手写会有近三千行重复结构，
  * 因此这里用关卡构造函数表达，六课的编排集中在文件末尾的 LESSON_PLAN 里。
@@ -308,37 +313,159 @@ function startsWithStage(
     }
 }
 
-function sayLettersStage(id: string, lessonOrder: number, letters: string): LessonStage {
-    const spelled = letters.split('').map((letter) => letter.toUpperCase()).join(', ')
-
+/** 认一认：本课字母的大写卡，下面写着大小写，点卡片听 "A is for apple" */
+function flashCardsStage(id: string, letters: string): LessonStage {
     return {
         id,
-        type: 'voice-repeat',
-        prompt: { en: `Say with me: ${spelled}`, zh: `跟我读: ${spelled}` },
-        promptAudio: `${AUDIO}/say-${lessonOrder}.mp3`,
-        targetWords: letters.split('').map((letter) => letter.toUpperCase()),
-        required: false,
-        feedback: {
-            correct: {
-                message: { en: 'Great job!', zh: '太棒了!' },
-                audioUrl: '/audio/feedback/correct.mp3',
+        type: 'flash-cards',
+        prompt: { en: 'Tap a card and listen', zh: '点卡片, 听一听' },
+        options: letters.split('').map((letter, index) => ({
+            id: `opt-${index + 1}`,
+            value: `${letter.toUpperCase()} ${letter}`,
+            image: card(letter, true),
+            audioUrl: `${AUDIO}/isfor-${letter}.mp3`,
+            correct: true,
+        })),
+        feedback: feedback('Great job!', '太棒了!'),
+    }
+}
+
+/** 翻一翻：大写和小写配成一对，翻开时读字母名 */
+function caseMemoryStage(id: string, letters: string): LessonStage {
+    return {
+        id,
+        type: 'memory-match',
+        prompt: { en: 'Match the big and small letters', zh: '把大写和小写配成一对' },
+        options: letters.split('').map((letter, index) => ({
+            id: `opt-${index + 1}`,
+            value: letter.toUpperCase(),
+            image: card(letter, true),
+            pair: { image: card(letter, false), text: letter },
+            audioUrl: `${AUDIO}/name-${letter}.mp3`,
+            correct: true,
+        })),
+        feedback: feedback('Great job!', '太棒了!'),
+    }
+}
+
+interface Hunt {
+    /** 音频 hunt-{id}.mp3，提示语要与 tools/generate_letters_audio.py 的 HUNT_FILES 一致 */
+    id: string
+    /** 每个字符一张卡，大写字符用大写卡 */
+    targets: string
+    others: string
+    prompt: { en: string; zh: string }
+    done: { en: string; zh: string }
+}
+
+/** 每轮 12 张卡里 4 张是目标，干扰项尽量用形近字母 */
+const HUNTS: Hunt[] = [
+    {
+        id: 'a',
+        targets: 'AaAa',
+        others: 'EeHhTtKk',
+        prompt: { en: 'Find all the letter A, big and small', zh: '找出所有的 A 和 a' },
+        done: { en: "All the A's!", zh: '所有的 A 都找到了!' },
+    },
+    {
+        id: 'b',
+        targets: 'bbbb',
+        others: 'ddddppqq',
+        prompt: { en: 'Find all the small letter b', zh: '找出所有的小写 b' },
+        done: { en: "All the b's!", zh: '所有的 b 都找到了!' },
+    },
+    {
+        id: 'd',
+        targets: 'dddd',
+        others: 'bbbbqqpp',
+        prompt: { en: 'Find all the small letter d', zh: '找出所有的小写 d' },
+        done: { en: "All the d's!", zh: '所有的 d 都找到了!' },
+    },
+    {
+        id: 'p',
+        targets: 'pppp',
+        others: 'qqqqbbdd',
+        prompt: { en: 'Find all the small letter p', zh: '找出所有的小写 p' },
+        done: { en: "All the p's!", zh: '所有的 p 都找到了!' },
+    },
+    {
+        id: 'm',
+        targets: 'mmmm',
+        others: 'nnnnhhww',
+        prompt: { en: 'Find all the small letter m', zh: '找出所有的小写 m' },
+        done: { en: "All the m's!", zh: '所有的 m 都找到了!' },
+    },
+    {
+        id: 'big-m',
+        targets: 'MMMM',
+        others: 'WWWWNNNN',
+        prompt: { en: 'Find all the big letter M', zh: '找出所有的大写 M' },
+        done: { en: "All the M's!", zh: '所有的 M 都找到了!' },
+    },
+]
+
+function huntStage(id: string, hunt: Hunt): LessonStage {
+    const tiles = [...hunt.targets].map((g) => ({ g, correct: true })).concat([...hunt.others].map((g) => ({ g, correct: false })))
+    return {
+        id,
+        type: 'find-all',
+        prompt: hunt.prompt,
+        promptAudio: `${AUDIO}/hunt-${hunt.id}.mp3`,
+        options: tiles.map(({ g, correct }, index) => {
+            const letter = g.toLowerCase()
+            return {
+                id: `opt-${index + 1}`,
+                value: g,
+                image: card(letter, g !== letter),
+                audioUrl: `${AUDIO}/name-${letter}.mp3`,
+                correct,
+            }
+        }),
+        feedback: feedback(hunt.done.en, hunt.done.zh),
+        hints: { after: 2, type: 'highlight' },
+    }
+}
+
+/** 字母歌：四句各一幕，最后一幕 "Now I know my ABCs"；动画在 src/components/story/abcScenes.tsx */
+function abcSongStage(id: string): LessonStage {
+    const lines = ABC_LINES.map((line, i) => {
+        const first = line[0].toUpperCase()
+        const last = line[line.length - 1].toUpperCase()
+        return {
+            id: `abc-${i + 1}`,
+            word: `${first}-${last}`,
+            text: { en: line.toUpperCase().split('').join(', '), zh: `字母歌: ${first} 到 ${last}` },
+            audioUrl: `${AUDIO}/abc-${i + 1}.mp3`,
+            image: card(line[0], true),
+        }
+    })
+    return {
+        id,
+        type: 'story',
+        prompt: { en: 'ABC Song', zh: '字母歌' },
+        scenes: [
+            ...lines,
+            {
+                id: `abc-${ABC_LINES.length + 1}`,
+                word: 'ABC',
+                text: { en: "Now I know my ABCs. Next time won't you sing with me?", zh: '我会唱字母歌啦, 下次和我一起唱吧!' },
+                audioUrl: `${AUDIO}/abc-${ABC_LINES.length + 1}.mp3`,
             },
-            incorrect: {
-                message: { en: 'Nice try!', zh: '不错的尝试!' },
-                audioUrl: '/audio/feedback/try-again.mp3',
-            },
-        },
+        ],
+        feedback: feedback('Great job!', '太棒了!'),
     }
 }
 
 interface LessonPlan {
-    order: number
+    /** 课程 id 的序号 s1-letters-{id}；学习进度按 id 记录，后加的课排在前面也不改已有课的 id */
+    id: number
     letters: string
     title: { en: string; zh: string }
+    description: { en: string; zh: string }
     /** 干扰项池，累计前几课的字母形成滚动复习 */
     pool: string
     optionCount: number
-    stickers: string[]
+    stickers?: string[]
     badge?: string
     build: (plan: LessonPlan) => LessonStage[]
 }
@@ -350,6 +477,8 @@ function standardStages(plan: LessonPlan): LessonStage[] {
     const stages: LessonStage[] = []
     let seq = 0
     const nextId = () => `stage-${++seq}`
+
+    stages.push(flashCardsStage(nextId(), plan.letters))
 
     // 大写认读
     stages.push(tapLetterStage(nextId(), l1, true, n, ctx))
@@ -378,12 +507,13 @@ function standardStages(plan: LessonPlan): LessonStage[] {
     // 例词首字母
     stages.push(startsWithStage(nextId(), l2, n, ctx))
 
-    stages.push(sayLettersStage(nextId(), plan.order, plan.letters))
+    // 大小写配对，取本课最后四个字母，正好一屏 8 张牌
+    stages.push(caseMemoryStage(nextId(), plan.letters.slice(-4)))
 
     return stages
 }
 
-function reviewStages(plan: LessonPlan): LessonStage[] {
+function reviewStages(): LessonStage[] {
     const ctx: StageContext = { pool: ALPHABET }
     const stages: LessonStage[] = []
     let seq = 0
@@ -416,61 +546,95 @@ function reviewStages(plan: LessonPlan): LessonStage[] {
 
     stages.push(startsWithStage(nextId(), 'z', 4, ctx))
 
-    stages.push(sayLettersStage(nextId(), plan.order, plan.letters))
+    // 形近的 b d p q 做大小写配对
+    stages.push(caseMemoryStage(nextId(), 'bdpq'))
 
     return stages
 }
 
+function songStages(): LessonStage[] {
+    return [abcSongStage('stage-1')]
+}
+
+function huntStages(): LessonStage[] {
+    return HUNTS.map((hunt, index) => huntStage(`stage-${index + 1}`, hunt))
+}
+
+/** 按显示顺序排列 */
 const LESSON_PLANS: LessonPlan[] = [
     {
-        order: 1,
+        id: 7,
+        letters: ALPHABET,
+        title: { en: 'ABC Song', zh: '唱一唱' },
+        description: { en: 'Sing the ABC song with Little Bear', zh: '和小熊一起唱字母歌' },
+        pool: ALPHABET,
+        optionCount: 4,
+        build: songStages,
+    },
+    {
+        id: 1,
         letters: 'abcde',
         title: { en: 'Letters A - E', zh: '字母 A - E' },
+        description: { en: 'Meet A, B, C, D and E', zh: '认识 A, B, C, D, E' },
         pool: 'abcde',
         optionCount: 3,
         stickers: ['sticker-letters-abc'],
         build: standardStages,
     },
     {
-        order: 2,
+        id: 2,
         letters: 'fghij',
         title: { en: 'Letters F - J', zh: '字母 F - J' },
+        description: { en: 'Meet F, G, H, I and J', zh: '认识 F, G, H, I, J' },
         pool: 'abcdefghij',
         optionCount: 4,
         stickers: ['sticker-letters-fgh'],
         build: standardStages,
     },
     {
-        order: 3,
+        id: 3,
         letters: 'klmno',
         title: { en: 'Letters K - O', zh: '字母 K - O' },
+        description: { en: 'Meet K, L, M, N and O', zh: '认识 K, L, M, N, O' },
         pool: 'abcdefghijklmno',
         optionCount: 4,
         stickers: ['sticker-letters-klm'],
         build: standardStages,
     },
     {
-        order: 4,
+        id: 4,
         letters: 'pqrst',
         title: { en: 'Letters P - T', zh: '字母 P - T' },
+        description: { en: 'Meet P, Q, R, S and T', zh: '认识 P, Q, R, S, T' },
         pool: 'abcdefghijklmnopqrst',
         optionCount: 4,
         stickers: ['sticker-letters-pqr'],
         build: standardStages,
     },
     {
-        order: 5,
+        id: 5,
         letters: 'uvwxyz',
         title: { en: 'Letters U - Z', zh: '字母 U - Z' },
+        description: { en: 'Meet U, V, W, X, Y and Z', zh: '认识 U, V, W, X, Y, Z' },
         pool: ALPHABET,
         optionCount: 4,
         stickers: ['sticker-letters-xyz'],
         build: standardStages,
     },
     {
-        order: 6,
+        id: 8,
+        letters: 'abdpm',
+        title: { en: 'Letter Hunt', zh: '找一找' },
+        description: { en: 'Find all the b, d, p and m', zh: '在一堆字母里找出所有的 b, d, p, m' },
+        pool: ALPHABET,
+        optionCount: 4,
+        build: huntStages,
+    },
+    {
+        id: 6,
         letters: 'bdpqmn',
         title: { en: 'A to Z Review', zh: 'A 到 Z 大复习' },
+        description: { en: 'Tell apart b/d, p/q, m/n and u/v', zh: '分清 b/d, p/q, m/n, u/v' },
         pool: ALPHABET,
         optionCount: 4,
         stickers: ['sticker-letters-complete'],
@@ -479,28 +643,19 @@ const LESSON_PLANS: LessonPlan[] = [
     },
 ]
 
-const LESSON_DESCRIPTIONS: Record<number, { en: string; zh: string }> = {
-    1: { en: 'Meet A, B, C, D and E', zh: '认识 A, B, C, D, E' },
-    2: { en: 'Meet F, G, H, I and J', zh: '认识 F, G, H, I, J' },
-    3: { en: 'Meet K, L, M, N and O', zh: '认识 K, L, M, N, O' },
-    4: { en: 'Meet P, Q, R, S and T', zh: '认识 P, Q, R, S, T' },
-    5: { en: 'Meet U, V, W, X, Y and Z', zh: '认识 U, V, W, X, Y, Z' },
-    6: { en: 'Tell apart b/d, p/q, m/n and u/v', zh: '分清 b/d, p/q, m/n, u/v' },
-}
-
-export const lettersLessons: LessonConfig[] = LESSON_PLANS.map((plan) => ({
-    id: `s1-letters-${plan.order}`,
+export const lettersLessons: LessonConfig[] = LESSON_PLANS.map((plan, index) => ({
+    id: `s1-letters-${plan.id}`,
     level: 'S1',
     theme: 'Letters',
     title: plan.title,
-    description: LESSON_DESCRIPTIONS[plan.order],
+    description: plan.description,
     targetWords: plan.letters.split(''),
-    order: plan.order,
+    order: index + 1,
     stages: plan.build(plan),
     reward: {
         stars: 3,
         coins: 30,
-        stickers: plan.stickers,
+        ...(plan.stickers ? { stickers: plan.stickers } : {}),
         ...(plan.badge ? { badge: plan.badge } : {}),
     },
 }))

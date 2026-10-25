@@ -10,10 +10,18 @@ import MultipleChoice from '@/components/interactions/MultipleChoice'
 import DragMatch from '@/components/interactions/DragMatch'
 import VoiceRepeat from '@/components/interactions/VoiceRepeat'
 import AnimalIdentification from '@/components/interactions/AnimalIdentification'
+import FlashCards from '@/components/interactions/FlashCards'
+import MemoryMatch from '@/components/interactions/MemoryMatch'
+import StoryPlayer from '@/components/interactions/StoryPlayer'
+import PhotoTap from '@/components/interactions/PhotoTap'
+import CountTap from '@/components/interactions/CountTap'
+import FindAll from '@/components/interactions/FindAll'
+import PaintIt from '@/components/interactions/PaintIt'
+import TapSpot from '@/components/interactions/TapSpot'
 import Button from '@/components/ui/Button'
 import ProgressBar from '@/components/ui/ProgressBar'
 import Modal from '@/components/ui/Modal'
-import { getLessonById } from '@/data/lessons'
+import { getLessonById, getLessonsByTheme } from '@/data/lessons'
 
 const LessonPage: React.FC = () => {
     const { lessonId } = useParams<{ lessonId: string }>()
@@ -139,9 +147,20 @@ const LessonPage: React.FC = () => {
         }
     }
 
-    const handleContinue = () => {
+    const themeId = lesson?.theme.toLowerCase() ?? ''
+    const nextLesson = lesson
+        ? getLessonsByTheme(lesson.theme).find((item) => item.order > lesson.order)
+        : undefined
+
+    const goToLessonList = () => {
         setShowCompleteModal(false)
-        navigate('/map')
+        navigate(`/theme/${themeId}`)
+    }
+
+    const goToNextLesson = () => {
+        if (!nextLesson) return
+        setShowCompleteModal(false)
+        navigate(`/lesson/${nextLesson.id}`)
     }
 
     if (!lesson || !gameState) {
@@ -177,7 +196,7 @@ const LessonPage: React.FC = () => {
                     <Button
                         onClick={() => {
                             resetGame()
-                            navigate('/map')
+                            navigate(`/theme/${themeId}`)
                         }}
                         variant="outline"
                         size="small"
@@ -240,13 +259,77 @@ const LessonPage: React.FC = () => {
                             onComplete={handleStageComplete}
                         />
                     )}
+
+                    {currentStage.type === 'flash-cards' && (
+                        <FlashCards
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'memory-match' && (
+                        <MemoryMatch
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'story' && (
+                        <StoryPlayer
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'photo-tap' && (
+                        <PhotoTap
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'count-tap' && (
+                        <CountTap
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'find-all' && (
+                        <FindAll
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'paint' && (
+                        <PaintIt
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'tap-spot' && (
+                        <TapSpot
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
                 </div>
             </div>
 
             {/* Completion Modal */}
             <Modal
                 isOpen={showCompleteModal}
-                onClose={handleContinue}
+                onClose={goToLessonList}
                 showCloseButton={false}
                 size="medium"
             >
@@ -294,14 +377,20 @@ const LessonPage: React.FC = () => {
                         </div>
                     )}
 
-                    <Button
-                        onClick={handleContinue}
-                        variant="success"
-                        size="large"
-                        fullWidth
-                    >
-                        {t('continueAdventure')}
-                    </Button>
+                    {nextLesson ? (
+                        <div className="flex flex-col gap-4">
+                            <Button onClick={goToNextLesson} variant="success" size="large" fullWidth>
+                                {t('nextLesson')} {getLocalizedText(nextLesson.title, language)}
+                            </Button>
+                            <Button onClick={goToLessonList} variant="outline" size="medium" fullWidth>
+                                {t('lessonList')}
+                            </Button>
+                        </div>
+                    ) : (
+                        <Button onClick={goToLessonList} variant="success" size="large" fullWidth>
+                            {t('lessonList')}
+                        </Button>
+                    )}
                 </div>
             </Modal>
         </div>

@@ -5,21 +5,8 @@ import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
 import LanguageSwitch from '@/components/ui/LanguageSwitch'
 import { useUserStore } from '@/stores/userStore'
-import { useTranslation, TranslationKey } from '@/stores/languageStore'
-
-// Placeholder for lesson map data - using translation keys for names
-const S1_THEMES = [
-    { id: 'numbers', nameKey: 'theme.numbers' as TranslationKey, icon: '🔢', lessons: 4 },
-    { id: 'letters', nameKey: 'theme.letters' as TranslationKey, icon: '🔤', lessons: 6 },
-    { id: 'colors', nameKey: 'theme.colors' as TranslationKey, icon: '🎨', lessons: 3 },
-    { id: 'animals', nameKey: 'theme.animals' as TranslationKey, icon: '🐱', lessons: 4 },
-    { id: 'farm', nameKey: 'theme.farm' as TranslationKey, icon: '🚜', lessons: 3 },
-    { id: 'fruits', nameKey: 'theme.fruits' as TranslationKey, icon: '🍎', lessons: 4 },
-    { id: 'social', nameKey: 'theme.social' as TranslationKey, icon: '👋', lessons: 3 },
-    { id: 'body', nameKey: 'theme.body' as TranslationKey, icon: '💪', lessons: 3 },
-    { id: 'family', nameKey: 'theme.family' as TranslationKey, icon: '👨‍👩‍👧‍👦', lessons: 2 },
-    { id: 'things', nameKey: 'theme.things' as TranslationKey, icon: '🎾', lessons: 2 },
-]
+import { useTranslation } from '@/stores/languageStore'
+import { S1_THEMES } from '@/data/themes'
 
 const LearningMapPage: React.FC = () => {
     const navigate = useNavigate()
@@ -27,32 +14,7 @@ const LearningMapPage: React.FC = () => {
     const { t } = useTranslation()
 
     const handleThemeClick = (themeId: string) => {
-        console.log('[LearningMapPage] Theme clicked:', themeId)
-
-        const theme = S1_THEMES.find(t => t.id === themeId)
-        if (!theme) return
-
-        // Find first incomplete lesson
-        let targetLesson = 1
-        if (profile?.lessons) {
-            console.log('[LearningMapPage] Profile lessons:', profile.lessons)
-            // Check lessons 1 to N
-            for (let i = 1; i <= theme.lessons; i++) {
-                const lessonId = `s1-${themeId}-${i}`
-                console.log('[LearningMapPage] Checking lesson:', lessonId, 'completed:', profile.lessons[lessonId]?.completed)
-                if (!profile.lessons[lessonId]?.completed) {
-                    targetLesson = i
-                    break
-                }
-            }
-            // If all completed (loop finished without finding incomplete), targetLesson remains 1 (review)
-            // Or we could set it to the last lesson? 
-            // If I finished all 4, and I click, maybe I want to play lesson 1 again.
-        }
-
-        const finalLessonId = `s1-${themeId}-${targetLesson}`
-        console.log('[LearningMapPage] Navigating to lesson:', finalLessonId)
-        navigate(`/lesson/${finalLessonId}`)
+        navigate(`/theme/${themeId}`)
     }
 
     return (
@@ -85,6 +47,7 @@ const LearningMapPage: React.FC = () => {
                         const hasProgress = (themeId: string) =>
                             Object.keys(profile?.lessons ?? {}).some(key => key.includes(themeId))
                         const isUnlocked = index === 0 ||
+                            theme.alwaysUnlocked ||
                             hasProgress(S1_THEMES[index - 1].id) ||
                             hasProgress(theme.id)
 

@@ -101,7 +101,7 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 p-6">
+        <div className="flex flex-col items-center justify-center min-h-[600px] bg-gradient-to-b from-blue-50 to-purple-50 p-6">
             {/* Question prompt with audio */}
             <div className="text-center mb-8">
                 <h2 className="text-3xl font-bold text-gray-800 mb-4">{promptText}</h2>
@@ -114,116 +114,122 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
                 )}
             </div>
 
-            {/* Animal image display */}
-            {stage.promptImage && (
-                <motion.div
-                    initial={{ scale: 0.8, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.4 }}
-                    className="mb-8 bg-white rounded-3xl p-8 shadow-lg"
-                >
-                    <img
-                        src={stage.promptImage}
-                        alt="Animal to identify"
-                        className="w-64 h-64 object-contain"
-                    />
-                </motion.div>
-            )}
+            {/* 宽屏时图片在左、选项在右，题目连同三个选项一屏放下 */}
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 w-full">
+                {/* Animal image display */}
+                {stage.promptImage && (
+                    <motion.div
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ duration: 0.4 }}
+                        className="bg-white rounded-3xl p-3 shadow-lg max-w-full"
+                    >
+                        {/* 按 4:3 放大显示，减少图片四周的留白 */}
+                        <img
+                            src={stage.promptImage}
+                            alt="Animal to identify"
+                            className="w-96 max-w-full aspect-[4/3] object-contain rounded-2xl"
+                        />
+                    </motion.div>
+                )}
 
-            {/* Audio answer options */}
-            <div className="grid grid-cols-1 gap-4 w-full max-w-md">
-                {(shuffledOptions || []).map((option) => {
-                    const isSelected = selectedId === option.id
-                    const isCorrect = feedback === 'correct' && isSelected
-                    const isIncorrect = feedback === 'incorrect' && isSelected
-                    const shouldHighlight = showHint && option.correct
-                    const isPlaying = playingAudioId === option.id
+                {/* Audio answer options */}
+                <div className="grid grid-cols-1 gap-4 w-full max-w-md">
+                    {(shuffledOptions || []).map((option) => {
+                        const isSelected = selectedId === option.id
+                        const isCorrect = feedback === 'correct' && isSelected
+                        const isIncorrect = feedback === 'incorrect' && isSelected
+                        const shouldHighlight = showHint && option.correct
+                        const isPlaying = playingAudioId === option.id
 
-                    return (
-                        <motion.button
-                            key={option.id}
-                            onClick={() => handleOptionClick(option.id)}
-                            disabled={feedback !== null}
-                            whileHover={{ scale: feedback ? 1 : 1.02 }}
-                            whileTap={{ scale: feedback ? 1 : 0.98 }}
-                            animate={
-                                isIncorrect
-                                    ? {
-                                        x: [0, -10, 10, -10, 10, 0],
-                                        transition: { duration: 0.5 },
-                                    }
-                                    : {}
-                            }
-                            className={`
-                relative flex items-center justify-between
-                min-h-[56px] px-6 py-4 rounded-2xl
-                text-lg font-semibold text-left
-                transition-all duration-300
-                ${isCorrect
-                                    ? 'bg-green-500 text-white shadow-lg'
-                                    : isIncorrect
-                                        ? 'bg-red-400 text-white'
-                                        : shouldHighlight
-                                            ? 'bg-yellow-200 border-4 border-yellow-400 text-gray-800 animate-pulse'
-                                            : 'bg-white text-gray-800 hover:bg-blue-50 shadow-md'
+                        return (
+                            <motion.button
+                                key={option.id}
+                                onClick={() => handleOptionClick(option.id)}
+                                disabled={feedback !== null}
+                                whileHover={{ scale: feedback ? 1 : 1.02 }}
+                                whileTap={{ scale: feedback ? 1 : 0.98 }}
+                                animate={
+                                    isIncorrect
+                                        ? {
+                                            x: [0, -10, 10, -10, 10, 0],
+                                            transition: { duration: 0.5 },
+                                        }
+                                        : {}
                                 }
-                ${feedback ? 'cursor-not-allowed' : 'cursor-pointer'}
-              `}
-                        >
-                            {/* Speaker icon */}
-                            <div className="flex items-center gap-3 flex-1">
-                                <div
-                                    onClick={(e) => {
-                                        e.stopPropagation()
-                                        if (option.audioUrl) {
-                                            handlePlayAudio(option.audioUrl, option.id)
-                                        }
-                                    }}
-                                    className={`
-                    flex items-center justify-center
-                    w-12 h-12 rounded-full
+                                className={`
+                    relative flex items-center justify-between
+                    min-h-[56px] px-6 py-4 rounded-2xl
+                    text-lg font-semibold text-left
                     transition-all duration-300
-                    ${isPlaying
-                                            ? 'bg-blue-500 text-white scale-110'
-                                            : isCorrect
-                                                ? 'bg-green-600 text-white'
-                                                : isIncorrect
-                                                    ? 'bg-red-600 text-white'
-                                                    : 'bg-blue-100 text-blue-600 hover:bg-blue-200'
-                                        }
+                    ${isCorrect
+                                        ? 'bg-green-500 text-white shadow-lg'
+                                        : isIncorrect
+                                            ? 'bg-red-400 text-white'
+                                            : shouldHighlight
+                                                ? 'bg-yellow-200 border-4 border-yellow-400 text-gray-800 animate-pulse'
+                                                : 'bg-white text-gray-800 hover:bg-blue-50 shadow-md'
+                                    }
+                    ${feedback ? 'cursor-not-allowed' : 'cursor-pointer'}
                   `}
-                                >
-                                    <span className={`text-2xl ${isPlaying ? 'animate-pulse' : ''}`}>
-                                        🔊
+                            >
+                                {/* Speaker icon */}
+                                <div className="flex items-center gap-3 flex-1">
+                                    <div
+                                        onClick={(e) => {
+                                            e.stopPropagation()
+                                            if (option.audioUrl) {
+                                                handlePlayAudio(option.audioUrl, option.id)
+                                            }
+                                        }}
+                                        className={`
+                        flex items-center justify-center
+                        w-12 h-12 rounded-full
+                        transition-all duration-300
+                        ${isPlaying
+                                                ? 'bg-blue-500 text-white scale-110'
+                                                : isCorrect
+                                                    ? 'bg-green-600 text-white'
+                                                    : isIncorrect
+                                                        ? 'bg-red-600 text-white'
+                                                        : 'bg-blue-100 text-blue-600 hover:bg-blue-200'
+                                            }
+                      `}
+                                    >
+                                        <span className={`text-2xl ${isPlaying ? 'animate-pulse' : ''}`}>
+                                            🔊
+                                        </span>
+                                    </div>
+
+                                    {/* Option text：数字这类很短的答案放大显示 */}
+                                    <span className={`flex-1 ${(option.text?.length ?? 0) <= 2 ? 'text-4xl font-bold text-center' : ''}`}>
+                                        {option.text}
                                     </span>
                                 </div>
 
-                                {/* Option text */}
-                                <span className="flex-1">{option.text}</span>
-                            </div>
-
-                            {/* Feedback icons */}
-                            {isCorrect && (
-                                <motion.span
-                                    initial={{ scale: 0 }}
-                                    animate={{ scale: 1 }}
-                                    className="text-2xl"
-                                >
-                                    ✓
-                                </motion.span>
-                            )}
-                            {isIncorrect && (
-                                <motion.span
-                                    initial={{ scale: 0 }}
-                                    animate={{ scale: 1 }}
-                                    className="text-2xl"
-                                >
-                                    ✗
-                                </motion.span>
-                            )}
-                        </motion.button>
-                    )
-                })}
+                                {/* Feedback icons */}
+                                {isCorrect && (
+                                    <motion.span
+                                        initial={{ scale: 0 }}
+                                        animate={{ scale: 1 }}
+                                        className="text-2xl"
+                                    >
+                                        ✓
+                                    </motion.span>
+                                )}
+                                {isIncorrect && (
+                                    <motion.span
+                                        initial={{ scale: 0 }}
+                                        animate={{ scale: 1 }}
+                                        className="text-2xl"
+                                    >
+                                        ✗
+                                    </motion.span>
+                                )}
+                            </motion.button>
+                        )
+                    })}
+                </div>
             </div>
 
             {/* Feedback message */}

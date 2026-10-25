@@ -13,6 +13,11 @@ export type ThemeType =
   | 'Family'
   | 'Body'
   | 'Things'
+  | 'Pet'
+  | 'Habit'
+  | 'Seasons'
+  | 'Bingo'
+  | 'Marriage'
   | 'Vehicles'
 
 export type StageType = 
@@ -21,6 +26,14 @@ export type StageType =
   | 'drag-match'
   | 'voice-repeat'
   | 'animal-identification' // New: Show image, answer with audio sentences
+  | 'flash-cards' // 认一认: tap each word card to hear it, no right or wrong
+  | 'memory-match' // 翻一翻: flip two cards at a time to find pairs
+  | 'story' // 看故事: animated scenes that link the target words into a story
+  | 'photo-tap' // 全家福: tap each person in a picture to hear them, then a closing line
+  | 'count-tap' // 数一数: tap the objects one by one and count aloud
+  | 'find-all' // 找一找: tap every card that matches among look-alikes
+  | 'paint' // 涂一涂: pick the right paint pot and the picture gets colored
+  | 'tap-spot' // 点一点: tap the named spot on a big picture
 
 // Bilingual text support
 export interface BilingualText {
@@ -38,6 +51,8 @@ export interface LessonOption {
   value: string
   correct: boolean
   audioUrl?: string
+  hotspot?: { x: number; y: number; w: number; h: number } // For photo-tap and tap-spot: tap area in percent of promptImage
+  pair?: { image: string; text?: string } // For memory-match: the second card shows this face instead of a copy
 }
 
 export interface Feedback {
@@ -59,6 +74,14 @@ export interface Hint {
   content?: string
 }
 
+export interface StoryScene {
+  id: string // Scene animation id, registered in src/components/story
+  word: string // Target word of this scene
+  text: BilingualText // Narration line; the English line contains the word
+  audioUrl: string
+  image?: string // Word card shown in the corner of the scene
+}
+
 export interface LessonStage {
   id: string
   type: StageType
@@ -71,6 +94,9 @@ export interface LessonStage {
   hints?: Hint
   timeLimit?: number // Optional time limit in seconds
   required?: boolean // For voice-repeat, whether it's required or skippable
+  scenes?: StoryScene[] // For story stages
+  finale?: { text: BilingualText; audioUrl: string } // Closing line of photo-tap, count-tap and paint
+  revealImage?: string // For paint: the colored picture shown after the right pot is picked
 }
 
 export interface LessonReward {

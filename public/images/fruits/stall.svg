@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450"><rect width="800" height="450" fill="#FFF3DC"></rect><rect y="410" width="800" height="40" fill="#EFC690"></rect><path d="M 0 20 H 80 V 100 Q 40 128 0 100 Z" fill="#EB5757"></path><path d="M 80 20 H 160 V 100 Q 120 128 80 100 Z" fill="#FFFFFF"></path><path d="M 160 20 H 240 V 100 Q 200 128 160 100 Z" fill="#EB5757"></path><path d="M 240 20 H 320 V 100 Q 280 128 240 100 Z" fill="#FFFFFF"></path><path d="M 320 20 H 400 V 100 Q 360 128 320 100 Z" fill="#EB5757"></path><path d="M 400 20 H 480 V 100 Q 440 128 400 100 Z" fill="#FFFFFF"></path><path d="M 480 20 H 560 V 100 Q 520 128 480 100 Z" fill="#EB5757"></path><path d="M 560 20 H 640 V 100 Q 600 128 560 100 Z" fill="#FFFFFF"></path><path d="M 640 20 H 720 V 100 Q 680 128 640 100 Z" fill="#EB5757"></path><path d="M 720 20 H 800 V 100 Q 760 128 720 100 Z" fill="#FFFFFF"></path><rect y="10" width="800" height="14" fill="#C0392B"></rect><g><rect x="50" y="272" width="700" height="16" rx="4" fill="#A0703F"></rect><rect x="50" y="288" width="700" height="8" fill="#8B5E3C"></rect></g><g><rect x="50" y="396" width="700" height="16" rx="4" fill="#A0703F"></rect><rect x="50" y="412" width="700" height="8" fill="#8B5E3C"></rect></g><path d="M 60 120 V 420 M 740 120 V 420" stroke="#8B5E3C" stroke-width="12" stroke-linecap="round"></path><svg x="84" y="168" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Apple body -->
+  <ellipse cx="100" cy="120" rx="60" ry="65" fill="#e74c3c" stroke="#c0392b" stroke-width="3"/>
+  <ellipse cx="80" cy="110" rx="25" ry="30" fill="#ff6b6b" opacity="0.4"/>
+  
+  <!-- Leaf -->
+  <ellipse cx="110" cy="50" rx="15" ry="25" fill="#27ae60" stroke="#229954" stroke-width="2" transform="rotate(30 110 50)"/>
+  
+  <!-- Stem -->
+  <rect x="97" y="45" width="6" height="20" fill="#795548" rx="3"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="85" cy="95" rx="20" ry="25" fill="white" opacity="0.3"/>
+</svg><svg x="192" y="168" width="92" height="92" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bananaGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fdd835;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ffeb3b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fdd835;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Stem Cluster -->
+  <path d="M 90 35 L 110 35 L 112 55 L 88 55 Z" fill="#795548" stroke="#5d4037" stroke-width="2"/>
+  <ellipse cx="100" cy="35" rx="10" ry="4" fill="#8d6e63"/>
+
+  <!-- Back Layer (Outer) -->
+  <path d="M 90 55 Q 40 70 35 120 Q 40 135 55 130 Q 70 90 95 60" fill="#fbc02d" stroke="#f9a825" stroke-width="2"/>
+  <path d="M 110 55 Q 160 70 165 120 Q 160 135 145 130 Q 130 90 105 60" fill="#fbc02d" stroke="#f9a825" stroke-width="2"/>
+
+  <!-- Middle Layer -->
+  <path d="M 92 60 Q 55 85 55 140 Q 65 155 80 145 Q 90 100 100 65" fill="url(#bananaGradient)" stroke="#fbc02d" stroke-width="2"/>
+  <circle cx="60" cy="148" r="3" fill="#5d4037"/>
+  
+  <path d="M 108 60 Q 145 85 145 140 Q 135 155 120 145 Q 110 100 100 65" fill="url(#bananaGradient)" stroke="#fbc02d" stroke-width="2"/>
+  <circle cx="140" cy="148" r="3" fill="#5d4037"/>
+
+  <!-- Front Layer -->
+  <path d="M 95 65 Q 75 100 80 155 Q 90 165 100 155 Q 105 100 100 65" fill="#ffeb3b" stroke="#fbc02d" stroke-width="2"/>
+  <circle cx="85" cy="160" r="3" fill="#5d4037"/>
+
+  <path d="M 105 65 Q 125 100 120 155 Q 110 165 100 155 Q 95 100 100 65" fill="#ffeb3b" stroke="#fbc02d" stroke-width="2"/>
+  <circle cx="115" cy="160" r="3" fill="#5d4037"/>
+  
+  <!-- Center Top Highlight/Green -->
+  <path d="M 88 55 Q 100 65 112 55 L 110 50 L 90 50 Z" fill="#cddc39" opacity="0.7"/>
+</svg><svg x="300" y="168" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Orange body -->
+  <circle cx="100" cy="110" r="60" fill="#ff9800" stroke="#f57c00" stroke-width="3"/>
+  
+  <!-- Orange texture -->
+  <circle cx="100" cy="110" r="60" fill="none" stroke="#ff6f00" stroke-width="1" opacity="0.3" stroke-dasharray="2,3"/>
+  
+  <!-- Stem and leaf -->
+  <rect x="97" y="45" width="6" height="15" fill="#795548" rx="3"/>
+  <ellipse cx="108" cy="48" rx="12" ry="18" fill="#4caf50" stroke="#388e3c" stroke-width="2" transform="rotate(25 108 48)"/>
+  
+  <!-- Highlight -->
+  <circle cx="80" cy="90" r="18" fill="white" opacity="0.4"/>
+  
+  <!-- Texture dots -->
+  <circle cx="90" cy="120" r="2" fill="#e65100" opacity="0.4"/>
+  <circle cx="110" cy="115" r="2" fill="#e65100" opacity="0.4"/>
+  <circle cx="100" cy="130" r="2" fill="#e65100" opacity="0.4"/>
+  <circle cx="85" cy="105" r="2" fill="#e65100" opacity="0.4"/>
+  <circle cx="115" cy="125" r="2" fill="#e65100" opacity="0.4"/>
+</svg><svg x="408" y="168" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Grape bunch -->
+  <circle cx="100" cy="90" r="18" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <circle cx="82" cy="105" r="18" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <circle cx="118" cy="105" r="18" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <circle cx="100" cy="120" r="18" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <circle cx="85" cy="135" r="18" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <circle cx="115" cy="135" r="18" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  <circle cx="100" cy="150" r="18" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+  
+  <!-- Highlights on grapes -->
+  <circle cx="105" cy="85" r="6" fill="white" opacity="0.5"/>
+  <circle cx="87" cy="100" r="6" fill="white" opacity="0.5"/>
+  <circle cx="120" cy="100" r="6" fill="white" opacity="0.5"/>
+  <circle cx="105" cy="115" r="6" fill="white" opacity="0.5"/>
+  
+  <!-- Stem -->
+  <path d="M 100 70 Q 98 60 100 50" stroke="#795548" stroke-width="4" fill="none" stroke-linecap="round"/>
+  
+  <!-- Leaf -->
+  <path d="M 105 55 Q 125 50 135 55 Q 140 60 138 68 Q 135 75 125 75 Q 115 75 105 70 Z" fill="#4caf50" stroke="#388e3c" stroke-width="2"/>
+</svg><svg x="516" y="168" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Watermelon slice (semicircle) -->
+  <path d="M 50 130 Q 50 70 100 50 Q 150 70 150 130 Z" fill="#e74c3c" stroke="#c0392b" stroke-width="3"/>
+  
+  <!-- Pink inner layer -->
+  <path d="M 60 125 Q 60 80 100 65 Q 140 80 140 125 Z" fill="#ff6b6b"/>
+  
+  <!-- White rind -->
+  <path d="M 50 130 Q 50 135 55 138 Q 100 150 145 138 Q 150 135 150 130 Q 140 128 100 128 Q 60 128 50 130 Z" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2"/>
+  
+  <!-- Green skin -->
+  <path d="M 55 138 Q 60 143 100 153 Q 140 143 145 138 Q 143 145 100 155 Q 57 145 55 138 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  
+  <!-- Seeds -->
+  <ellipse cx="80" cy="95" rx="4" ry="6" fill="#2c3e50"/>
+  <ellipse cx="100" cy="85" rx="4" ry="6" fill="#2c3e50"/>
+  <ellipse cx="120" cy="95" rx="4" ry="6" fill="#2c3e50"/>
+  <ellipse cx="90" cy="110" rx="4" ry="6" fill="#2c3e50"/>
+  <ellipse cx="110" cy="110" rx="4" ry="6" fill="#2c3e50"/>
+  <ellipse cx="100" cy="120" rx="4" ry="6" fill="#2c3e50"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="75" cy="80" rx="12" ry="18" fill="white" opacity="0.3"/>
+</svg><svg x="624" y="168" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Strawberry body -->
+  <path d="M 100 60 Q 80 70 70 90 Q 65 110 70 130 Q 80 150 100 160 Q 120 150 130 130 Q 135 110 130 90 Q 120 70 100 60 Z" fill="#e74c3c" stroke="#c0392b" stroke-width="3"/>
+  
+  <!-- Leaves on top -->
+  <path d="M 85 62 L 75 50 L 80 62 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  <path d="M 95 58 L 90 45 L 93 58 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  <path d="M 105 58 L 110 45 L 107 58 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  <path d="M 115 62 L 125 50 L 120 62 Z" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+  
+  <!-- Seeds (little dots) -->
+  <ellipse cx="85" cy="85" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="100" cy="80" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="115" cy="85" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="90" cy="100" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="110" cy="100" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="95" cy="115" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="105" cy="115" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="100" cy="130" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="85" cy="120" rx="3" ry="4" fill="#f1c40f"/>
+  <ellipse cx="115" cy="120" rx="3" ry="4" fill="#f1c40f"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="80" cy="75" rx="10" ry="15" fill="white" opacity="0.3"/>
+</svg><svg x="84" y="292" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Pear body -->
+  <ellipse cx="100" cy="130" rx="50" ry="55" fill="#d4e157" stroke="#c0ca33" stroke-width="3"/>
+  <ellipse cx="100" cy="75" rx="30" ry="35" fill="#d4e157" stroke="#c0ca33" stroke-width="3"/>
+  
+  <!-- Texture dots -->
+  <circle cx="85" cy="120" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  <circle cx="110" cy="125" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  <circle cx="95" cy="140" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  <circle cx="105" cy="135" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  <circle cx="100" cy="150" r="2.5" fill="#9e9d24" opacity="0.3"/>
+  
+  <!-- Stem -->
+  <rect x="97" y="45" width="6" height="18" fill="#795548" rx="3"/>
+  
+  <!-- Leaf -->
+  <ellipse cx="108" cy="50" rx="12" ry="18" fill="#4caf50" stroke="#388e3c" stroke-width="2" transform="rotate(30 108 50)"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="80" cy="90" rx="18" ry="25" fill="white" opacity="0.3"/>
+</svg><svg x="192" y="292" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Whole Peach Body -->
+  <defs>
+    <radialGradient id="peachGradient" cx="40%" cy="40%" r="60%" fx="30%" fy="30%">
+      <stop offset="0%" style="stop-color:#ffcc80;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffab40;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Main body shape -->
+  <path d="M 100 170 C 60 160 40 130 40 95 C 40 60 70 50 100 65 C 130 50 160 60 160 95 C 160 130 140 160 100 170 Z" fill="url(#peachGradient)" stroke="#ef6c00" stroke-width="2"/>
+  
+  <!-- Cleft (crease) -->
+  <path d="M 100 65 Q 95 90 100 170" stroke="#e65100" stroke-width="2" fill="none" opacity="0.6"/>
+  
+  <!-- Blush (Pink/Red area) -->
+  <ellipse cx="130" cy="100" rx="25" ry="35" fill="#ff7043" opacity="0.4" filter="blur(5px)"/>
+  
+  <!-- Stem -->
+  <path d="M 100 65 Q 102 55 105 45 L 98 45 Q 98 55 100 65" fill="#795548" stroke="#5d4037" stroke-width="1"/>
+  
+  <!-- Leaf -->
+  <path d="M 105 50 Q 130 40 140 55 Q 130 70 105 60 Z" fill="#66bb6a" stroke="#388e3c" stroke-width="2"/>
+  <path d="M 105 50 Q 120 50 140 55" stroke="#388e3c" stroke-width="1" fill="none"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="70" cy="80" rx="10" ry="15" fill="white" opacity="0.4"/>
+  
+  <!-- Texture (Fuzzy dots) -->
+  <circle cx="60" cy="100" r="1" fill="#e65100" opacity="0.3"/>
+  <circle cx="80" cy="120" r="1" fill="#e65100" opacity="0.3"/>
+  <circle cx="120" cy="130" r="1" fill="#e65100" opacity="0.3"/>
+  <circle cx="140" cy="90" r="1" fill="#e65100" opacity="0.3"/>
+  <circle cx="90" cy="140" r="1" fill="#e65100" opacity="0.3"/>
+</svg><svg x="300" y="292" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Mango body -->
+  <ellipse cx="100" cy="110" rx="45" ry="60" fill="#ffc107" stroke="#ff9800" stroke-width="3" transform="rotate(-15 100 110)"/>
+  
+  <!-- Color gradient effect (darker side) -->
+  <ellipse cx="120" cy="105" rx="20" ry="35" fill="#ff6f00" opacity="0.3" transform="rotate(-15 120 105)"/>
+  
+  <!-- Lighter gradient (yellow-green) -->
+  <ellipse cx="80" cy="100" rx="25" ry="30" fill="#ffeb3b" opacity="0.4" transform="rotate(-15 80 100)"/>
+  
+  <!-- Stem -->
+  <rect x="93" y="48" width="5" height="20" fill="#795548" rx="2" transform="rotate(-15 95 58)"/>
+  
+  <!-- Small leaf -->
+  <ellipse cx="100" cy="52" rx="8" ry="12" fill="#66bb6a" stroke="#4caf50" stroke-width="2" transform="rotate(20 100 52)"/>
+  
+  <!-- Highlight -->
+  <ellipse cx="85" cy="85" rx="15" ry="20" fill="white" opacity="0.4" transform="rotate(-15 85 85)"/>
+  
+  <!-- Texture spots -->
+  <circle cx="95" cy="115" r="2" fill="#f57c00" opacity="0.3"/>
+  <circle cx="105" cy="120" r="2" fill="#f57c00" opacity="0.3"/>
+  <circle cx="100" cy="130" r="2" fill="#f57c00" opacity="0.3"/>
+</svg><svg x="408" y="292" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Kiwi fruit - brown fuzzy outside, green inside -->
+  <defs>
+    <radialGradient id="kiwiGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#c4e17f;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#8bc34a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#689f38;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Outer brown fuzzy skin -->
+  <ellipse cx="100" cy="100" rx="65" ry="75" fill="#8d6e63" opacity="0.9"/>
+  
+  <!-- Texture dots for fuzzy appearance -->
+  <circle cx="80" cy="70" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="95" cy="65" r="1.5" fill="#5d4037" opacity="0.6"/>
+  <circle cx="110" cy="72" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="75" cy="90" r="1.5" fill="#5d4037" opacity="0.6"/>
+  <circle cx="125" cy="85" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="90" cy="105" r="1.5" fill="#5d4037" opacity="0.6"/>
+  <circle cx="115" cy="110" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="85" cy="125" r="1.5" fill="#5d4037" opacity="0.6"/>
+  <circle cx="105" cy="130" r="2" fill="#5d4037" opacity="0.6"/>
+  <circle cx="120" cy="120" r="1.5" fill="#5d4037" opacity="0.6"/>
+  
+  <!-- Cross-section showing green inside -->
+  <ellipse cx="100" cy="100" rx="45" ry="55" fill="url(#kiwiGradient)"/>
+  
+  <!-- Center white core -->
+  <ellipse cx="100" cy="100" rx="12" ry="15" fill="#f5f5f5"/>
+  
+  <!-- Black seeds radiating from center -->
+  <circle cx="100" cy="85" r="1.5" fill="#212121"/>
+  <circle cx="108" cy="88" r="1.5" fill="#212121"/>
+  <circle cx="113" cy="95" r="1.5" fill="#212121"/>
+  <circle cx="115" cy="105" r="1.5" fill="#212121"/>
+  <circle cx="110" cy="113" r="1.5" fill="#212121"/>
+  <circle cx="100" cy="118" r="1.5" fill="#212121"/>
+  <circle cx="90" cy="115" r="1.5" fill="#212121"/>
+  <circle cx="85" cy="107" r="1.5" fill="#212121"/>
+  <circle cx="87" cy="95" r="1.5" fill="#212121"/>
+  <circle cx="92" cy="88" r="1.5" fill="#212121"/>
+  <circle cx="105" cy="100" r="1.5" fill="#212121"/>
+  <circle cx="95" cy="100" r="1.5" fill="#212121"/>
+</svg><svg x="516" y="292" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Blueberry - small round blue fruit -->
+  <defs>
+    <radialGradient id="blueberryGradient" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" style="stop-color:#9fa8da;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#5c6bc0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3949ab;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Main blueberry body -->
+  <circle cx="100" cy="105" r="60" fill="url(#blueberryGradient)"/>
+  
+  <!-- Top crown (star shape) -->
+  <path d="M 100 45 L 103 55 L 113 53 L 107 62 L 115 70 L 105 69 L 100 78 L 95 69 L 85 70 L 93 62 L 87 53 L 97 55 Z" 
+        fill="#7cb342" opacity="0.9"/>
+  
+  <!-- Highlight for glossy effect -->
+  <ellipse cx="85" cy="85" rx="15" ry="20" fill="#ffffff" opacity="0.3"/>
+  
+  <!-- Small texture dots -->
+  <circle cx="110" cy="100" r="2" fill="#283593" opacity="0.4"/>
+  <circle cx="95" cy="115" r="2" fill="#283593" opacity="0.4"/>
+  <circle cx="115" cy="120" r="1.5" fill="#283593" opacity="0.4"/>
+  <circle cx="90" cy="95" r="1.5" fill="#283593" opacity="0.4"/>
+</svg><svg x="624" y="292" width="92" height="92" viewBox="0 0 200 200">
+  <!-- Melon (Cantaloupe/Honeydew) - light green with net pattern -->
+  <defs>
+    <radialGradient id="melonGradient" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" style="stop-color:#dcedc8;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#aed581;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9ccc65;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Main melon body -->
+  <ellipse cx="100" cy="100" rx="70" ry="65" fill="url(#melonGradient)"/>
+  
+  <!-- Net/web pattern texture -->
+  <!-- Vertical lines -->
+  <path d="M 55 50 Q 55 100 60 150" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 75 40 Q 75 100 78 160" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 95 35 Q 95 100 96 165" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 115 35 Q 115 100 114 165" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 135 40 Q 135 100 132 160" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 155 50 Q 155 100 150 150" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  
+  <!-- Horizontal curved lines -->
+  <path d="M 40 70 Q 100 68 160 72" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 35 90 Q 100 88 165 92" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 32 110 Q 100 108 168 112" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 35 130 Q 100 128 165 132" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M 40 150 Q 100 148 160 152" stroke="#7cb342" stroke-width="2" fill="none" opacity="0.6"/>
+  
+  <!-- Stem at top -->
+  <rect x="97" y="30" width="6" height="12" fill="#8d6e63" rx="2"/>
+  <ellipse cx="100" cy="28" rx="8" ry="3" fill="#7cb342"/>
+  
+  <!-- Highlight for roundness -->
+  <ellipse cx="75" cy="75" rx="20" ry="25" fill="#ffffff" opacity="0.25"/>
+</svg></svg>

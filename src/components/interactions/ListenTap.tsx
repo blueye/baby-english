@@ -102,7 +102,11 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
             </div>
 
             {/* Options Grid */}
-            <div className="grid grid-cols-2 gap-6 max-w-4xl w-full">
+            {/* 宽度随屏幕高度收放：两行选项连同题目一屏放下，笔记本上不用滚动也能看到全部选项 */}
+            <div
+                className="grid grid-cols-2 gap-4 md:gap-6 w-full"
+                style={{ maxWidth: 'min(48rem, max(24rem, calc((100vh - 470px) * 4 / 3 + 24px)))' }}
+            >
                 {shuffledOptions.map((option) => {
                     const isSelected = selectedId === option.id
                     const isCorrectAnswer = option.correct && showHint
@@ -122,8 +126,8 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
                             onClick={() => handleOptionClick(option.id)}
                             disabled={!!feedback}
                             className={`
-                relative p-6 rounded-3xl border-4 ${borderColor}
-                bg-white min-h-[200px] flex flex-col items-center justify-center
+                relative p-3 rounded-3xl border-4 ${borderColor}
+                bg-white min-h-[160px] flex flex-col items-stretch justify-center
                 transition-all duration-300 touch-manipulation
                 ${feedback ? 'cursor-not-allowed' : 'cursor-pointer hover:shadow-xl active:scale-95'}
               `}
@@ -136,18 +140,17 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
                             }
                         >
                             {/* Image */}
+                            {/* 图片撑满卡片宽度，按 4:3 显示，避免小图周围大片留白 */}
                             {option.image && (
-                                <div className="mb-3">
-                                    <img
-                                        src={option.image}
-                                        alt={option.value}
-                                        className="w-32 h-32 object-contain"
-                                    />
-                                </div>
+                                <img
+                                    src={option.image}
+                                    alt={option.value}
+                                    className="w-full aspect-[4/3] object-contain rounded-2xl"
+                                />
                             )}
 
                             {/* Text */}
-                            <div className="text-2xl font-bold">{option.value}</div>
+                            <div className="mt-2 text-2xl font-bold text-center">{option.value}</div>
 
                             {/* Hint Highlight */}
                             {isCorrectAnswer && showHint && (

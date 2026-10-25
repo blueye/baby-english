@@ -3,56 +3,91 @@
 S1 Things Theme Audio Generator
 ================================
 
-This script generates all required audio files for the S1 Things theme lessons.
-Uses Google Text-to-Speech (gTTS) with child-friendly voice settings.
+Generates all audio files for the S1 Things theme (story "My Things") with
+edge-tts, using the same voices as the Pet theme: the teacher voice
+en-US-EmmaNeural for words and questions, and the child voice en-US-AnaNeural
+for Little Bear.
+Requires `pip install -U edge-tts` and ffmpeg on PATH.
 
-Lessons:
-- Lesson 1: Basketball, Football, Book
-- Lesson 2: Toy, Chair, Table
+Files (one per thing unless noted):
+  word-{t}.mp3     the word ("Book.") - flash cards, memory match, room game answers
+  where-{t}.mp3    "Where is the book?" - listen and find, room game
+  my-{t}.mp3       Little Bear's line in the story ("This is my book. I like to read!")
+  its-{t}.mp3      "It's a book." - answer options of "Say it"
+  what-is-this.mp3
 """
 
-import os
-from gtts import gTTS
+import asyncio
+import subprocess
+import tempfile
 from pathlib import Path
 
-# Output directory
+import edge_tts
+
 OUTPUT_DIR = Path(__file__).parent.parent / "public" / "audio" / "s1" / "things"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Audio configurations for each lesson
-AUDIO_FILES = {
-    # Lesson 1: Basketball, Football, Book
-    "prompt-basketball.mp3": "Tap Basketball",
-    "prompt-football.mp3": "Tap Football",
-    "prompt-book.mp3": "Tap Book",
-    "prompt-which-basketball.mp3": "Which one is Basketball?",
-    "prompt-say-basketball.mp3": "Say with me: Basketball",
-    # Lesson 2: Toy, Chair, Table
-    "prompt-toy.mp3": "Tap Toy",
-    "prompt-chair.mp3": "Tap Chair",
-    "prompt-table.mp3": "Tap Table",
-    "prompt-which-toy.mp3": "Which one is Toy?",
-    "prompt-which-chair.mp3": "Which one is Chair?",
-    "prompt-say-table.mp3": "Say with me: Table",
-    # Shared
-    "prompt-match.mp3": "Drag the word to the correct picture",
+TEACHER_VOICE = "en-US-EmmaNeural"
+BEAR_VOICE = "en-US-AnaNeural"
+WORD_RATE = "-20%"
+QUESTION_RATE = "-10%"
+BEAR_RATE = "-5%"
+
+# Must match THING_INFO in src/components/story/thingsThings.ts
+LINES = {
+    "basketball": "This is my basketball. Bounce, bounce!",
+    "football": "This is my football. Kick!",
+    "book": "This is my book. I like to read!",
+    "toy": "This is my toy. I love my teddy!",
+    "chair": "This is my chair. I sit on it.",
+    "table": "This is my table. Yummy cookies!",
+    "bag": "This is my bag. Let's go!",
+    "pencil": "This is my pencil. I can draw!",
+    "cup": "This is my cup. Drink, drink!",
+    "hat": "This is my hat. I look cool!",
 }
 
+# Trims the leading/trailing silence edge-tts adds and evens out loudness across clips
+FFMPEG_FILTER = (
+    "silenceremove=start_periods=1:start_threshold=-55dB,areverse,"
+    "silenceremove=start_periods=1:start_threshold=-55dB,areverse,"
+    "adelay=30,apad=pad_dur=0.08,loudnorm=I=-16:TP=-1.5"
+)
 
-def generate_audio():
-    print(f"Generating {len(AUDIO_FILES)} audio files for S1 Things...")
 
-    for filename, text in AUDIO_FILES.items():
+async def synthesize(text, voice, rate, filepath):
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = Path(tmp) / "raw.mp3"
+        await edge_tts.Communicate(text, voice, rate=rate).save(str(raw))
+        subprocess.run(
+            ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(raw),
+             "-af", FFMPEG_FILTER, "-ar", "24000", "-ac", "1",
+             "-c:a", "libmp3lame", "-b:a", "48k", str(filepath)],
+            check=True,
+        )
+
+
+def build_audio_files():
+    files = {"what-is-this.mp3": ("What's this?", TEACHER_VOICE, QUESTION_RATE)}
+    for thing, line in LINES.items():
+        files[f"word-{thing}.mp3"] = (f"{thing.capitalize()}.", TEACHER_VOICE, WORD_RATE)
+        files[f"where-{thing}.mp3"] = (f"Where is the {thing}?", TEACHER_VOICE, QUESTION_RATE)
+        files[f"my-{thing}.mp3"] = (line, BEAR_VOICE, BEAR_RATE)
+        files[f"its-{thing}.mp3"] = (f"It's a {thing}.", BEAR_VOICE, BEAR_RATE)
+    return files
+
+
+async def generate_audio():
+    audio_files = build_audio_files()
+    print(f"Generating {len(audio_files)} audio files for S1 Things...")
+
+    for filename, (text, voice, rate) in audio_files.items():
         filepath = OUTPUT_DIR / filename
         if filepath.exists():
             print(f"  Skipping {filename} (already exists)")
             continue
-
-        print(f"  Generating {filename}...")
         try:
-            # en-us is standard, slow=True makes it clearer for kids
-            tts = gTTS(text=text, lang="en", tld="us", slow=True)
-            tts.save(str(filepath))
+            await synthesize(text, voice, rate, filepath)
             print(f"  ✓ Generated {filename}")
         except Exception as e:
             print(f"  ✗ Error generating {filename}: {e}")
@@ -62,4 +97,4 @@ def generate_audio():
 
 
 if __name__ == "__main__":
-    generate_audio()
+    asyncio.run(generate_audio())

@@ -1,928 +1,288 @@
-import { LessonConfig } from '@/types'
+import { Feedback, LessonConfig, LessonStage } from '@/types'
+import { FRUITS, FRUIT_INFO, Fruit, STALL_LAYOUT, stallHotspot } from '@/components/story/fruitThings'
 
-const s1FruitsLesson1: LessonConfig = {
-  id: 's1-fruits-1',
-  level: 'S1',
-  theme: 'Fruits',
-  title: { en: 'Fruits 1', zh: '水果 1' },
-  description: { en: 'Learn fruits: apple, banana, orange', zh: '学习水果: apple, banana, orange' },
-  targetWords: ['apple', 'banana', 'orange'],
-  order: 1,
-  stages: [
-    {
-      id: 'stage-1',
-      type: 'listen-tap',
-      prompt: { en: 'Tap apple', zh: '点击 apple (苹果)' },
-      promptAudio: '/audio/s1/fruits/prompt-apple.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'apple',
-          text: 'Apple',
-          image: '/images/fruits/apple.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'banana',
-          text: 'Banana',
-          image: '/images/fruits/banana.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'orange',
-          text: 'Orange',
-          image: '/images/fruits/orange.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
+/**
+ * S1-Fruits Theme Lessons（按显示顺序）
+ * =======================
+ * 唱一唱: 课堂儿歌 "Are You Hungry?"（s1-fruits-5）
+ * 认一认: 12 张水果卡点读
+ * 听一听: 听 "Where is the apple?" 找水果
+ * 说一说: 看水果，选出 "I like apples."
+ * 找一找: 一堆水果里找出所有的苹果，干扰项是颜色、形状相近的水果
+ * 翻一翻: 翻牌配对
+ * 水果店: 点货架上的每种水果听 "I like ..."，最后说 "Yummy!"
+ *
+ * 水果单张图沿用 public/images/fruits/，水果店图由 tools/generate_fruits_images.cjs 渲染，
+ * 音频由 tools/generate_fruits_audio.py 生成（儿歌由 generate_fruits_song_audio.py 生成）。
+ */
+
+const AUDIO = '/audio/s1/fruits'
+const IMAGE = '/images/fruits'
+
+const card = (fruit: string) => `${IMAGE}/${fruit}.svg`
+const wordAudio = (fruit: Fruit) => `${AUDIO}/word-${fruit}.mp3`
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+function feedback(en: string, zh: string): Feedback {
+    return {
         correct: {
-          message: "太棒了! It's an apple!",
-          audioUrl: '/audio/feedback/correct.mp3',
+            message: { en, zh },
+            audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
+            message: { en: 'Try again!', zh: '再试一次!' },
+            audioUrl: '/audio/feedback/try-again.mp3',
         },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-2',
-      type: 'listen-tap',
-      prompt: { en: 'Tap banana', zh: '点击 banana (香蕉)' },
-      promptAudio: '/audio/s1/fruits/prompt-banana.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'apple',
-          text: 'Apple',
-          image: '/images/fruits/apple.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'banana',
-          text: 'Banana',
-          image: '/images/fruits/banana.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'orange',
-          text: 'Orange',
-          image: '/images/fruits/orange.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "很好! It's a banana!",
-          audioUrl: '/audio/feedback/great.mp3',
-        },
-        incorrect: {
-          message: { en: 'Think again!', zh: '再想想!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-3',
-      type: 'listen-tap',
-      prompt: { en: 'Tap orange', zh: '点击 orange (橙子)' },
-      promptAudio: '/audio/s1/fruits/prompt-orange.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'apple',
-          text: 'Apple',
-          image: '/images/fruits/apple.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'banana',
-          text: 'Banana',
-          image: '/images/fruits/banana.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'orange',
-          text: 'Orange',
-          image: '/images/fruits/orange.svg',
-          correct: true,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "棒极了! It's an orange!",
-          audioUrl: '/audio/feedback/excellent.mp3',
-        },
-        incorrect: {
-          message: { en: 'Keep going!', zh: '加油!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-4',
-      type: 'multiple-choice',
-      prompt: { en: 'Which one is a banana?', zh: '哪个是香蕉?' },
-      promptAudio: '/audio/s1/fruits/question-banana.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'apple',
-          text: 'Apple',
-          image: '/images/fruits/apple.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'banana',
-          text: 'Banana',
-          image: '/images/fruits/banana.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'orange',
-          text: 'Orange',
-          image: '/images/fruits/orange.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct! Banana is yellow!', zh: '正确! Banana is yellow!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试试!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-5',
-      type: 'multiple-choice',
-      prompt: { en: "What's this fruit?", zh: '这是什么水果?' },
-      promptAudio: '/audio/s1/fruits/question-whats-this-apple.mp3',
-      promptImage: '/images/fruits/apple.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'apple',
-          text: "It's an apple",
-          audioUrl: '/audio/s1/fruits/sentence-its-an-apple.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'banana',
-          text: "It's a banana",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-banana.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'orange',
-          text: "It's an orange",
-          audioUrl: '/audio/s1/fruits/sentence-its-an-orange.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct! This is an apple!', zh: '正确! This is an apple!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to the hint~', zh: '再听听提示~' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: { after: 2, type: 'highlight' },
-    },
-  ],
-  reward: {
-    stars: 3,
-    coins: 30,
-    stickers: ['sticker-fruits-1'],
-  },
+    }
 }
 
-const s1FruitsLesson2: LessonConfig = {
-  id: 's1-fruits-2',
-  level: 'S1',
-  theme: 'Fruits',
-  title: { en: 'Fruits 2', zh: '水果 2' },
-  description: { en: 'Learn fruits: grape, watermelon, strawberry', zh: '学习水果: grape, watermelon, strawberry' },
-  targetWords: ['grape', 'watermelon', 'strawberry'],
-  order: 2,
-  stages: [
+/**
+ * 同步课堂儿歌 "Are You Hungry?"：核心词 apple, banana, watermelon, grapes，
+ * 重点句型 "Are you hungry?" / "Yes, I am." / "I like apples." / "Yummy!"。
+ * 排在主题第一课（order 1），id 仍是后加的 s1-fruits-5：已有课程的 id 不重排，学习进度按 id 记录，重排会对不上。
+ * 每幕的动画在 src/components/story/areYouHungryScenes.tsx，
+ * 音频由 tools/generate_fruits_song_audio.py 生成，英文台词要与其中的 SONG 一致。
+ */
+const SONG: Array<{ word: string; en: string; zh: string; image?: string }> = [
+    { word: 'hungry', en: 'Are you hungry? Yes, I am!', zh: '你饿了吗? 是的, 我饿了!' },
     {
-      id: 'stage-1',
-      type: 'listen-tap',
-      prompt: { en: 'Tap grape', zh: '点击 grape (葡萄)' },
-      promptAudio: '/audio/s1/fruits/prompt-grape.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'grape',
-          text: 'Grape',
-          image: '/images/fruits/grape.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'watermelon',
-          text: 'Watermelon',
-          image: '/images/fruits/watermelon.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'strawberry',
-          text: 'Strawberry',
-          image: '/images/fruits/strawberry.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "太棒了! It's a grape!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
+        word: 'apple',
+        en: 'Are you hungry? Yes, I am. I like apples. Yummy!',
+        zh: '你饿了吗? 是的, 我饿了。我喜欢苹果。真好吃!',
+        image: '/images/fruits/apple.svg',
     },
     {
-      id: 'stage-2',
-      type: 'listen-tap',
-      prompt: { en: 'Tap watermelon', zh: '点击 watermelon (西瓜)' },
-      promptAudio: '/audio/s1/fruits/prompt-watermelon.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'grape',
-          text: 'Grape',
-          image: '/images/fruits/grape.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'watermelon',
-          text: 'Watermelon',
-          image: '/images/fruits/watermelon.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'strawberry',
-          text: 'Strawberry',
-          image: '/images/fruits/strawberry.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "很好! It's a watermelon!",
-          audioUrl: '/audio/feedback/great.mp3',
-        },
-        incorrect: {
-          message: { en: 'Think again!', zh: '再想想!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
+        word: 'banana',
+        en: 'Are you hungry? Yes, I am. I like bananas. Yummy!',
+        zh: '你饿了吗? 是的, 我饿了。我喜欢香蕉。真好吃!',
+        image: '/images/fruits/banana.svg',
     },
     {
-      id: 'stage-3',
-      type: 'listen-tap',
-      prompt: { en: 'Tap strawberry', zh: '点击 strawberry (草莓)' },
-      promptAudio: '/audio/s1/fruits/prompt-strawberry.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'grape',
-          text: 'Grape',
-          image: '/images/fruits/grape.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'watermelon',
-          text: 'Watermelon',
-          image: '/images/fruits/watermelon.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'strawberry',
-          text: 'Strawberry',
-          image: '/images/fruits/strawberry.svg',
-          correct: true,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "棒极了! It's a strawberry!",
-          audioUrl: '/audio/feedback/excellent.mp3',
-        },
-        incorrect: {
-          message: { en: 'Keep going!', zh: '加油!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
+        word: 'watermelon',
+        en: 'Are you hungry? Yes, I am. I like watermelon. Yummy!',
+        zh: '你饿了吗? 是的, 我饿了。我喜欢西瓜。真好吃!',
+        image: '/images/fruits/watermelon.svg',
     },
     {
-      id: 'stage-4',
-      type: 'multiple-choice',
-      prompt: { en: 'Which one is big and green?', zh: '哪个又大又绿?' },
-      promptAudio: '/audio/s1/fruits/question-watermelon.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'grape',
-          text: 'Grape',
-          image: '/images/fruits/grape.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'watermelon',
-          text: 'Watermelon',
-          image: '/images/fruits/watermelon.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'strawberry',
-          text: 'Strawberry',
-          image: '/images/fruits/strawberry.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct! Watermelon is big!', zh: '正确! Watermelon is big!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试试!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
+        word: 'grapes',
+        en: 'Are you hungry? Yes, I am. I like grapes. Yummy!',
+        zh: '你饿了吗? 是的, 我饿了。我喜欢葡萄。真好吃!',
+        image: '/images/fruits/grape.svg',
     },
-    {
-      id: 'stage-5',
-      type: 'multiple-choice',
-      prompt: { en: "What's this fruit?", zh: '这是什么水果?' },
-      promptAudio: '/audio/s1/fruits/question-whats-this-grape.mp3',
-      promptImage: '/images/fruits/grape.svg',
-      options: [
+]
+
+const s1FruitsLesson5: LessonConfig = {
+    id: 's1-fruits-5',
+    level: 'S1',
+    theme: 'Fruits',
+    title: { en: 'Song: Are You Hungry?', zh: '唱一唱' },
+    description: { en: 'Are you hungry? Yes, I am. Yummy!', zh: '儿歌: 小熊饿了, 一起吃水果' },
+    targetWords: ['apple', 'banana', 'watermelon', 'grapes'],
+    order: 1,
+    stages: [
         {
-          id: 'opt-1',
-          value: 'grape',
-          text: "It's a grape",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-grape.mp3',
-          correct: true,
+            id: 'stage-1',
+            type: 'story',
+            prompt: { en: 'Song: Are You Hungry?', zh: '儿歌: Are You Hungry?' },
+            scenes: SONG.map(({ word, en, zh, image }) => ({
+                id: `ayh-${word}`,
+                word,
+                text: { en, zh },
+                audioUrl: `/audio/s1/fruits/song-${word}.mp3`,
+                image,
+            })),
+            feedback: feedback('Great job!', '太棒了!'),
         },
-        {
-          id: 'opt-2',
-          value: 'watermelon',
-          text: "It's a watermelon",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-watermelon.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'strawberry',
-          text: "It's a strawberry",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-strawberry.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent! Grape!', zh: '太棒了! Grape!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen again~', zh: '再听一听~' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: { after: 2, type: 'highlight' },
+    ],
+    reward: {
+        stars: 3,
+        coins: 30,
     },
-  ],
-  reward: {
-    stars: 3,
-    coins: 30,
-    stickers: ['sticker-fruits-2'],
-  },
 }
 
-const s1FruitsLesson3: LessonConfig = {
-  id: 's1-fruits-3',
-  level: 'S1',
-  theme: 'Fruits',
-  title: { en: 'Fruits 3', zh: '水果 3' },
-  description: { en: 'Learn fruits: pear, peach, mango', zh: '学习水果: pear, peach, mango' },
-  targetWords: ['pear', 'peach', 'mango'],
-  order: 3,
-  stages: [
-    {
-      id: 'stage-1',
-      type: 'listen-tap',
-      prompt: { en: 'Tap pear', zh: '点击 pear (梨)' },
-      promptAudio: '/audio/s1/fruits/prompt-pear.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'pear',
-          text: 'Pear',
-          image: '/images/fruits/pear.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'peach',
-          text: 'Peach',
-          image: '/images/fruits/peach.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'mango',
-          text: 'Mango',
-          image: '/images/fruits/mango.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "太棒了! It's a pear!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-2',
-      type: 'listen-tap',
-      prompt: { en: 'Tap peach', zh: '点击 peach (桃子)' },
-      promptAudio: '/audio/s1/fruits/prompt-peach.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'pear',
-          text: 'Pear',
-          image: '/images/fruits/pear.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'peach',
-          text: 'Peach',
-          image: '/images/fruits/peach.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'mango',
-          text: 'Mango',
-          image: '/images/fruits/mango.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "很好! It's a peach!",
-          audioUrl: '/audio/feedback/great.mp3',
-        },
-        incorrect: {
-          message: { en: 'Think again!', zh: '再想想!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-3',
-      type: 'listen-tap',
-      prompt: { en: 'Tap mango', zh: '点击 mango (芒果)' },
-      promptAudio: '/audio/s1/fruits/prompt-mango.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'pear',
-          text: 'Pear',
-          image: '/images/fruits/pear.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'peach',
-          text: 'Peach',
-          image: '/images/fruits/peach.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'mango',
-          text: 'Mango',
-          image: '/images/fruits/mango.svg',
-          correct: true,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "棒极了! It's a mango!",
-          audioUrl: '/audio/feedback/excellent.mp3',
-        },
-        incorrect: {
-          message: { en: 'Keep going!', zh: '加油!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-4',
-      type: 'multiple-choice',
-      prompt: { en: 'Which one is sweet and orange?', zh: '哪个甜甜的橙色水果?' },
-      promptAudio: '/audio/s1/fruits/question-mango.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'pear',
-          text: 'Pear',
-          image: '/images/fruits/pear.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'peach',
-          text: 'Peach',
-          image: '/images/fruits/peach.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'mango',
-          text: 'Mango',
-          image: '/images/fruits/mango.svg',
-          correct: true,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct! Mango is sweet!', zh: '正确! Mango is sweet!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试试!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-5',
-      type: 'multiple-choice',
-      prompt: { en: "What's this fruit?", zh: '这是什么水果?' },
-      promptAudio: '/audio/s1/fruits/question-whats-this-pear.mp3',
-      promptImage: '/images/fruits/pear.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'pear',
-          text: "It's a pear",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-pear.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'peach',
-          text: "It's a peach",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-peach.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'mango',
-          text: "It's a mango",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-mango.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct! Pear!', zh: '正确! Pear!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again~', zh: '再试试~' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: { after: 2, type: 'highlight' },
-    },
-  ],
-  reward: {
-    stars: 3,
-    coins: 30,
-    stickers: ['sticker-fruits-3'],
-  },
+/** 轮转起点让每关拿到不同的干扰项组合 */
+function pickDistractors(target: Fruit, count: number): Fruit[] {
+    const candidates = FRUITS.filter((f) => f !== target)
+    const offset = (FRUITS.indexOf(target) * 3) % candidates.length
+    return [...candidates.slice(offset), ...candidates.slice(0, offset)].slice(0, count)
 }
 
-const s1FruitsLesson4: LessonConfig = {
-  id: 's1-fruits-4',
-  level: 'S1',
-  theme: 'Fruits',
-  title: { en: 'Fruits 4', zh: '水果 4' },
-  description: { en: 'Learn fruits: kiwi, blueberry, melon', zh: '学习水果: kiwi, blueberry, melon' },
-  targetWords: ['kiwi', 'blueberry', 'melon'],
-  order: 4,
-  stages: [
-    {
-      id: 'stage-1',
-      type: 'listen-tap',
-      prompt: { en: 'Tap kiwi', zh: '点击 kiwi (奇异果)' },
-      promptAudio: '/audio/s1/fruits/prompt-kiwi.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'kiwi',
-          text: 'Kiwi',
-          image: '/images/fruits/kiwi.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'blueberry',
-          text: 'Blueberry',
-          image: '/images/fruits/blueberry.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'melon',
-          text: 'Melon',
-          image: '/images/fruits/melon.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "太棒了! It's a kiwi!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-2',
-      type: 'listen-tap',
-      prompt: { en: 'Tap blueberry', zh: '点击 blueberry (蓝莓)' },
-      promptAudio: '/audio/s1/fruits/prompt-blueberry.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'kiwi',
-          text: 'Kiwi',
-          image: '/images/fruits/kiwi.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'blueberry',
-          text: 'Blueberry',
-          image: '/images/fruits/blueberry.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'melon',
-          text: 'Melon',
-          image: '/images/fruits/melon.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "很好! It's a blueberry!",
-          audioUrl: '/audio/feedback/great.mp3',
-        },
-        incorrect: {
-          message: { en: 'Think again!', zh: '再想想!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-3',
-      type: 'listen-tap',
-      prompt: { en: 'Tap melon', zh: '点击 melon (甜瓜)' },
-      promptAudio: '/audio/s1/fruits/prompt-melon.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'kiwi',
-          text: 'Kiwi',
-          image: '/images/fruits/kiwi.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'blueberry',
-          text: 'Blueberry',
-          image: '/images/fruits/blueberry.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'melon',
-          text: 'Melon',
-          image: '/images/fruits/melon.svg',
-          correct: true,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "棒极了! It's a melon!",
-          audioUrl: '/audio/feedback/excellent.mp3',
-        },
-        incorrect: {
-          message: { en: 'Keep going!', zh: '加油!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-4',
-      type: 'multiple-choice',
-      prompt: { en: 'Which one is green inside?', zh: '哪个里面是绿色的?' },
-      promptAudio: '/audio/s1/fruits/question-kiwi.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'kiwi',
-          text: 'Kiwi',
-          image: '/images/fruits/kiwi.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'blueberry',
-          text: 'Blueberry',
-          image: '/images/fruits/blueberry.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'melon',
-          text: 'Melon',
-          image: '/images/fruits/melon.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct! Kiwi has green inside!', zh: '正确! Kiwi has green inside!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试试!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-5',
-      type: 'multiple-choice',
-      prompt: { en: "What's this fruit?", zh: '这是什么水果?' },
-      promptAudio: '/audio/s1/fruits/question-whats-this-kiwi.mp3',
-      promptImage: '/images/fruits/kiwi.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'kiwi',
-          text: "It's a kiwi",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-kiwi.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'blueberry',
-          text: "It's a blueberry",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-blueberry.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'melon',
-          text: "It's a melon",
-          audioUrl: '/audio/s1/fruits/sentence-its-a-melon.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct! Kiwi!', zh: '正确! Kiwi!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to the hint~', zh: '再听听提示~' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: { after: 2, type: 'highlight' },
-    },
-  ],
-  reward: {
-    stars: 3,
-    coins: 30,
-    stickers: ['sticker-fruits-4'],
-  },
+const FIND_ORDER: Fruit[] = ['apple', 'grape', 'banana', 'kiwi', 'watermelon', 'strawberry', 'orange', 'peach', 'mango', 'blueberry']
+
+function findStage(id: string, target: Fruit): LessonStage {
+    const { zh } = FRUIT_INFO[target]
+    return {
+        id,
+        type: 'listen-tap',
+        prompt: { en: `Where is the ${target}?`, zh: `${zh}在哪里?` },
+        promptAudio: `${AUDIO}/where-${target}.mp3`,
+        options: [target, ...pickDistractors(target, 3)].map((fruit, index) => ({
+            id: `opt-${index + 1}`,
+            value: fruit,
+            image: card(fruit),
+            correct: fruit === target,
+        })),
+        feedback: feedback(`${capitalize(target)}!`, `${zh}!`),
+        hints: { after: 2, type: 'highlight' },
+    }
 }
+
+const SAY_ROUNDS: Fruit[] = ['apple', 'banana', 'strawberry', 'grape', 'orange', 'watermelon', 'peach', 'pear']
+
+function sayStage(id: string, target: Fruit): LessonStage {
+    const { zh, plural } = FRUIT_INFO[target]
+    return {
+        id,
+        type: 'animal-identification',
+        prompt: { en: 'What do you like?', zh: '你喜欢什么水果?' },
+        promptAudio: `${AUDIO}/what-like.mp3`,
+        promptImage: card(target),
+        options: [target, ...pickDistractors(target, 2)].map((fruit, index) => ({
+            id: `opt-${index + 1}`,
+            value: fruit,
+            text: `I like ${FRUIT_INFO[fruit].plural}.`,
+            audioUrl: `${AUDIO}/like-${fruit}.mp3`,
+            correct: fruit === target,
+        })),
+        feedback: feedback(`I like ${plural}.`, `对了, 我喜欢${zh}!`),
+        hints: { after: 2, type: 'highlight' },
+    }
+}
+
+/** 找一找：每轮 4 个目标、8 个干扰项；干扰项挑颜色或形状相近的，樱桃、柠檬、菠萝只当干扰项 */
+const HUNTS: Array<{ target: Fruit; others: string[] }> = [
+    { target: 'apple', others: ['strawberry', 'cherry', 'peach', 'cherry', 'orange', 'strawberry', 'watermelon', 'peach'] },
+    { target: 'banana', others: ['lemon', 'mango', 'pear', 'lemon', 'pineapple', 'mango', 'pear', 'orange'] },
+    { target: 'grape', others: ['blueberry', 'cherry', 'blueberry', 'kiwi', 'cherry', 'blueberry', 'apple', 'strawberry'] },
+    { target: 'orange', others: ['mango', 'peach', 'lemon', 'mango', 'apple', 'peach', 'pineapple', 'lemon'] },
+    { target: 'strawberry', others: ['apple', 'cherry', 'watermelon', 'cherry', 'peach', 'apple', 'grape', 'watermelon'] },
+]
+
+function huntStage(id: string, { target, others }: (typeof HUNTS)[number]): LessonStage {
+    const { zh, plural } = FRUIT_INFO[target]
+    const tiles = [...Array(4).fill(target), ...others]
+    return {
+        id,
+        type: 'find-all',
+        prompt: { en: `Find all the ${plural}!`, zh: `找出所有的${zh}!` },
+        promptAudio: `${AUDIO}/find-${target}.mp3`,
+        options: tiles.map((fruit, index) => ({
+            id: `opt-${index + 1}`,
+            value: fruit,
+            image: card(fruit),
+            audioUrl: fruit === target ? wordAudio(target) : undefined,
+            correct: fruit === target,
+        })),
+        feedback: feedback(`All the ${plural}!`, `${zh}都找到了!`),
+        hints: { after: 2, type: 'highlight' },
+    }
+}
+
+const MEMORY_ROUNDS: Fruit[][] = [
+    ['apple', 'banana', 'orange', 'grape'],
+    ['watermelon', 'strawberry', 'pear', 'peach'],
+    ['mango', 'kiwi', 'blueberry', 'melon'],
+]
+
+function stallStage(id: string): LessonStage {
+    return {
+        id,
+        type: 'photo-tap',
+        prompt: { en: 'Tap the fruits you like', zh: '点一点水果店里的水果' },
+        promptImage: `${IMAGE}/stall.svg`,
+        options: STALL_LAYOUT.map((spot, index) => ({
+            id: `opt-${index + 1}`,
+            value: spot.who,
+            audioUrl: `${AUDIO}/like-${spot.who}.mp3`,
+            hotspot: stallHotspot(spot),
+            correct: true,
+        })),
+        finale: { text: { en: 'Yummy!', zh: '真好吃!' }, audioUrl: `${AUDIO}/yummy.mp3` },
+        feedback: feedback('Great job!', '太棒了!'),
+    }
+}
+
+interface LessonPlan {
+    /** 课程 id 的序号 s1-fruits-{id}；原来 1-4 号课的 id 沿用给新内容，学习进度按 id 记录 */
+    id: number
+    title: { en: string; zh: string }
+    description: { en: string; zh: string }
+    stages: LessonStage[]
+}
+
+const PLANS: LessonPlan[] = [
+    {
+        id: 1,
+        title: { en: 'Look & Listen', zh: '认一认' },
+        description: { en: 'Meet the 12 fruits', zh: '认识 12 种水果' },
+        stages: [
+            {
+                id: 'stage-1',
+                type: 'flash-cards',
+                prompt: { en: 'Tap a card and listen', zh: '点卡片, 听一听' },
+                options: FRUITS.map((fruit, index) => ({
+                    id: `opt-${index + 1}`,
+                    value: fruit,
+                    image: card(fruit),
+                    audioUrl: wordAudio(fruit),
+                    correct: true,
+                })),
+                feedback: feedback('Great job!', '太棒了!'),
+            },
+        ],
+    },
+    {
+        id: 2,
+        title: { en: 'Listen & Find', zh: '听一听' },
+        description: { en: 'Where is the apple?', zh: '听问题, 找水果' },
+        stages: FIND_ORDER.map((fruit, index) => findStage(`stage-${index + 1}`, fruit)),
+    },
+    {
+        id: 3,
+        title: { en: 'Say It', zh: '说一说' },
+        description: { en: 'I like apples.', zh: '看图选句子: I like apples.' },
+        stages: SAY_ROUNDS.map((fruit, index) => sayStage(`stage-${index + 1}`, fruit)),
+    },
+    {
+        id: 4,
+        title: { en: 'Fruit Hunt', zh: '找一找' },
+        description: { en: 'Find all the apples!', zh: '在一堆水果里找出同一种' },
+        stages: HUNTS.map((hunt, index) => huntStage(`stage-${index + 1}`, hunt)),
+    },
+    {
+        id: 6,
+        title: { en: 'Flip & Match', zh: '翻一翻' },
+        description: { en: 'Flip the cards and find the pairs', zh: '翻牌配对' },
+        stages: MEMORY_ROUNDS.map((fruits, index) => ({
+            id: `stage-${index + 1}`,
+            type: 'memory-match' as const,
+            prompt: { en: 'Find two cards that are the same', zh: '翻开两张一样的卡片' },
+            options: fruits.map((fruit, i) => ({ id: `opt-${i + 1}`, value: fruit, image: card(fruit), audioUrl: wordAudio(fruit), correct: true })),
+            feedback: feedback('Great job!', '太棒了!'),
+        })),
+    },
+    {
+        id: 7,
+        title: { en: 'Fruit Shop', zh: '水果店' },
+        description: { en: 'I like apples! Yummy!', zh: '点一点水果店里的水果' },
+        stages: [stallStage('stage-1')],
+    },
+]
 
 export const fruitsLessons: LessonConfig[] = [
-  s1FruitsLesson1,
-  s1FruitsLesson2,
-  s1FruitsLesson3,
-  s1FruitsLesson4,
+    s1FruitsLesson5,
+    ...PLANS.map((plan, index) => ({
+        id: `s1-fruits-${plan.id}`,
+        level: 'S1' as const,
+        theme: 'Fruits' as const,
+        title: plan.title,
+        description: plan.description,
+        targetWords: [...FRUITS],
+        order: index + 2,
+        stages: plan.stages,
+        reward: {
+            stars: 3,
+            coins: 30,
+        },
+    })),
 ]

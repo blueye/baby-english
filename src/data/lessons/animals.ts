@@ -1,970 +1,247 @@
-import { LessonConfig } from '@/types'
+import { Feedback, LessonConfig, LessonStage } from '@/types'
+import { ANIMAL_INFO, ZOO_ANIMALS, ZOO_LAYOUT, ZooAnimal, zooHotspot } from '@/components/story/animalThings'
 
-const s1AnimalsLesson1: LessonConfig = {
-  id: 's1-animals-1',
-  level: 'S1',
-  theme: 'Animals',
-  title: { en: 'Animals 1', zh: '小动物 1' },
-  description: { en: 'Learn animals: hamster, turtle, goldfish', zh: '学习动物: hamster (仓鼠), turtle (乌龟), goldfish (金鱼)' },
-  targetWords: ['hamster', 'turtle', 'goldfish'],
-  order: 1,
-  stages: [
-    {
-      id: 'stage-1',
-      type: 'listen-tap',
-      prompt: { en: 'Tap hamster', zh: '点击 hamster (仓鼠)' },
-      promptAudio: '/audio/s1/animals/find-the-hamster.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hamster',
-          text: 'Hamster',
-          image: '/images/animals/hamster.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'turtle',
-          text: 'Turtle',
-          image: '/images/animals/turtle.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'goldfish',
-          text: 'Goldfish',
-          image: '/images/animals/goldfish.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
+/**
+ * S1-Animals Theme Lessons
+ * ========================
+ * 十种动物（原来的 7 种加长颈鹿、斑马、熊猫），重点句型 "I see an elephant." / "It's a monkey."：
+ * Lesson 1: 看故事 —— 小熊逛动物园，一幕一种动物，"I see a monkey. It can climb!"
+ * Lesson 2: 认一认 —— 10 张动物卡点读
+ * Lesson 3: 听一听 —— 听 "Where is the elephant?" 找动物
+ * Lesson 4: 说一说 —— 看动物，选出 "It's an elephant."
+ * Lesson 5: 猜影子 —— 看剪影，找出是哪种动物
+ * Lesson 6: 翻一翻 —— 动物和它的影子配对
+ * Lesson 7: 动物园 —— 点全景图里的每只动物听 "I see ..."，最后说 "I love the zoo!"
+ *
+ * 动物画在 src/components/story/ZooAnimals.tsx，图片由 tools/generate_animals_images.cjs 渲染，
+ * 音频由 tools/generate_animals_audio.py 生成；故事每幕的动画在 src/components/story/zooScenes.tsx。
+ */
+
+const AUDIO = '/audio/s1/animals'
+const IMAGE = '/images/animals'
+
+const card = (animal: ZooAnimal) => `${IMAGE}/${animal}.svg`
+const wordAudio = (animal: ZooAnimal) => `${AUDIO}/word-${animal}.mp3`
+const withArticle = (animal: ZooAnimal) => `${ANIMAL_INFO[animal].article} ${animal}`
+
+function feedback(en: string, zh: string): Feedback {
+    return {
         correct: {
-          message: { en: 'Excellent! Hamster!', zh: '太棒了! Hamster!' },
-          audioUrl: '/audio/feedback/correct.mp3',
+            message: { en, zh },
+            audioUrl: '/audio/feedback/correct.mp3',
         },
         incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
+            message: { en: 'Try again!', zh: '再试一次!' },
+            audioUrl: '/audio/feedback/try-again.mp3',
         },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-2',
-      type: 'listen-tap',
-      prompt: { en: 'Tap turtle', zh: '点击 turtle (乌龟)' },
-      promptAudio: '/audio/s1/animals/find-the-turtle.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hamster',
-          text: 'Hamster',
-          image: '/images/animals/hamster.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'turtle',
-          text: 'Turtle',
-          image: '/images/animals/turtle.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'goldfish',
-          text: 'Goldfish',
-          image: '/images/animals/goldfish.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent! Turtle!', zh: '太棒了! Turtle!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-3',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/hamster.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hamster',
-          text: "It's a hamster",
-          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'turtle',
-          text: "It's a turtle",
-          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'goldfish',
-          text: "It's a goldfish",
-          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "正确! It's a hamster!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-4',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/turtle.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hamster',
-          text: "It's a hamster",
-          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'turtle',
-          text: "It's a turtle",
-          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'goldfish',
-          text: "It's a goldfish",
-          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "正确! It's a turtle!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-5',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/goldfish.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'goldfish',
-          text: "It's a goldfish",
-          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'turtle',
-          text: "It's a turtle",
-          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'hamster',
-          text: "It's a hamster",
-          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "正确! It's a goldfish!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-6',
-      type: 'voice-repeat',
-      prompt: { en: 'Repeat: Hamster, Turtle, Goldfish', zh: '跟读: Hamster, Turtle, Goldfish' },
-      promptAudio: '/audio/s1/animals/lesson1-voice-prompt.mp3',
-      targetWords: ['hamster', 'turtle', 'goldfish'],
-      feedback: {
-        correct: {
-          message: { en: 'Great pronunciation!', zh: '发音很棒!' },
-          audioUrl: '/audio/feedback/excellent.mp3',
-        },
-        incorrect: {
-          message: { en: 'Great! 继续加油!', zh: '很好! 继续加油!' },
-          audioUrl: '/audio/feedback/good-try.mp3',
-        },
-      },
-      required: false,
-    },
-  ],
-  reward: {
-    stars: 3,
-    coins: 30,
-    stickers: ['sticker-animals-1'],
-  },
+    }
 }
 
-const s1AnimalsLesson2: LessonConfig = {
-  id: 's1-animals-2',
-  level: 'S1',
-  theme: 'Animals',
-  title: { en: 'Animals 2', zh: '小动物 2' },
-  description: { en: 'Review: hamster, turtle, goldfish', zh: '复习巩固: hamster, turtle, goldfish' },
-  targetWords: ['hamster', 'turtle', 'goldfish'],
-  order: 2,
-  stages: [
-    {
-      id: 'stage-1',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/goldfish.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hamster',
-          text: "It's a hamster",
-          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'goldfish',
-          text: "It's a goldfish",
-          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'turtle',
-          text: "It's a turtle",
-          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent!', zh: '太棒了!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen again!', zh: '再听一听!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-2',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/hamster.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'turtle',
-          text: "It's a turtle",
-          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'hamster',
-          text: "It's a hamster",
-          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'goldfish',
-          text: "It's a goldfish",
-          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent!', zh: '太棒了!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen again!', zh: '再听一听!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-3',
-      type: 'drag-match',
-      prompt: { en: 'Drag words to match animals', zh: '把单词拖到对应的动物图片上' },
-      promptAudio: '/audio/s1/animals/lesson2-drag-prompt.mp3',
-      options: [
-        {
-          id: 'drag-1',
-          value: 'hamster',
-          text: 'Hamster',
-          image: '/images/animals/hamster.svg',
-          correct: true,
-        },
-        {
-          id: 'drag-2',
-          value: 'turtle',
-          text: 'Turtle',
-          image: '/images/animals/turtle.svg',
-          correct: true,
-        },
-        {
-          id: 'drag-3',
-          value: 'goldfish',
-          text: 'Goldfish',
-          image: '/images/animals/goldfish.svg',
-          correct: true,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Perfect match!', zh: '完美匹配!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try another spot!', zh: '试试其他位置!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-    },
-  ],
-  reward: {
-    stars: 3,
-    coins: 30,
-    stickers: ['sticker-animals-2'],
-  },
+/** 轮转起点让每关拿到不同的干扰项组合 */
+function pickDistractors(target: ZooAnimal, count: number): ZooAnimal[] {
+    const candidates = ZOO_ANIMALS.filter((a) => a !== target)
+    const offset = (ZOO_ANIMALS.indexOf(target) * 3) % candidates.length
+    return [...candidates.slice(offset), ...candidates.slice(0, offset)].slice(0, count)
 }
 
-const s1AnimalsLesson3: LessonConfig = {
-  id: 's1-animals-3',
-  level: 'S1',
-  theme: 'Animals',
-  title: { en: 'Animals 3', zh: '小动物 3' },
-  description: { en: 'Practice: hamster, turtle, goldfish', zh: '综合练习: hamster, turtle, goldfish' },
-  targetWords: ['hamster', 'turtle', 'goldfish'],
-  order: 3,
-  stages: [
-    {
-      id: 'stage-1',
-      type: 'multiple-choice',
-      prompt: { en: 'Which is turtle?', zh: '哪个是 turtle?' },
-      promptAudio: '/audio/s1/animals/which-is-turtle.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hamster',
-          text: 'Hamster',
-          image: '/images/animals/hamster.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'turtle',
-          text: 'Turtle',
-          image: '/images/animals/turtle.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'goldfish',
-          text: 'Goldfish',
-          image: '/images/animals/goldfish.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct!', zh: '正确!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Think again!', zh: '再想想!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-2',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/turtle.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'goldfish',
-          text: "It's a goldfish",
-          audioUrl: '/audio/s1/animals/its-a-goldfish.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'turtle',
-          text: "It's a turtle",
-          audioUrl: '/audio/s1/animals/its-a-turtle.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'hamster',
-          text: "It's a hamster",
-          audioUrl: '/audio/s1/animals/its-a-hamster.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Perfect!', zh: '完美!' },
-          audioUrl: '/audio/feedback/excellent.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen carefully!', zh: '听听看!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-3',
-      type: 'voice-repeat',
-      prompt: { en: 'Say the animal you see', zh: '大声说出你看到的动物' },
-      promptAudio: '/audio/s1/animals/lesson3-voice-prompt.mp3',
-      targetWords: ['hamster', 'turtle', 'goldfish'],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent!', zh: '太棒了!' },
-          audioUrl: '/audio/feedback/excellent.mp3',
-        },
-        incorrect: {
-          message: { en: 'Keep trying!', zh: '继续努力!' },
-          audioUrl: '/audio/feedback/good-try.mp3',
-        },
-      },
-      required: false,
-    },
-  ],
-  reward: {
-    stars: 3,
-    coins: 35,
-    stickers: ['sticker-animals-complete'],
-  },
+/** "I see an elephant. It's big!"，英文要与 tools/generate_animals_audio.py 一致 */
+function seeLine(animal: ZooAnimal): { en: string; zh: string } {
+    const { zh, fact } = ANIMAL_INFO[animal]
+    return { en: `I see ${withArticle(animal)}. ${fact.en}`, zh: `我看到${zh}。${fact.zh}` }
 }
 
-const s1AnimalsLesson4: LessonConfig = {
-  id: 's1-animals-4',
-  level: 'S1',
-  theme: 'Animals',
-  title: { en: 'Animals 4', zh: '小动物 4' },
-  description: { en: 'Learn animals: hippo, elephant, monkey, leopard', zh: '学习动物: hippo (河马), elephant (大象), monkey (猴子), leopard (豹子)' },
-  targetWords: ['hippo', 'elephant', 'monkey', 'leopard'],
-  order: 4,
-  stages: [
-    {
-      id: 'stage-1',
-      type: 'listen-tap',
-      prompt: { en: 'Tap hippo', zh: '点击 hippo (河马)' },
-      promptAudio: '/audio/s1/animals/find-the-hippo.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hippo',
-          text: 'Hippo',
-          image: '/images/animals/hippo.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'elephant',
-          text: 'Elephant',
-          image: '/images/animals/elephant.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'monkey',
-          text: 'Monkey',
-          image: '/images/animals/monkey.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-4',
-          value: 'leopard',
-          text: 'Leopard',
-          image: '/images/animals/leopard.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent! Hippo!', zh: '太棒了! Hippo!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-2',
-      type: 'listen-tap',
-      prompt: { en: 'Tap elephant', zh: '点击 elephant (大象)' },
-      promptAudio: '/audio/s1/animals/find-the-elephant.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hippo',
-          text: 'Hippo',
-          image: '/images/animals/hippo.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'elephant',
-          text: 'Elephant',
-          image: '/images/animals/elephant.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'leopard',
-          text: 'Leopard',
-          image: '/images/animals/leopard.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-4',
-          value: 'monkey',
-          text: 'Monkey',
-          image: '/images/animals/monkey.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent! Elephant!', zh: '太棒了! Elephant!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-3',
-      type: 'listen-tap',
-      prompt: { en: 'Tap monkey', zh: '点击 monkey (猴子)' },
-      promptAudio: '/audio/s1/animals/find-the-monkey.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'monkey',
-          text: 'Monkey',
-          image: '/images/animals/monkey.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'leopard',
-          text: 'Leopard',
-          image: '/images/animals/leopard.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'hippo',
-          text: 'Hippo',
-          image: '/images/animals/hippo.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent! Monkey!', zh: '太棒了! Monkey!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-4',
-      type: 'listen-tap',
-      prompt: { en: 'Tap leopard', zh: '点击 leopard (豹子)' },
-      promptAudio: '/audio/s1/animals/find-the-leopard.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'leopard',
-          text: 'Leopard',
-          image: '/images/animals/leopard.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'monkey',
-          text: 'Monkey',
-          image: '/images/animals/monkey.svg',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'elephant',
-          text: 'Elephant',
-          image: '/images/animals/elephant.svg',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent! Leopard!', zh: '太棒了! Leopard!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try again!', zh: '再试一次!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-5',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/hippo.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hippo',
-          text: "It's a hippo",
-          audioUrl: '/audio/s1/animals/its-a-hippo.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'elephant',
-          text: "It's an elephant",
-          audioUrl: '/audio/s1/animals/its-an-elephant.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'monkey',
-          text: "It's a monkey",
-          audioUrl: '/audio/s1/animals/its-a-monkey.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "正确! It's a hippo!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-6',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/elephant.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hippo',
-          text: "It's a hippo",
-          audioUrl: '/audio/s1/animals/its-a-hippo.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-2',
-          value: 'elephant',
-          text: "It's an elephant",
-          audioUrl: '/audio/s1/animals/its-an-elephant.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'leopard',
-          text: "It's a leopard",
-          audioUrl: '/audio/s1/animals/its-a-leopard.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "正确! It's an elephant!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-7',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/monkey.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'monkey',
-          text: "It's a monkey",
-          audioUrl: '/audio/s1/animals/its-a-monkey.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'leopard',
-          text: "It's a leopard",
-          audioUrl: '/audio/s1/animals/its-a-leopard.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'hippo',
-          text: "It's a hippo",
-          audioUrl: '/audio/s1/animals/its-a-hippo.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "正确! It's a monkey!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-8',
-      type: 'animal-identification',
-      prompt: "What's this animal?",
-      promptAudio: '/audio/s1/animals/what-is-this-animal.mp3',
-      promptImage: '/images/animals/leopard.svg',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'leopard',
-          text: "It's a leopard",
-          audioUrl: '/audio/s1/animals/its-a-leopard.mp3',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'monkey',
-          text: "It's a monkey",
-          audioUrl: '/audio/s1/animals/its-a-monkey.mp3',
-          correct: false,
-        },
-        {
-          id: 'opt-3',
-          value: 'elephant',
-          text: "It's an elephant",
-          audioUrl: '/audio/s1/animals/its-an-elephant.mp3',
-          correct: false,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: "正确! It's a leopard!",
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Listen to other options!', zh: '听听其他选项!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-      hints: {
-        after: 2,
-        type: 'highlight',
-      },
-    },
-    {
-      id: 'stage-9',
-      type: 'drag-match',
-      prompt: { en: 'Drag words to match animals', zh: '把单词拖到对应的动物图片' },
-      promptAudio: '/audio/s1/animals/drag-animals-prompt.mp3',
-      options: [
-        {
-          id: 'opt-1',
-          value: 'hippo',
-          text: 'Hippo',
-          image: '/images/animals/hippo.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-2',
-          value: 'elephant',
-          text: 'Elephant',
-          image: '/images/animals/elephant.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-3',
-          value: 'monkey',
-          text: 'Monkey',
-          image: '/images/animals/monkey.svg',
-          correct: true,
-        },
-        {
-          id: 'opt-4',
-          value: 'leopard',
-          text: 'Leopard',
-          image: '/images/animals/leopard.svg',
-          correct: true,
-        },
-      ],
-      feedback: {
-        correct: {
-          message: { en: 'Correct match!', zh: '匹配正确!' },
-          audioUrl: '/audio/feedback/correct.mp3',
-        },
-        incorrect: {
-          message: { en: 'Try it!', zh: '试试看!' },
-          audioUrl: '/audio/feedback/try-again.mp3',
-        },
-      },
-    },
-    {
-      id: 'stage-10',
-      type: 'voice-repeat',
-      prompt: { en: 'Repeat: Hippo, Elephant, Monkey, Leopard', zh: '跟读: Hippo, Elephant, Monkey, Leopard' },
-      promptAudio: '/audio/s1/animals/lesson4-voice-prompt.mp3',
-      targetWords: ['hippo', 'elephant', 'monkey', 'leopard'],
-      feedback: {
-        correct: {
-          message: { en: 'Excellent!', zh: '太棒了!' },
-          audioUrl: '/audio/feedback/excellent.mp3',
-        },
-        incorrect: {
-          message: { en: 'Keep trying!', zh: '继续努力!' },
-          audioUrl: '/audio/feedback/good-try.mp3',
-        },
-      },
-      required: false,
-    },
-  ],
-  reward: {
-    stars: 3,
-    coins: 40,
-    stickers: ['sticker-animals-wild'],
-  },
+function storyStage(id: string): LessonStage {
+    return {
+        id,
+        type: 'story',
+        prompt: { en: 'At the Zoo', zh: '故事: 逛动物园' },
+        scenes: ZOO_ANIMALS.map((animal) => ({
+            id: `zoo-${animal}`,
+            word: animal,
+            text: seeLine(animal),
+            audioUrl: `${AUDIO}/see-${animal}.mp3`,
+            image: card(animal),
+        })),
+        feedback: feedback('Great job!', '太棒了!'),
+    }
 }
 
-export const animalsLessons: LessonConfig[] = [
-  s1AnimalsLesson1,
-  s1AnimalsLesson2,
-  s1AnimalsLesson3,
-  s1AnimalsLesson4,
+function findStage(id: string, target: ZooAnimal): LessonStage {
+    const { zh } = ANIMAL_INFO[target]
+    return {
+        id,
+        type: 'listen-tap',
+        prompt: { en: `Where is the ${target}?`, zh: `${zh}在哪里?` },
+        promptAudio: `${AUDIO}/where-${target}.mp3`,
+        options: [target, ...pickDistractors(target, 3)].map((animal, index) => ({
+            id: `opt-${index + 1}`,
+            value: animal,
+            image: card(animal),
+            correct: animal === target,
+        })),
+        feedback: feedback(`The ${target}!`, `${zh}!`),
+        hints: { after: 2, type: 'highlight' },
+    }
+}
+
+const SAY_ROUNDS: ZooAnimal[] = ['elephant', 'giraffe', 'monkey', 'panda', 'zebra', 'hippo', 'turtle', 'leopard']
+
+function sayStage(id: string, target: ZooAnimal): LessonStage {
+    return {
+        id,
+        type: 'animal-identification',
+        prompt: { en: "What's this?", zh: '这是什么动物?' },
+        promptAudio: `${AUDIO}/what-is-this.mp3`,
+        promptImage: card(target),
+        options: [target, ...pickDistractors(target, 2)].map((animal, index) => ({
+            id: `opt-${index + 1}`,
+            value: animal,
+            text: `It's ${withArticle(animal)}.`,
+            audioUrl: `${AUDIO}/its-${animal}.mp3`,
+            correct: animal === target,
+        })),
+        feedback: feedback(`It's ${withArticle(target)}.`, `对了, 是${ANIMAL_INFO[target].zh}!`),
+        hints: { after: 2, type: 'highlight' },
+    }
+}
+
+/** 外形特别的动物先出，剪影一眼认得出 */
+const SHADOW_ROUNDS: ZooAnimal[] = ['giraffe', 'elephant', 'turtle', 'monkey', 'goldfish', 'leopard', 'panda', 'hippo']
+
+function shadowStage(id: string, target: ZooAnimal): LessonStage {
+    return {
+        id,
+        type: 'listen-tap',
+        prompt: { en: 'Whose shadow is this?', zh: '这是谁的影子?' },
+        promptAudio: `${AUDIO}/whose-shadow.mp3`,
+        promptImage: `${IMAGE}/shadow-${target}.svg`,
+        options: [target, ...pickDistractors(target, 3)].map((animal, index) => ({
+            id: `opt-${index + 1}`,
+            value: animal,
+            image: card(animal),
+            correct: animal === target,
+        })),
+        feedback: feedback(`It's ${withArticle(target)}!`, `是${ANIMAL_INFO[target].zh}的影子!`),
+        hints: { after: 2, type: 'highlight' },
+    }
+}
+
+/** 每轮 4 对：动物配它的影子，三轮覆盖全部 10 种 */
+const MEMORY_ROUNDS: ZooAnimal[][] = [
+    ['elephant', 'giraffe', 'monkey', 'turtle'],
+    ['zebra', 'panda', 'hippo', 'leopard'],
+    ['hamster', 'goldfish', 'giraffe', 'elephant'],
 ]
+
+function memoryStage(id: string, animals: ZooAnimal[]): LessonStage {
+    return {
+        id,
+        type: 'memory-match',
+        prompt: { en: 'Match each animal with its shadow', zh: '把动物和它的影子配成一对' },
+        options: animals.map((animal, index) => ({
+            id: `opt-${index + 1}`,
+            value: animal,
+            image: card(animal),
+            pair: { image: `${IMAGE}/shadow-${animal}.svg` },
+            audioUrl: wordAudio(animal),
+            correct: true,
+        })),
+        feedback: feedback('Great job!', '太棒了!'),
+    }
+}
+
+function zooStage(id: string): LessonStage {
+    return {
+        id,
+        type: 'photo-tap',
+        prompt: { en: 'Tap the animals at the zoo', zh: '点一点动物园里的动物' },
+        promptImage: `${IMAGE}/zoo.svg`,
+        options: ZOO_LAYOUT.map((spot, index) => ({
+            id: `opt-${index + 1}`,
+            value: spot.who,
+            audioUrl: `${AUDIO}/see-${spot.who}.mp3`,
+            hotspot: zooHotspot(spot),
+            correct: true,
+        })),
+        finale: { text: { en: 'I love the zoo!', zh: '我喜欢动物园!' }, audioUrl: `${AUDIO}/love-zoo.mp3` },
+        feedback: feedback('Great job!', '太棒了!'),
+    }
+}
+
+interface LessonPlan {
+    title: { en: string; zh: string }
+    description: { en: string; zh: string }
+    stages: LessonStage[]
+    stickers?: string[]
+}
+
+const PLANS: LessonPlan[] = [
+    {
+        title: { en: 'Story: At the Zoo', zh: '看故事' },
+        description: { en: 'I see a monkey. It can climb!', zh: '小熊逛动物园' },
+        stages: [storyStage('stage-1')],
+    },
+    {
+        title: { en: 'Look & Listen', zh: '认一认' },
+        description: { en: 'Meet the 10 animals', zh: '认识 10 种动物' },
+        stages: [
+            {
+                id: 'stage-1',
+                type: 'flash-cards',
+                prompt: { en: 'Tap a card and listen', zh: '点卡片, 听一听' },
+                options: ZOO_ANIMALS.map((animal, index) => ({
+                    id: `opt-${index + 1}`,
+                    value: animal,
+                    image: card(animal),
+                    audioUrl: wordAudio(animal),
+                    correct: true,
+                })),
+                feedback: feedback('Great job!', '太棒了!'),
+            },
+        ],
+    },
+    {
+        title: { en: 'Listen & Find', zh: '听一听' },
+        description: { en: 'Where is the elephant?', zh: '听问题, 找动物' },
+        stages: ZOO_ANIMALS.map((animal, index) => findStage(`stage-${index + 1}`, animal)),
+        stickers: ['sticker-animals-1'],
+    },
+    {
+        title: { en: 'Say It', zh: '说一说' },
+        description: { en: "It's an elephant.", zh: "看图选句子: It's an elephant." },
+        stages: SAY_ROUNDS.map((animal, index) => sayStage(`stage-${index + 1}`, animal)),
+    },
+    {
+        title: { en: 'Shadow Game', zh: '猜影子' },
+        description: { en: 'Whose shadow is this?', zh: '看影子, 猜动物' },
+        stages: SHADOW_ROUNDS.map((animal, index) => shadowStage(`stage-${index + 1}`, animal)),
+    },
+    {
+        title: { en: 'Flip & Match', zh: '翻一翻' },
+        description: { en: 'Match each animal with its shadow', zh: '动物和影子配对' },
+        stages: MEMORY_ROUNDS.map((animals, index) => memoryStage(`stage-${index + 1}`, animals)),
+    },
+    {
+        title: { en: 'At the Zoo', zh: '动物园' },
+        description: { en: 'Tap every animal and say "I see ..."', zh: '点动物园里的每只动物' },
+        stages: [zooStage('stage-1')],
+        stickers: ['sticker-animals-complete'],
+    },
+]
+
+/** 原来的 4 课被这 7 课取代；id 按新顺序从 1 编起，学习进度按 id 记录，旧进度落在前四课上 */
+export const animalsLessons: LessonConfig[] = PLANS.map((plan, index) => ({
+    id: `s1-animals-${index + 1}`,
+    level: 'S1',
+    theme: 'Animals',
+    title: plan.title,
+    description: plan.description,
+    targetWords: [...ZOO_ANIMALS],
+    order: index + 1,
+    stages: plan.stages,
+    reward: {
+        stars: 3,
+        coins: 30,
+        ...(plan.stickers ? { stickers: plan.stickers } : {}),
+    },
+}))

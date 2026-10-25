@@ -1,11 +1,16 @@
 import { animalsLessons } from './lessons/animals'
+import { bingoLessons } from './lessons/bingo'
 import { bodyLessons } from './lessons/body'
 import { colorsLessons } from './lessons/colors'
 import { familyLessons } from './lessons/family'
 import { farmLessons } from './lessons/farm'
 import { fruitsLessons } from './lessons/fruits'
+import { habitLessons } from './lessons/habit'
 import { lettersLessons } from './lessons/letters'
+import { marriageLessons } from './lessons/marriage'
 import { numbersLessons } from './lessons/numbers'
+import { petLessons } from './lessons/pet'
+import { seasonsLessons } from './lessons/seasons'
 import { socialLessons } from './lessons/social'
 import { thingsLessons } from './lessons/things'
 import { LessonConfig } from '@/types'
@@ -21,6 +26,11 @@ const LESSON_LIST: LessonConfig[] = [
   ...bodyLessons,
   ...familyLessons,
   ...thingsLessons,
+  ...petLessons,
+  ...habitLessons,
+  ...seasonsLessons,
+  ...bingoLessons,
+  ...marriageLessons,
 ]
 
 const LESSONS: Record<string, LessonConfig> = LESSON_LIST.reduce((acc, lesson) => {
