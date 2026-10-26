@@ -2,12 +2,13 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
+import { useClipPlayer } from '@/hooks/useClipPlayer'
 import { shuffleArray } from '@/utils/array'
 import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface ListenTapProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
@@ -17,9 +18,11 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
     const [showHint, setShowHint] = useState(false)
     const [shuffledOptions, setShuffledOptions] = useState<typeof stage.options>([]);
     const { t, language } = useTranslation()
+    const { play } = useClipPlayer()
 
     const options = stage.options || []
     const correctOption = options.find((opt) => opt.correct)
+    const threeInRow = options.length === 3
 
     // Get localized prompt text
     const promptText = getLocalizedText(stage.prompt, language)
@@ -48,10 +51,10 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
 
         if (isCorrect) {
             setFeedback('correct')
-            // Show feedback animation then complete
-            setTimeout(() => {
-                onComplete(true, newAttempts)
-            }, 1500)
+            // 答对后读出这个选项（单词、字母音），把声音和图对上；读完再进下一关
+            const heard = option.audioUrl ? play(option.audioUrl) : Promise.resolve(true)
+            const shown = new Promise((resolve) => setTimeout(resolve, 1500))
+            Promise.all([heard, shown]).then(() => onComplete(newAttempts - 1))
         } else {
             setFeedback('incorrect')
 
@@ -63,7 +66,7 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
             // Auto-pass after 4 errors (from requirements.md)
             if (newAttempts >= 4) {
                 setTimeout(() => {
-                    onComplete(false, newAttempts)
+                    onComplete(newAttempts)
                 }, 1500)
             } else {
                 // Reset for retry
@@ -102,10 +105,14 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
             </div>
 
             {/* Options Grid */}
-            {/* 宽度随屏幕高度收放：两行选项连同题目一屏放下，笔记本上不用滚动也能看到全部选项 */}
+            {/* 宽度随屏幕高度收放：选项连同题目一屏放下，笔记本上不用滚动也能看到全部选项；三个选项排一行，其余两两一行 */}
             <div
-                className="grid grid-cols-2 gap-4 md:gap-6 w-full"
-                style={{ maxWidth: 'min(48rem, max(24rem, calc((100vh - 470px) * 4 / 3 + 24px)))' }}
+                className={`grid ${threeInRow ? 'grid-cols-3' : 'grid-cols-2'} gap-4 md:gap-6 w-full`}
+                style={{
+                    maxWidth: threeInRow
+                        ? 'min(60rem, max(30rem, calc((100vh - 470px) * 2 + 48px)))'
+                        : 'min(48rem, max(24rem, calc((100vh - 470px) * 4 / 3 + 24px)))',
+                }}
             >
                 {shuffledOptions.map((option) => {
                     const isSelected = selectedId === option.id
@@ -150,7 +157,11 @@ const ListenTap: React.FC<ListenTapProps> = ({ stage, onComplete }) => {
                             )}
 
                             {/* Text */}
-                            <div className="mt-2 text-2xl font-bold text-center">{option.value}</div>
+                            {stage.labels !== 'hide' && (
+                                <div className={stage.labels === 'quiet' ? 'mt-1 text-lg text-gray-400 text-center' : 'mt-2 text-2xl font-bold text-center'}>
+                                    {option.value}
+                                </div>
+                            )}
 
                             {/* Hint Highlight */}
                             {isCorrectAnswer && showHint && (

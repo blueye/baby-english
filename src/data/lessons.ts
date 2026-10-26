@@ -10,6 +10,7 @@ import { lettersLessons } from './lessons/letters'
 import { marriageLessons } from './lessons/marriage'
 import { numbersLessons } from './lessons/numbers'
 import { petLessons } from './lessons/pet'
+import { phonics1Lessons } from './lessons/phonics1'
 import { seasonsLessons } from './lessons/seasons'
 import { socialLessons } from './lessons/social'
 import { thingsLessons } from './lessons/things'
@@ -31,6 +32,7 @@ const LESSON_LIST: LessonConfig[] = [
   ...seasonsLessons,
   ...bingoLessons,
   ...marriageLessons,
+  ...phonics1Lessons,
 ]
 
 const LESSONS: Record<string, LessonConfig> = LESSON_LIST.reduce((acc, lesson) => {

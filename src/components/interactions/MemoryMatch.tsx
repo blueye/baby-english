@@ -7,7 +7,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface MemoryMatchProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 interface MemoryCard {
@@ -32,6 +32,7 @@ const MemoryMatch: React.FC<MemoryMatchProps> = ({ stage, onComplete }) => {
     const [openKeys, setOpenKeys] = useState<string[]>([])
     const [matched, setMatched] = useState<string[]>([])
     const [busy, setBusy] = useState(false)
+    const [misses, setMisses] = useState(0)
     const timersRef = useRef<number[]>([])
     const { play } = useClipPlayer()
     const { t, language } = useTranslation()
@@ -53,7 +54,7 @@ const MemoryMatch: React.FC<MemoryMatchProps> = ({ stage, onComplete }) => {
                     optionId: option.id,
                     image: pair ? pair.image : option.image,
                     value: option.value,
-                    label: pair ? (pair.text ?? '') : option.value,
+                    label: pair ? (pair.text ?? '') : stage.labels === 'hide' ? '' : option.value,
                     audioUrl: option.audioUrl,
                 }
             })
@@ -62,6 +63,7 @@ const MemoryMatch: React.FC<MemoryMatchProps> = ({ stage, onComplete }) => {
         setOpenKeys([])
         setMatched([])
         setBusy(false)
+        setMisses(0)
         return () => {
             timersRef.current.forEach((id) => window.clearTimeout(id))
             timersRef.current = []
@@ -74,7 +76,7 @@ const MemoryMatch: React.FC<MemoryMatchProps> = ({ stage, onComplete }) => {
         later(() => {
             if (correctAudio) play(correctAudio)
         }, 700)
-        later(() => onComplete(true, 1), 3000)
+        later(() => onComplete(misses), 3000)
     }, [allMatched])
 
     const handleCardClick = (card: MemoryCard) => {
@@ -97,6 +99,7 @@ const MemoryMatch: React.FC<MemoryMatchProps> = ({ stage, onComplete }) => {
                 setBusy(false)
             }, 600)
         } else {
+            setMisses((count) => count + 1)
             later(() => {
                 setOpenKeys([])
                 setBusy(false)

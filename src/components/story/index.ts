@@ -11,11 +11,12 @@ import * as IHaveAPet from './iHaveAPetScenes'
 import * as ItsFun from './itsFunScenes'
 import * as MyFamily from './myFamilyScenes'
 import * as Paint from './paintScenes'
+import * as Phonics from './phonicsScenes'
 import * as Social from './socialScenes'
 import * as Things from './thingsScenes'
 import * as Zoo from './zooScenes'
 
-/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts 的 songStage、family.ts 的 storyStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts 和 marriage.ts 的 storyStage） */
+/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts 的 songStage、family.ts 的 storyStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts 和 marriage.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
 export const STORY_SCENES: Record<string, React.FC> = {
     'gtt-playing': GoToTheToilet.PlayingScene,
     'gtt-drawing': GoToTheToilet.DrawingScene,
@@ -141,4 +142,17 @@ export const STORY_SCENES: Record<string, React.FC> = {
     'marry-voice': MarryMe.VoiceScene,
     'marry-milk': MarryMe.MilkScene,
     'marry-throw': MarryMe.ThrowScene,
+    'phonics-sound-s': Phonics.SoundSScene,
+    'phonics-sound-a': Phonics.SoundAScene,
+    'phonics-sound-t': Phonics.SoundTScene,
+    'phonics-sound-p': Phonics.SoundPScene,
+    'phonics-sound-i': Phonics.SoundIScene,
+    'phonics-sound-n': Phonics.SoundNScene,
+    'phonics-nat-sits': Phonics.NatSitsScene,
+    'phonics-nat-tin': Phonics.NatTinScene,
+    'phonics-pip-pan': Phonics.PipPanScene,
+    'phonics-tap-tin': Phonics.TapTinScene,
+    'phonics-pip-pats': Phonics.PipPatsScene,
+    'phonics-nat-pip-nap': Phonics.NatPipNapScene,
+    ...Object.fromEntries(Object.entries(Phonics.WORD_SCENES).map(([word, scene]) => [`phonics-word-${word}`, scene])),
 }

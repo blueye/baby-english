@@ -8,7 +8,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface PaintItProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 /**
@@ -36,10 +36,10 @@ const PaintIt: React.FC<PaintItProps> = ({ stage, onComplete }) => {
         setPainted(false)
     }, [stage.id])
 
-    const finish = async (correct: boolean, tries: number) => {
+    const finish = async (mistakes: number) => {
         setPainted(true)
         if (stage.finale) await play(stage.finale.audioUrl)
-        window.setTimeout(() => onComplete(correct, tries), 900)
+        window.setTimeout(() => onComplete(mistakes), 900)
     }
 
     const handleTap = (option: LessonOption) => {
@@ -47,12 +47,12 @@ const PaintIt: React.FC<PaintItProps> = ({ stage, onComplete }) => {
         const tries = attempts + 1
         setAttempts(tries)
         if (option.correct) {
-            finish(tries === 1, tries)
+            finish(tries - 1)
             return
         }
         setShakingId(option.id)
         window.setTimeout(() => setShakingId((id) => (id === option.id ? null : id)), 500)
-        if (tries >= 4) finish(false, tries)
+        if (tries >= 4) finish(tries)
     }
 
     return (

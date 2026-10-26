@@ -7,7 +7,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface VoiceRepeatProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
@@ -72,7 +72,7 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
         if (isCorrect) {
             setFeedback('correct')
             setTimeout(() => {
-                onComplete(true, newAttempts)
+                onComplete(newAttempts - 1)
             }, 2000)
         } else {
             setFeedback('incorrect')
@@ -80,7 +80,7 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
             // Give participation points even if incorrect (lenient for voice)
             if (newAttempts >= 3) {
                 setTimeout(() => {
-                    onComplete(false, newAttempts)
+                    onComplete(newAttempts)
                 }, 2000)
             } else {
                 // Allow retry
@@ -112,7 +112,7 @@ const VoiceRepeat: React.FC<VoiceRepeatProps> = ({ stage, onComplete }) => {
 
     const handleSkip = () => {
         // Voice stages are optional, give base completion
-        onComplete(false, 0)
+        onComplete(0)
     }
 
     if (permissionDenied) {

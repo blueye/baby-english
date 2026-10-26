@@ -104,7 +104,7 @@ const HomePage: React.FC = () => {
                 )}
 
                 {/* Main Navigation */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -118,6 +118,22 @@ const HomePage: React.FC = () => {
                             <div className="text-8xl mb-4">🗺️</div>
                             <h3 className="text-3xl font-bold">{t('startLearning')}</h3>
                             <p className="text-lg text-gray-600 mt-2">{t('exploreLearningMap')}</p>
+                        </Card>
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, y: 50 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.45 }}
+                    >
+                        <Card
+                            variant="lesson"
+                            onClick={() => navigate('/phonics')}
+                            className="h-64 flex flex-col items-center justify-center cursor-pointer"
+                        >
+                            <div className="text-8xl mb-4">🔤</div>
+                            <h3 className="text-3xl font-bold">{t('phonicsTrack')}</h3>
+                            <p className="text-lg text-gray-600 mt-2 text-center">{t('phonicsTrackDesc')}</p>
                         </Card>
                     </motion.div>
 

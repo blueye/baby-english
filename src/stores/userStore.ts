@@ -1,12 +1,13 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { UserProfile, UserProgress } from '@/types'
+import { PracticeRecord, UserProfile, UserProgress } from '@/types'
 import { getNewlyEarnedBadges } from '@/data/rewards'
 
 interface UserStore {
   profile: UserProfile | null
   initializeUser: (name: string) => void
   updateProgress: (progress: UserProgress) => void
+  recordPractice: (record: PracticeRecord) => void
   addCoins: (amount: number) => void
   addStars: (amount: number) => void
   addBadge: (badgeId: string) => void
@@ -15,6 +16,9 @@ interface UserStore {
   checkAndAwardBadges: () => void
   resetProgress: () => void
 }
+
+/** Enough for months of daily lessons; older entries no longer change a skill's status */
+const PRACTICE_KEPT = 400
 
 const createDefaultProfile = (name: string): UserProfile => ({
   id: `user_${Date.now()}`,
@@ -42,20 +46,31 @@ export const useUserStore = create<UserStore>()(
         set((state) => {
           if (!state.profile) return state
 
-          const existingProgress = state.profile.lessons[progress.lessonId]
-          const isNewCompletion = !existingProgress?.completed && progress.completed
+          // A replay keeps the best stars and adds only the stars above the previous best
+          const previousStars = state.profile.lessons[progress.lessonId]?.stars ?? 0
+          const bestStars = Math.max(previousStars, progress.stars)
 
           return {
             profile: {
               ...state.profile,
               lessons: {
                 ...state.profile.lessons,
-                [progress.lessonId]: progress,
+                [progress.lessonId]: { ...progress, stars: bestStars },
               },
-              totalStars: isNewCompletion
-                ? state.profile.totalStars + progress.stars
-                : state.profile.totalStars,
+              totalStars: state.profile.totalStars + bestStars - previousStars,
               totalCoins: state.profile.totalCoins + progress.coins,
+            },
+          }
+        })
+      },
+
+      recordPractice: (record: PracticeRecord) => {
+        set((state) => {
+          if (!state.profile) return state
+          return {
+            profile: {
+              ...state.profile,
+              practice: [...(state.profile.practice ?? []), record].slice(-PRACTICE_KEPT),
             },
           }
         })
@@ -191,6 +206,7 @@ export const useUserStore = create<UserStore>()(
               badges: [],
               stickers: [],
               lessons: {},
+              practice: [],
               consecutiveDays: 1,
               lastActiveDate: new Date().toISOString(),
             },

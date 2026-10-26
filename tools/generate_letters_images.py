@@ -12,18 +12,22 @@ Design notes:
   colour, otherwise the case-matching exercises could be solved by colour alone.
 - Both cases are drawn at the same font-size so lowercase renders physically
   smaller, which reinforces the "big letter / small letter" distinction.
-- The font stack targets single-story 'a' and 'g' glyphs, which is the letter
-  shape children see in picture books.
+- Letters are outlines of Andika Bold (tools/letter-glyphs.json, made by
+  tools/generate_letter_glyphs.py), not SVG text: an <img> falls back to system
+  fonts, and some of them draw a t without its curved foot. Andika has the
+  single-story 'a' and 'g' children see in picture books.
 """
 
+import json
 import string
 from pathlib import Path
 
 OUTPUT_DIR = Path(__file__).parent.parent / "public" / "images" / "letters"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-FONT_STACK = "'Comic Sans MS','Chalkboard SE','Century Gothic','Trebuchet MS',sans-serif"
+GLYPHS = json.loads((Path(__file__).parent / "letter-glyphs.json").read_text())
 GLYPH_COLOR = "#333F50"
+FONT_SIZE = 130
 
 # (fill, stroke) pairs
 PALETTE = [
@@ -41,6 +45,16 @@ PALETTE = [
 LOWER_COLOR_OFFSET = 3
 
 
+def glyph_svg(char: str, cx: float, cy: float, size: float, color: str) -> str:
+    """One letter outline, its ink box centered on (cx, cy)."""
+    glyph = GLYPHS["glyphs"][char]
+    scale = size / GLYPHS["unitsPerEm"]
+    x_min, y_min, x_max, y_max = glyph["box"]
+    x = cx - (x_min + x_max) / 2 * scale
+    y = cy - (y_min + y_max) / 2 * scale
+    return f'<path transform="translate({x:.1f} {y:.1f}) scale({scale:.4f})" d="{glyph["d"]}" fill="{color}"/>'
+
+
 def letter_card_svg(letter: str, upper: bool) -> str:
     index = string.ascii_lowercase.index(letter)
     palette_index = index if upper else (index + LOWER_COLOR_OFFSET)
@@ -49,8 +63,7 @@ def letter_card_svg(letter: str, upper: bool) -> str:
 
     return f"""<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
   <rect x="8" y="8" width="184" height="184" rx="36" fill="{fill}" stroke="{stroke}" stroke-width="6"/>
-  <text x="100" y="104" font-family="{FONT_STACK}" font-size="130" font-weight="bold"
-        fill="{GLYPH_COLOR}" text-anchor="middle" dominant-baseline="central">{glyph}</text>
+  {glyph_svg(glyph, 100, 100, FONT_SIZE, GLYPH_COLOR)}
 </svg>"""
 
 

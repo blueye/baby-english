@@ -7,7 +7,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface MultipleChoiceProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) => {
@@ -59,7 +59,7 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
             setFeedback('correct')
             // Show feedback animation then complete
             setTimeout(() => {
-                onComplete(true, newAttempts)
+                onComplete(newAttempts - 1)
             }, 1500)
         } else {
             setFeedback('incorrect')
@@ -72,7 +72,7 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
             // Auto-pass after 4 errors (from requirements.md)
             if (newAttempts >= 4) {
                 setTimeout(() => {
-                    onComplete(false, newAttempts)
+                    onComplete(newAttempts)
                 }, 1500)
             } else {
                 // Reset for retry

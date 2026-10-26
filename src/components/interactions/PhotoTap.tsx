@@ -7,7 +7,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface PhotoTapProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 /**
@@ -55,7 +55,7 @@ const PhotoTap: React.FC<PhotoTapProps> = ({ stage, onComplete }) => {
 
     const handleNext = () => {
         stop()
-        onComplete(true, 1)
+        onComplete(0)
     }
 
     return (

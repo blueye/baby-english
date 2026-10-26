@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import HomePage from '@/pages/HomePage'
 import LearningMapPage from '@/pages/LearningMapPage'
+import PhonicsMapPage from '@/pages/PhonicsMapPage'
 import LessonPage from '@/pages/LessonPage'
 import ThemePage from '@/pages/ThemePage'
 import RewardPage from '@/pages/RewardPage'
@@ -17,6 +18,7 @@ const AppRoutes = () => {
         <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/map" element={<LearningMapPage />} />
+            <Route path="/phonics" element={<PhonicsMapPage />} />
             <Route path="/theme/:themeId" element={<ThemePage />} />
             <Route path="/lesson/:lessonId" element={<LessonRoute />} />
             <Route path="/rewards" element={<RewardPage />} />

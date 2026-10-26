@@ -7,7 +7,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface AnimalIdentificationProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 /**
@@ -65,7 +65,7 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
             setFeedback('correct')
             // Show feedback animation then complete
             setTimeout(() => {
-                onComplete(true, newAttempts)
+                onComplete(newAttempts - 1)
             }, 1500)
         } else {
             setFeedback('incorrect')
@@ -78,7 +78,7 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
             // Auto-pass after 4 errors (from requirements.md §7.1)
             if (newAttempts >= 4) {
                 setTimeout(() => {
-                    onComplete(true, newAttempts) // Pass with 1 star
+                    onComplete(newAttempts)
                 }, 1500)
                 return
             }

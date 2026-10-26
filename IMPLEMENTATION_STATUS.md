@@ -30,8 +30,9 @@
 ### 阶段四：页面实现 (已完成 100%)
 - [x] 首页 (HomePage) - 用户信息展示和导航
 - [x] 学习地图页 (LearningMapPage) - S1主题展示，支持多主题
+- [x] 自然拼读地图页 (PhonicsMapPage, `/phonics`) - 按阶段列出 14 个拼读单元，未实现的显示即将推出，首页单独入口；上方是给家长的学习记录（字母音、合音、拆音、拼词四项的独立正确率、提示次数、隔天保持和复习建议）
 - [x] 课程列表页 (ThemePage) - 点主题后自选课程，标出下一课和已得星星
-- [x] 课程页面 (LessonPage) - 支持13种交互类型，完成后可直接进入同主题下一课
+- [x] 课程页面 (LessonPage) - 支持15种交互类型，完成后可直接进入同主题下一课；星级按每关错误次数计算（`src/utils/scoring.ts`），重玩保留最好成绩
 - [x] 奖励屋页面 (RewardPage) - 显示勋章和贴纸
 - [x] 复习岛页面 (ReviewPage) - 占位页面
 
@@ -52,6 +53,7 @@
 - [x] S1-Seasons 5课数据 (课本 It's Fun 单元: spring, flowers, summer, stream, fish, fall, leaves, winter, snow, crying；Unit 4 句型 It's winter. It's snowing. / I like colorful snow. / Oh, my! I am crying.；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
 - [x] S1-Bingo 6课数据 (课堂儿歌 Bingo，唱到被换掉的字母改做动作: clap, jump, pat your head, pat your legs, pat your tummy；句型 Clap your hands. / Jump up and down. / Pat your head. / Pat your legs. / Pat your tummy.；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 跟着做)
 - [x] S1-Marriage 5课数据 (课本 Marry Me 单元 Unit 1-4 复习: love, marry, teddy bear, shout, voice, throw, talk, milk, ring, veil；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
+- [x] 自然拼读第 1 单元 7课数据 (s a t p i n，课程设计见 `docs/phonics-curriculum.md`；每课按复习、新内容、认词、合音（跟我练/自己试）、拆音或拼词循环：认识 s a t p / 认识 i n / a 还是 i / 拼一拼 / 自己拼 / 故事 Nat and Pip / 单元小测)
 - [x] 勋章系统数据配置 (14个勋章)
 - [x] 贴纸系统数据配置 (21+贴纸)
 - [x] 自动勋章解锁机制
@@ -81,8 +83,8 @@
 - **组件数量**: 17 个
 - **页面数量**: 6 个
 - **状态Store**: 2 个
-- **课程数据**: **96 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 6 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5)
-- **交互类型**: **13 种** (全部完成)
+- **课程数据**: **103 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 6 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + Phonics 1 7)
+- **交互类型**: **15 种** (全部完成，新增拼读用的 blend、build-word)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)
   - Drag-Match (拖拽匹配)

@@ -7,8 +7,11 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface FlashCardsProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
+
+/** 宽屏每行几张卡；Tailwind 只认完整写出的类名，所以列出来 */
+const ROW_CLASS: Record<number, string> = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }
 
 /**
  * FlashCards Component（认一认）
@@ -86,7 +89,7 @@ const FlashCards: React.FC<FlashCardsProps> = ({ stage, onComplete }) => {
     const handleNext = () => {
         cancelPlayAll()
         stop()
-        onComplete(true, 1)
+        onComplete(0)
     }
 
     const toggleHideWords = () => {
@@ -118,7 +121,7 @@ const FlashCards: React.FC<FlashCardsProps> = ({ stage, onComplete }) => {
             </div>
 
             {/* Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 w-full max-w-6xl">
+            <div className={`grid grid-cols-2 ${ROW_CLASS[stage.rowOf ?? 5] ?? ROW_CLASS[5]} gap-4 w-full max-w-6xl`}>
                 {options.map((option) => {
                     const isHeard = heard.includes(option.id)
                     const isActive = activeId === option.id

@@ -143,21 +143,9 @@ interface LessonConfig {
 
 完整类型定义见 `src/types/index.ts`
 
-### 5. 星星评分算法
+### 5. 星星与金币
 
-```typescript
-function calculateStars(errors: number, voiceCompleted: boolean) {
-  if (errors <= 2 && voiceCompleted) return 3
-  if (errors <= 5) return 2
-  return 1  // 完成即给1星
-}
-```
-
-### 6. 金币计算
-
-```typescript
-coins = correctCount * 10 + voiceSuccessCount * 10
-```
+见 `src/utils/scoring.ts`：答题关按错误次数打分（一次就对 1 分，错一次 0.5 分，错两次及以上 0 分；翻牌配对每对允许翻错 1.5 次），整课平均分 ≥ 0.9 得 3 星，≥ 0.6 得 2 星，否则 1 星。故事、点读卡等不计分，整课都不计分时完成即 3 星。金币为每关 10 × 得分。重玩保留最好星级，总星数只加超出部分。
 
 ## 开发流程
 
@@ -171,7 +159,7 @@ coins = correctCount * 10 + voiceSuccessCount * 10
 ### 添加新交互类型
 
 1. 在 `src/components/interactions/` 创建组件
-2. 实现 `onComplete(correct, attempts)` 回调
+2. 实现 `onComplete(mistakes)` 回调，传入这一关答错的次数
 3. 遵循容错机制和反馈规范
 4. 在 `LessonPage.tsx` 中注册组件
 
@@ -185,10 +173,8 @@ updateProgress({
   completed: true,
   stars: 3,
   coins: 30,
-  attempts: 5,
   errors: 1,
-  voiceCompleted: true,
-  completedAt: new Date()
+  completedAt: new Date().toISOString()
 })
 ```
 

@@ -1,5 +1,4 @@
 <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
   <rect x="8" y="8" width="184" height="184" rx="36" fill="#FFF3A3" stroke="#DFC94F" stroke-width="6"/>
-  <text x="100" y="104" font-family="'Comic Sans MS','Chalkboard SE','Century Gothic','Trebuchet MS',sans-serif" font-size="130" font-weight="bold"
-        fill="#333F50" text-anchor="middle" dominant-baseline="central">B</text>
+  <path transform="translate(55.7 146.3) scale(0.0635)" d="M450 -1248V-875H605Q747 -875 822 -929Q897 -983 897 -1077Q897 -1166 834 -1210Q771 -1253 631 -1253Q579 -1253 528 -1252Q478 -1250 450 -1248ZM165 -455V-1000Q165 -1147 163 -1274Q161 -1400 150 -1460Q224 -1465 347 -1468Q470 -1470 615 -1470Q776 -1470 902 -1436Q1027 -1402 1098 -1323Q1170 -1244 1170 -1110Q1170 -988 1102 -913Q1033 -838 935 -800Q1010 -780 1081 -740Q1152 -699 1198 -625Q1245 -551 1245 -430Q1245 -306 1180 -206Q1115 -106 979 -48Q843 10 631 10Q516 10 416 8Q315 6 245 4Q175 1 150 0Q161 -60 163 -184Q165 -307 165 -455ZM450 -658V-220Q475 -219 526 -217Q577 -215 652 -215Q739 -215 812 -236Q885 -257 928 -308Q972 -360 972 -450Q972 -553 886 -606Q801 -658 643 -658Z" fill="#333F50"/>
 </svg>

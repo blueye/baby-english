@@ -394,6 +394,15 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // Phonics stickers
+  'sticker-phonics-ant': {
+    id: 'sticker-phonics-ant',
+    name: '小蚂蚁 Nat',
+    image: '/images/phonics/word-ant.svg',
+    theme: 'Phonics1',
+    rarity: 'common',
+  },
+
   // Special stickers
   'sticker-perfect-score': {
     id: 'sticker-perfect-score',

@@ -3,8 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useGameStore } from '@/stores/gameStore'
 import { useUserStore } from '@/stores/userStore'
-import { useTranslation, getLocalizedText } from '@/stores/languageStore'
-import { LessonConfig, StageResult } from '@/types'
+import { useTranslation, getLocalizedText, TranslationKey } from '@/stores/languageStore'
+import { LessonConfig } from '@/types'
 import ListenTap from '@/components/interactions/ListenTap'
 import MultipleChoice from '@/components/interactions/MultipleChoice'
 import DragMatch from '@/components/interactions/DragMatch'
@@ -18,22 +18,26 @@ import CountTap from '@/components/interactions/CountTap'
 import FindAll from '@/components/interactions/FindAll'
 import PaintIt from '@/components/interactions/PaintIt'
 import TapSpot from '@/components/interactions/TapSpot'
+import BlendWord from '@/components/interactions/BlendWord'
+import BuildWord from '@/components/interactions/BuildWord'
 import Button from '@/components/ui/Button'
 import ProgressBar from '@/components/ui/ProgressBar'
 import Modal from '@/components/ui/Modal'
 import { getLessonById, getLessonsByTheme } from '@/data/lessons'
+import { LessonScore, scoreStage } from '@/utils/scoring'
+import { practiceRecord } from '@/utils/practice'
 
 const LessonPage: React.FC = () => {
     const { lessonId } = useParams<{ lessonId: string }>()
     const navigate = useNavigate()
     const [lesson, setLesson] = useState<LessonConfig | null>(null)
     const [showCompleteModal, setShowCompleteModal] = useState(false)
-    const [finalResults, setFinalResults] = useState<{ stars: number; coins: number } | null>(null)
+    const [finalResults, setFinalResults] = useState<LessonScore | null>(null)
     const isProcessingCompletionRef = useRef(false)
     const { t, language } = useTranslation()
 
-    const { gameState, startLesson, nextStage, recordStageResult, addError, endLesson, resetGame } = useGameStore()
-    const { updateProgress, addSticker, checkAndAwardBadges } = useUserStore()
+    const { gameState, startLesson, nextStage, recordStageResult, endLesson, resetGame } = useGameStore()
+    const { updateProgress, recordPractice, addSticker, checkAndAwardBadges } = useUserStore()
 
     // Load lesson data
     useEffect(() => {
@@ -60,7 +64,7 @@ const LessonPage: React.FC = () => {
         }
     }, [lessonId])
 
-    const handleStageComplete = (correct: boolean, attempts: number) => {
+    const handleStageComplete = (mistakes: number, hints = 0) => {
         if (!gameState || !lesson) return
 
         // Prevent duplicate calls
@@ -85,26 +89,16 @@ const LessonPage: React.FC = () => {
             stageId: currentStage.id,
             currentIndex: currentStageIndex,
             totalStages: lesson.stages.length,
-            correct,
-            attempts
+            mistakes,
+            hints
         })
 
-        // Record result
-        const stageResult: StageResult = {
+        recordStageResult({
             stageId: currentStage.id,
-            correct,
-            attempts,
-            timeSpent: 0, // TODO: Track actual time
-        }
-
-        recordStageResult(stageResult)
-
-        // Add errors if incorrect
-        if (!correct) {
-            for (let i = 0; i < attempts - 1; i++) {
-                addError()
-            }
-        }
+            mistakes,
+            hints,
+            score: scoreStage(currentStage, mistakes, hints),
+        })
 
         // Check if lesson is complete
         if (currentStageIndex >= lesson.stages.length - 1) {
@@ -119,11 +113,13 @@ const LessonPage: React.FC = () => {
                 completed: true,
                 stars: results.stars,
                 coins: results.coins,
-                attempts: gameState.stageResults.length,
-                errors: gameState.totalErrors,
-                voiceCompleted: false,
+                errors: results.mistakes,
                 completedAt: new Date().toISOString(),
             })
+
+            // 这一关的结果刚写进 store，组件里的 gameState 还是旧的，所以直接从 store 读
+            const record = practiceRecord(lesson.id, lesson.stages, useGameStore.getState().gameState?.stageResults ?? [])
+            if (record) recordPractice(record)
 
             // Add stickers from lesson rewards
             if (lesson.reward.stickers) {
@@ -323,6 +319,22 @@ const LessonPage: React.FC = () => {
                             onComplete={handleStageComplete}
                         />
                     )}
+
+                    {currentStage.type === 'blend' && (
+                        <BlendWord
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'build-word' && (
+                        <BuildWord
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
                 </div>
             </div>
 
@@ -343,7 +355,9 @@ const LessonPage: React.FC = () => {
                         🎉
                     </motion.div>
 
-                    <h2 className="text-5xl font-bold mb-6">{t('awesome')}</h2>
+                    {finalResults && (
+                        <h2 className="text-5xl font-bold mb-6">{t(`result.${finalResults.stars}` as TranslationKey)}</h2>
+                    )}
 
                     {finalResults && (
                         <div className="space-y-6 mb-8">
@@ -364,6 +378,22 @@ const LessonPage: React.FC = () => {
                                     </motion.div>
                                 ))}
                             </div>
+
+                            {finalResults.scored > 0 && (
+                                <motion.div
+                                    className="text-2xl text-gray-600"
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ delay: 0.9 }}
+                                >
+                                    {t('perfectRounds')} {finalResults.perfect} / {finalResults.scored}
+                                    {finalResults.stars < 3 && (
+                                        <div className="mt-2 text-xl font-bold text-secondary-dark">
+                                            {t(`result.hint.${finalResults.stars}` as TranslationKey)}
+                                        </div>
+                                    )}
+                                </motion.div>
+                            )}
 
                             {/* Coins */}
                             <motion.div

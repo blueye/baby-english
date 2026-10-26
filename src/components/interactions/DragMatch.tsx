@@ -7,7 +7,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface DragMatchProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 interface DropZone {
@@ -227,7 +227,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
                     console.log('[DragMatch] All items matched! Calling onComplete...')
                     isCompletedRef.current = true
                     setTimeout(() => {
-                        onComplete(true, newAttempts)
+                        onComplete(newAttempts - dropZones.length)
                     }, 1000)
                 }
 
@@ -250,7 +250,7 @@ const DragMatch: React.FC<DragMatchProps> = ({ stage, onComplete }) => {
             // Auto-pass after too many errors
             if (newAttempts >= 8) {
                 setTimeout(() => {
-                    onComplete(false, newAttempts)
+                    onComplete(newAttempts - completedCount)
                 }, 1500)
             }
         }

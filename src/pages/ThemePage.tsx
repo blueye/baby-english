@@ -5,7 +5,7 @@ import Button from '@/components/ui/Button'
 import LanguageSwitch from '@/components/ui/LanguageSwitch'
 import { useUserStore } from '@/stores/userStore'
 import { useTranslation, getLocalizedText } from '@/stores/languageStore'
-import { getThemeById } from '@/data/themes'
+import { getThemeById, mapPathOf } from '@/data/themes'
 import { getLessonsByTheme } from '@/data/lessons'
 
 /**
@@ -32,8 +32,8 @@ const ThemePage: React.FC = () => {
             <div className="max-w-4xl mx-auto">
                 {/* Header */}
                 <div className="flex items-center justify-between gap-4 mb-8">
-                    <Button onClick={() => navigate('/map')} variant="outline" size="medium">
-                        {t('backToMap')}
+                    <Button onClick={() => navigate(mapPathOf(themeId))} variant="outline" size="medium">
+                        {mapPathOf(themeId) === '/phonics' ? t('backToPhonics') : t('backToMap')}
                     </Button>
                     <h1 className="text-4xl font-bold flex items-center gap-3">
                         <span>{theme.icon}</span>

@@ -8,7 +8,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface CountTapProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 /**
@@ -68,7 +68,7 @@ const CountTap: React.FC<CountTapProps> = ({ stage, onComplete }) => {
 
     const handleNext = () => {
         stop()
-        onComplete(true, 1)
+        onComplete(0)
     }
 
     const handleAgain = () => {

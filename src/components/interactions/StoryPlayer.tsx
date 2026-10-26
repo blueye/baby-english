@@ -8,7 +8,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface StoryPlayerProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 /** 每幕至少停留的时长，给动画留出演完的时间 */
@@ -85,7 +85,7 @@ const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
     const handleNext = () => {
         runRef.current++
         stop()
-        onComplete(true, 1)
+        onComplete(0)
     }
 
     if (!scene) return null

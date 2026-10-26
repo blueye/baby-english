@@ -25,6 +25,8 @@ export default {
       },
       fontFamily: {
         sans: ['Nunito', 'Arial', 'sans-serif'],
+        // 拼读里的字母：和图片里的字母卡同一套字形（单层的 a 和 g、带弯钩的 t），见 tools/generate_letter_glyphs.py
+        letters: ['"Andika Letters"', 'Nunito', 'Arial', 'sans-serif'],
       },
       borderRadius: {
         'xl': '12px',

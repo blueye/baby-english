@@ -18,6 +18,7 @@ export type ThemeType =
   | 'Seasons'
   | 'Bingo'
   | 'Marriage'
+  | 'Phonics1'
   | 'Vehicles'
 
 export type StageType = 
@@ -34,6 +35,8 @@ export type StageType =
   | 'find-all' // 找一找: tap every card that matches among look-alikes
   | 'paint' // 涂一涂: pick the right paint pot and the picture gets colored
   | 'tap-spot' // 点一点: tap the named spot on a big picture
+  | 'blend' // 拼一拼: tap each letter to hear its sound, blend them into the word, then pick its picture
+  | 'build-word' // 拼写: hear a word and fill its letter boxes from letter tiles
 
 // Bilingual text support
 export interface BilingualText {
@@ -74,6 +77,15 @@ export interface Hint {
   content?: string
 }
 
+/** The phonics skills tracked separately in the practice record */
+export type PhonicsSkill = 'sounds' | 'blending' | 'segmenting' | 'spelling'
+
+/** A letter or letter group that makes one sound, as used by the phonics stages */
+export interface Grapheme {
+  text: string
+  audioUrl: string // The pure sound, e.g. /s/ not "ess"
+}
+
 export interface StoryScene {
   id: string // Scene animation id, registered in src/components/story
   word: string // Target word of this scene
@@ -97,6 +109,15 @@ export interface LessonStage {
   scenes?: StoryScene[] // For story stages
   finale?: { text: BilingualText; audioUrl: string } // Closing line of photo-tap, count-tap and paint
   revealImage?: string // For paint: the colored picture shown after the right pot is picked
+  rowOf?: number // For flash-cards: cards per row on wide screens (3, 4 or 5, default 5), e.g. a letter and its three keywords
+  labels?: 'hide' | 'quiet' // For listen-tap, find-all and memory-match: 'hide' drops the words under the pictures when they would give the answer away; 'quiet' shows them small and gray for the grown-up (find-all adds a button to hide them)
+  graphemes?: Grapheme[] // For blend and build-word: the sounds of the word in order
+  wordAudio?: string // For blend: the word read slowly then normally; for build-word: sounded out then read
+  blanks?: number[] // For build-word: grapheme indexes to fill, the others are shown; defaults to all
+  tiles?: Grapheme[] // For build-word: extra letter tiles besides the ones that fill the blanks
+  mode?: 'guided' | 'independent' // For blend and build-word: guided models each step, independent lets the child try first (hints are recorded)
+  skill?: PhonicsSkill // For phonics stages: which skill the practice record counts this stage under
+  unseen?: boolean // For phonics stages: the word was never modeled, used by the end-of-unit check
 }
 
 export interface LessonReward {
@@ -121,13 +142,10 @@ export interface LessonConfig {
 export interface UserProgress {
   lessonId: string
   completed: boolean
-  stars: number // 1-3
+  stars: number // 1-3, best result so far
   coins: number
-  attempts: number
-  errors: number
-  voiceCompleted: boolean
+  errors: number // Mistakes in the latest run
   completedAt?: string // Store as ISO string
-  bestScore?: number
 }
 
 export interface UserProfile {
@@ -140,6 +158,7 @@ export interface UserProfile {
   badges: string[]
   stickers: string[]
   lessons: Record<string, UserProgress> // lessonId -> progress
+  practice?: PracticeRecord[] // Phonics practice per finished lesson, oldest first
   consecutiveDays: number
   lastActiveDate?: string // Store as ISO string for persistence
 }
@@ -148,15 +167,28 @@ export interface GameState {
   currentLessonId: string | null
   currentStageIndex: number
   stageResults: StageResult[]
-  totalErrors: number
   startedAt: string // Store as ISO string
 }
 
 export interface StageResult {
   stageId: string
-  correct: boolean
-  attempts: number
-  timeSpent: number // in seconds
+  mistakes: number // Wrong taps or drops before the stage was done
+  hints: number // Help asked for before answering, such as hearing the whole word
+  score: number | null // 0-1, null for stages with no wrong answer (see utils/scoring.ts)
+}
+
+/** One skill's results within a finished lesson */
+export interface SkillTally {
+  items: number
+  independent: number // Right first time without any hint
+  hints: number
+}
+
+export interface PracticeRecord {
+  lessonId: string
+  date: string // Local date, YYYY-MM-DD
+  skills: Partial<Record<PhonicsSkill, SkillTally>>
+  unseen?: SkillTally // Words that were never modeled
 }
 
 export interface BadgeConfig {

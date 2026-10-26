@@ -7,7 +7,7 @@ import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
 interface TapSpotProps {
     stage: LessonStage
-    onComplete: (correct: boolean, attempts: number) => void
+    onComplete: (mistakes: number) => void
 }
 
 /**
@@ -36,11 +36,11 @@ const TapSpot: React.FC<TapSpotProps> = ({ stage, onComplete }) => {
         setDoneId(null)
     }, [stage.id])
 
-    const finish = (option: LessonOption, correct: boolean, tries: number) => {
+    const finish = (option: LessonOption, mistakes: number) => {
         setDoneId(option.id)
         const audio = option.audioUrl ?? stage.feedback.correct.audioUrl
         if (audio) play(audio)
-        window.setTimeout(() => onComplete(correct, tries), 1600)
+        window.setTimeout(() => onComplete(mistakes), 1600)
     }
 
     const handleTap = (option: LessonOption) => {
@@ -48,14 +48,14 @@ const TapSpot: React.FC<TapSpotProps> = ({ stage, onComplete }) => {
         const tries = attempts + 1
         setAttempts(tries)
         if (option.correct) {
-            finish(option, tries === 1, tries)
+            finish(option, tries - 1)
             return
         }
         setWrongId(option.id)
         window.setTimeout(() => setWrongId((id) => (id === option.id ? null : id)), 600)
         if (tries >= 4) {
             const answer = options.find((o) => o.correct)
-            if (answer) finish(answer, false, tries)
+            if (answer) finish(answer, tries)
         }
     }
 

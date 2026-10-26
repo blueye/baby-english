@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 只含字母的 Andika Bold 子集，放在本地，不依赖外网字体服务；许可证见 public/fonts/Andika-OFL.txt */
+@font-face {
+    font-family: 'Andika Letters';
+    src: url('/fonts/andika-bold-letters.ttf') format('truetype');
+    font-weight: 400 900;
+    font-display: swap;
+}
+
 :root {
     font-family: 'Nunito', Arial, sans-serif;
     line-height: 1.5;

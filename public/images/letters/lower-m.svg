@@ -1,5 +1,4 @@
 <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
   <rect x="8" y="8" width="184" height="184" rx="36" fill="#C6E8B0" stroke="#88C169" stroke-width="6"/>
-  <text x="100" y="104" font-family="'Comic Sans MS','Chalkboard SE','Century Gothic','Trebuchet MS',sans-serif" font-size="130" font-weight="bold"
-        fill="#333F50" text-anchor="middle" dominant-baseline="central">m</text>
+  <path transform="translate(45.1 133.0) scale(0.0635)" d="M1030 -660V0H750V-570Q750 -665 740 -713Q729 -761 704 -778Q679 -795 635 -795Q579 -795 526 -752Q474 -708 445 -640V0H165V-615Q165 -762 148 -865Q131 -968 115 -1020H375Q392 -991 404 -950Q415 -909 422 -875Q514 -975 594 -1008Q673 -1040 760 -1040Q858 -1040 920 -989Q981 -938 1006 -872Q1100 -973 1183 -1006Q1266 -1040 1345 -1040Q1497 -1040 1556 -942Q1615 -845 1615 -660V0H1335V-550Q1335 -651 1325 -704Q1315 -756 1290 -776Q1265 -795 1220 -795Q1165 -795 1114 -758Q1062 -722 1030 -660Z" fill="#333F50"/>
 </svg>
