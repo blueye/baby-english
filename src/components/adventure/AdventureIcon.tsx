@@ -1,4 +1,4 @@
-export type AdventureIconName = 'sound' | 'leaf' | 'listen' | 'story' | 'choose' | 'move' | 'talk' | 'home' | 'help' | 'language' | 'sort' | 'order' | 'paint' | 'search' | 'missing' | 'weather' | 'dress' | 'day'
+export type AdventureIconName = 'sound' | 'leaf' | 'listen' | 'story' | 'choose' | 'move' | 'talk' | 'home' | 'help' | 'language' | 'sort' | 'order' | 'paint' | 'search' | 'missing' | 'weather' | 'dress' | 'day' | 'serve' | 'kitchen'
 
 export default function AdventureIcon({ name, size = 23 }: { name: AdventureIconName; size?: number }) {
   return (
@@ -21,6 +21,8 @@ export default function AdventureIcon({ name, size = 23 }: { name: AdventureIcon
       {name === 'weather' && <><circle cx="8" cy="8" r="4" /><path d="M8 1v1M1 8h1m1-5 1 1m9-1-1 1M10 18h9a4 4 0 0 0 0-8 6 6 0 0 0-10 4 2 2 0 0 0 1 4Zm2 3v1m5-1v1" /></>}
       {name === 'dress' && <><path d="m8 3-5 4 3 5 2-2v11h8V10l2 2 3-5-5-4a4 4 0 0 1-8 0Z" /><path d="M12 8v13m3-6h.01M9 15h.01" /></>}
       {name === 'day' && <><circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 2M12 1v1m0 20v1M1 12h1m20 0h1" /></>}
+      {name === 'serve' && <><ellipse cx="12" cy="13" rx="6" ry="5" /><path d="M2 2v5q0 4 3 4V2M3.5 11v11M22 2v9h-3V6q0-4 3-4Zm0 9v11" /></>}
+      {name === 'kitchen' && <><path d="M6 16V9a4 4 0 0 1 1-8 6 6 0 0 1 10 0 4 4 0 0 1 1 8v7ZM6 20h12M9 9v4m6-4v4" /></>}
     </svg>
   )
 }

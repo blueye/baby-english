@@ -1066,5 +1066,137 @@
   "r-home-day": {
     "en": "Make a little plan with pictures. Take turns being the storyteller.",
     "zh": "用图片编个小安排，轮流当讲故事的人。"
+  },
+  "k-bread": {
+    "en": "bread",
+    "zh": "面包"
+  },
+  "k-milk": {
+    "en": "milk",
+    "zh": "牛奶"
+  },
+  "k-egg": {
+    "en": "egg",
+    "zh": "鸡蛋"
+  },
+  "k-water": {
+    "en": "water",
+    "zh": "水"
+  },
+  "k-bread-please": {
+    "en": "Some bread, please.",
+    "zh": "请给我一些面包。"
+  },
+  "k-milk-please": {
+    "en": "Some milk, please.",
+    "zh": "请给我一些牛奶。"
+  },
+  "k-egg-please": {
+    "en": "An egg, please.",
+    "zh": "请给我一个鸡蛋。"
+  },
+  "k-water-please": {
+    "en": "Some water, please.",
+    "zh": "请给我一些水。"
+  },
+  "k-open": {
+    "en": "Good morning! Welcome to Little Bear's kitchen. Let's make a pretend breakfast!",
+    "zh": "早上好！欢迎来到小熊厨房，我们来准备一份假装的早餐吧！"
+  },
+  "k-first-story": {
+    "en": "Little Bear has bread and milk. Can you help put breakfast on the tray?",
+    "zh": "小熊准备了面包和牛奶，你能帮忙把早餐放上餐盘吗？"
+  },
+  "k-meet-two": {
+    "en": "Bread and milk. Tap the pictures and listen.",
+    "zh": "面包和牛奶。点图片听一听。"
+  },
+  "k-bread-milk-order": {
+    "en": "One slice of bread and one glass of milk, please.",
+    "zh": "请给我一片面包和一杯牛奶。"
+  },
+  "k-first-choice": {
+    "en": "What would you like first? Bread or milk? You choose!",
+    "zh": "你想先要哪一样？面包还是牛奶？你来选！"
+  },
+  "k-tell-first": {
+    "en": "Tell Little Bear what you would like. Point, say a word, or ask for it.",
+    "zh": "告诉小熊你想要什么。指一指，说一个词，或试着要一样。"
+  },
+  "k-breakfast-rhyme": {
+    "en": "Bread, bread, on my plate. Milk, milk, breakfast's great!",
+    "zh": "面包面包放餐盘，牛奶牛奶早餐香！"
+  },
+  "k-home-breakfast": {
+    "en": "Make a little breakfast for a toy. Take turns asking and sharing.",
+    "zh": "给玩具朋友准备一份小早餐，轮流点餐和分享。"
+  },
+  "k-egg-water-story": {
+    "en": "Today Little Bear brings an egg and some water. More breakfast choices for our friends!",
+    "zh": "今天小熊带来了鸡蛋和水，朋友们又有新选择啦！"
+  },
+  "k-meet-more": {
+    "en": "An egg. Water. Two new things for our kitchen!",
+    "zh": "鸡蛋，水。厨房里来了两个新伙伴！"
+  },
+  "k-egg-water-order": {
+    "en": "One egg and one glass of water, please.",
+    "zh": "请给我一个鸡蛋和一杯水。"
+  },
+  "k-free-meal": {
+    "en": "Now make your own pretend order. Choose what you like, one of each.",
+    "zh": "现在自由点一份想象中的餐点，喜欢什么就选什么，每种选一份。"
+  },
+  "k-tell-meal": {
+    "en": "What would you like? Show us one thing, or tell Little Bear your order.",
+    "zh": "你想要什么？指一样给我们看，或告诉小熊你的点单。"
+  },
+  "k-home-choice": {
+    "en": "Choose a pretend snack with your grown-up. Ask for something you like.",
+    "zh": "和家人选一份假装的小点心，说说自己想要什么。"
+  },
+  "k-mixup-story": {
+    "en": "Puppy asks for two slices of bread and one egg. Oops! Little Bear puts milk on the tray instead.",
+    "zh": "小狗要两片面包和一个鸡蛋。哎呀，小熊却放上了牛奶。"
+  },
+  "k-big-order": {
+    "en": "Two slices of bread and one egg, please. Check the tray and fix my order.",
+    "zh": "请给我两片面包和一个鸡蛋。看看餐盘，帮我改改点单。"
+  },
+  "k-meet-all": {
+    "en": "Bread, milk, egg, water. Our kitchen friends are back!",
+    "zh": "面包、牛奶、鸡蛋、水。厨房小伙伴又见面啦！"
+  },
+  "k-sort": {
+    "en": "Put bread and eggs with the food. Put milk and water with the drinks.",
+    "zh": "面包和鸡蛋放到食物一组，牛奶和水放到饮品一组。"
+  },
+  "k-food-group": {
+    "en": "Food. Bread and eggs go here.",
+    "zh": "食物。面包和鸡蛋放在这里。"
+  },
+  "k-drinks-group": {
+    "en": "Drinks. Milk and water go here.",
+    "zh": "饮品。牛奶和水放在这里。"
+  },
+  "k-home-order": {
+    "en": "Play a little breakfast shop. Listen to the order, then check it together.",
+    "zh": "玩一个小小早餐店，听听点单，再一起核对。"
+  },
+  "k-cafe-story": {
+    "en": "Our little breakfast cafe is open! Puppy and Cat come to visit. Let's take their orders.",
+    "zh": "我们的小小早餐店开门啦！小狗和小猫来做客，我们来听听它们的点单。"
+  },
+  "k-puppy-order": {
+    "en": "Puppy says, one slice of bread and one glass of water, please.",
+    "zh": "小狗说，请给我一片面包和一杯水。"
+  },
+  "k-cat-order": {
+    "en": "Cat says, one egg and one glass of milk, please.",
+    "zh": "小猫说，请给我一个鸡蛋和一杯牛奶。"
+  },
+  "k-home-cafe": {
+    "en": "Open your own pretend cafe. Take turns being the customer and the chef!",
+    "zh": "开一家自己的想象早餐店，轮流当客人和小厨师！"
   }
 }

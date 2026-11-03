@@ -7,6 +7,7 @@
 | 水果野餐地 | 入门 | 3 / 25 | 认识水果、表达喜好 → 轮流分享 → 数量清单与修正装错的篮子 |
 | 颜色工坊 | 入门 | 3 / 24 | 红黄两色 → 加入蓝绿、颜色与物品组合 → 数量清单与自由装饰花园 |
 | 天气观察站 | 入门 | 3 / 25 | 晴天和雨天 → 加入风和雪、讲回两天故事 → 准备雨天故事篮与自己的天气安排 |
+| 小熊厨房 | 进阶 | 4 / 34 | 面包和牛奶 → 加入鸡蛋和水、自由点餐 → 数量配餐与纠错 → 招待两位客人的早餐店 |
 | 玩具整理屋 | 进阶 | 4 / 34 | 认识物品、找一样 → 装出门小包、记住三件 → 找两样、记住四件、修正配货 → 分类开店 |
 | 小动物伙伴园 | 进阶 | 4 / 34 | 狗猫两位朋友 → 加入鸟鱼与故事地点配对 → 叫声配对、捉迷藏 → 综合任务与野餐故事排序 |
 | 身体游戏园 | 进阶 | 4 / 34 | 身体部位与单个动作 → 身体和动作分类 → 两步口令 → 三步口令与自己编动作串 |
@@ -14,7 +15,7 @@
 | 小熊的一天 | 挑战 | 4 / 32 | 洗手和吃东西 → 刷牙和睡觉 → 三步睡前故事 → 四步故事与自己编三步小计划 |
 | 朋友小树屋 | 挑战 | 5 / 44 | 问候与礼貌用语 → 小故事排序 → 分类配货的树屋商店 → 解决小意外 → 综合运用前面内容办野餐会 |
 
-共九个主题、33 节、278 个活动环节。本次新增三个主题、10 节、83 个活动。地图按「先认识、会组合、小挑战」展示三个阶段，可筛选阶段或查看全部主题；每节课另标「初遇、组合、挑战」。较难主题保留简单热身，再逐步增加组合任务。所有主题仍可直接选择，难度标签不代表年龄测评或语言能力认证。原有 23 节课程的 ID 和完成记录保持兼容。
+共十个主题、37 节、312 个活动环节。本次新增小熊厨房四节、34 个活动。地图按「先认识、会组合、小挑战」展示三个阶段，可筛选阶段或查看全部主题；每节课另标「初遇、组合、挑战」。较难主题保留简单热身，再逐步增加组合任务。所有主题仍可直接选择，难度标签不代表年龄测评或语言能力认证。原有 33 节课程的 ID 和完成记录保持兼容。
 
 ## 活动安排
 
@@ -39,6 +40,7 @@
 - 谁藏起来了：孩子自行决定观察多久，点按钮后藏起一张图，再从图片中选择缺失的一张。可重看全部或请求帮助，帮助记录保留；此任务记录视觉记忆与动手理解，不视作英语听懂证据。动物叫声配对也归入动手理解。
 - 小熊穿戴：点选帽子、外套、靴子和雨伞，小熊立即呈现相应穿戴，再点一次可以取下；靴子图片表示一双。请求任务按明确清单检查，多穿、少带、拿错都可以修改，重新搭配不会清除本次错误或帮助。自由穿搭允许任意非空组合，只记录参与；后续表达沿用实际衣物图片与单词示范，不切回固定穿搭。
 - 生活小计划：先认识两个生活动作，再复现另外两个；排出刚听过的三步或四步故事后，可以自由编三个动作，允许重复。后续动作和表达沿用实际编排，短复习没有已选图片时改为尝试一个熟悉动作。排对图片、真实执行动作和口头表达分别记录。
+- 厨房配餐：按角色的明确点单，把食物放上餐盘，可以逐份取回。每张面包图是一片，每张饮品图是一杯；数量、种类必须全部匹配，多放、漏放和拿错都需要修改，重新配餐保留错误与帮助记录。自由点餐每种可选一份，任意非空组合都欢迎，只记录参与；后续表达图片和示范请求沿用实际餐盘。点餐并不要求孩子实际吃下食物，亲子活动用玩具或图片即可。
 
 天气选择是想象游戏，真实天气在亲子活动中另行观察；衣物清单来自角色的明确请求，不把某套穿搭当作一种天气的唯一答案。生活排序检查的是当前故事，不规定每个家庭的日程。每个新主题先介绍两个词，下一课再加两个，后续组合熟悉内容；天气动作和生活动作节奏练习允许只用动作参与。
 
@@ -52,8 +54,8 @@
 
 ## 内容维护
 
-- 课程与主题：`src/data/adventures.ts`、`src/data/adventureExtensions.ts`、`src/data/adventureColors.ts`、`src/data/adventureToys.ts`、`src/data/adventurePets.ts`、`src/data/adventureWeather.ts`、`src/data/adventureClothes.ts`、`src/data/adventureRoutines.ts`；共用词汇和活动构造：`src/data/adventureContent.ts`、`src/data/adventureGames.ts`、`src/data/adventureNewContent.ts`、`src/data/adventureDailyContent.ts`；类型：`src/types/adventure.ts`。
+- 课程与主题：`src/data/adventures.ts`、`src/data/adventureExtensions.ts`、`src/data/adventureColors.ts`、`src/data/adventureToys.ts`、`src/data/adventurePets.ts`、`src/data/adventureWeather.ts`、`src/data/adventureClothes.ts`、`src/data/adventureRoutines.ts`、`src/data/adventureKitchen.ts`；共用词汇和活动构造：`src/data/adventureContent.ts`、`src/data/adventureGames.ts`、`src/data/adventureNewContent.ts`、`src/data/adventureDailyContent.ts`；类型：`src/types/adventure.ts`。
 - 新增英文语句：`src/data/adventureSpeech.json`，使用项目现有的 Emma 英语音色。运行 `python3 tools/generate_adventure_audio.py` 生成音频；脚本比较已有转写，文字变化时重新生成。
-- 图片、单词读音和部分句子复用已有水果、身体、社交、Bingo、颜色、物品和宠物资源；数量任务的单根香蕉、池塘及新增天气、衣物、生活动作 SVG 图位于 `public/images/adventure/`。场景由 `src/components/adventure/AdventureArt.tsx`、`AdventureNewArt.tsx`、`AdventureDailyArt.tsx` 绘制，动手活动在 `AdventureGames.tsx`、`AdventureNewGames.tsx`、`AdventureDress.tsx` 中实现。
-- 新语音与对应英文转写保存在 `public/audio/adventure/`，现有 267 段提示音，其中本次三个主题增加 86 段。音频文件完整性检查不能替代家长或教师试听。
+- 图片、单词读音和部分句子复用已有水果、身体、社交、Bingo、颜色、物品和宠物资源；数量任务的单根香蕉、池塘、天气、衣物、生活动作与厨房食物 SVG 图位于 `public/images/adventure/`。场景由 `src/components/adventure/AdventureArt.tsx`、`AdventureNewArt.tsx`、`AdventureDailyArt.tsx`、`AdventureKitchenArt.tsx` 绘制，动手活动在 `AdventureGames.tsx`、`AdventureNewGames.tsx`、`AdventureDress.tsx`、`AdventureServe.tsx` 中实现。
+- 新语音与对应英文转写保存在 `public/audio/adventure/`，现有 300 段提示音，其中小熊厨房增加 33 段。音频文件完整性检查不能替代家长或教师试听。
 - 运行 `npm run test:adventure` 检查内容资源、复习节奏与记录边界。

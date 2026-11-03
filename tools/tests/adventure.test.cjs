@@ -18,13 +18,13 @@ const themes = ADVENTURE_THEMES
 const lessons = themes.flatMap(theme => theme.lessons)
 const record = (day, mode = 'lesson', lessonId = 'picnic-1') => ({ themeId: 'picnic', lessonId, mode, completedAt: `${day}T12:00:00+08:00`, responses: [] })
 
-test('thirty-three stories retain all original places and add weather, clothes and everyday routines', () => {
-  assert.equal(themes.length, 9)
-  assert.deepEqual(Object.fromEntries(themes.map(theme => [theme.id, theme.lessons.length])), { picnic: 3, colors: 3, weather: 3, toys: 4, pets: 4, move: 4, clothes: 3, routines: 4, friends: 5 })
-  assert.deepEqual(themes.map(theme => theme.difficulty), [1, 1, 1, 2, 2, 2, 2, 3, 3])
-  assert.equal(lessons.length, 33)
-  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 33)
-  for (const [id, count] of [['picnic', 3], ['colors', 3], ['toys', 4], ['pets', 4], ['move', 4], ['friends', 5]]) {
+test('thirty-seven stories retain all original places and add Little Bear’s kitchen', () => {
+  assert.equal(themes.length, 10)
+  assert.deepEqual(Object.fromEntries(themes.map(theme => [theme.id, theme.lessons.length])), { picnic: 3, colors: 3, weather: 3, kitchen: 4, toys: 4, pets: 4, move: 4, clothes: 3, routines: 4, friends: 5 })
+  assert.deepEqual(themes.map(theme => theme.difficulty), [1, 1, 1, 2, 2, 2, 2, 2, 3, 3])
+  assert.equal(lessons.length, 37)
+  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 37)
+  for (const [id, count] of [['picnic', 3], ['colors', 3], ['weather', 3], ['toys', 4], ['pets', 4], ['move', 4], ['clothes', 3], ['routines', 4], ['friends', 5]]) {
     assert.deepEqual(themes.find(theme => theme.id === id).lessons.map(lesson => lesson.id), Array.from({ length: count }, (_, i) => `${id}-${i + 1}`))
   }
   const sizes = ['picnic', 'move', 'friends'].map(id => themes.find(theme => theme.id === id).lessons.reduce((total, lesson) => total + lesson.steps.length, 0))
@@ -32,7 +32,7 @@ test('thirty-three stories retain all original places and add weather, clothes a
   for (const lesson of lessons) {
     assert.equal(new Set(lesson.steps.map(step => step.id)).size, lesson.steps.length)
     for (const kind of ['story', 'discover', 'listen', 'speak', 'transfer']) assert.ok(lesson.steps.some(step => step.kind === kind), `${lesson.id} lacks ${kind}`)
-    assert.ok(lesson.steps.some(step => step.kind === 'choose' || (step.kind === 'sequence' && step.mode === 'create') || (step.kind === 'paint' && !step.target) || (step.kind === 'dress' && !step.target)), `${lesson.id} lacks a free choice`)
+    assert.ok(lesson.steps.some(step => step.kind === 'choose' || (step.kind === 'sequence' && step.mode === 'create') || (step.kind === 'paint' && !step.target) || (step.kind === 'dress' && !step.target) || (step.kind === 'serve' && !step.requests)), `${lesson.id} lacks a free choice`)
     assert.equal(lesson.steps.at(-1).kind, 'transfer')
     assert.ok(lesson.steps.length <= 10)
     assert.ok([1, 2, 3].includes(lesson.difficulty))
@@ -42,13 +42,20 @@ test('thirty-three stories retain all original places and add weather, clothes a
       if (step.choiceFrom) assert.ok(lesson.steps.slice(0, lesson.steps.indexOf(step)).some(item => (item.kind === 'choose' || (item.kind === 'paint' && !item.target)) && item.id === step.choiceFrom))
       if (step.sequenceFrom) assert.ok(lesson.steps.some(item => item.kind === 'sequence' && item.mode === 'create' && item.id === step.sequenceFrom))
       if (step.outfitFrom) assert.ok(lesson.steps.slice(0, lesson.steps.indexOf(step)).some(item => item.kind === 'dress' && !item.target && item.id === step.outfitFrom))
+      if (step.mealFrom) assert.ok(lesson.steps.slice(0, lesson.steps.indexOf(step)).some(item => item.kind === 'serve' && !item.requests && item.id === step.mealFrom))
       if (step.kind === 'discover') assert.ok(step.words.length <= 4)
-      if (step.kind === 'pack') {
-        assert.ok(step.requests.length > 0)
+      if (step.kind === 'pack' || step.kind === 'serve') {
         assert.equal(new Set(step.options.map(word => word.id)).size, step.options.length)
-        assert.equal(new Set(step.requests.map(item => item.word.id)).size, step.requests.length)
-        assert.ok(step.requests.every(item => item.count > 0 && Number.isInteger(item.count) && step.options.some(word => word.id === item.word.id)))
+        if (step.requests) {
+          assert.ok(step.requests.length > 0)
+          assert.equal(new Set(step.requests.map(item => item.word.id)).size, step.requests.length)
+          assert.ok(step.requests.every(item => item.count > 0 && Number.isInteger(item.count) && step.options.some(word => word.id === item.word.id)))
+        }
         assert.ok((step.initial ?? []).every(id => step.options.some(word => word.id === id)))
+        if (step.kind === 'serve') {
+          assert.ok(step.options.length >= 2 && step.options.length <= 4)
+          assert.ok(step.options.every(word => step.replies[word.id]?.audioUrl && step.replies[word.id]?.text.en))
+        }
       }
       if (step.kind === 'sort') {
         assert.equal(new Set(step.items.map(item => item.id)).size, step.items.length)
@@ -142,17 +149,17 @@ test('spaced review uses distinct calendar days; same-day replays cannot acceler
 test('review omits introductions and keeps an expression opportunity and offline transfer', () => {
   for (const lesson of lessons) {
     const steps = adventureSteps(lesson, true)
-    assert.ok(steps.every(step => !['story', 'discover', 'choose'].includes(step.kind) && !(['paint', 'dress'].includes(step.kind) && !step.target)))
+    assert.ok(steps.every(step => !['story', 'discover', 'choose'].includes(step.kind) && !(['paint', 'dress'].includes(step.kind) && !step.target) && !(step.kind === 'serve' && !step.requests)))
     assert.ok(steps.some(step => step.kind === 'speak'))
     assert.equal(steps.at(-1).kind, 'transfer')
-    const games = steps.filter(step => ['pack', 'sort', 'sequence', 'paint', 'search', 'missing', 'dress'].includes(step.kind))
+    const games = steps.filter(step => ['pack', 'sort', 'sequence', 'paint', 'search', 'missing', 'dress', 'serve'].includes(step.kind))
     assert.ok(games.length <= 1)
     assert.ok(games.every(step => !step.guided && step.mode !== 'create'))
   }
 })
 
 test('everyday places introduce two words at a time and keep the child’s actual outfit for expression', () => {
-  const expected = { weather: [['sunny', 'rainy'], ['windy', 'snowy']], clothes: [['hat', 'coat'], ['boots', 'umbrella']], routines: [['wash', 'eat'], ['brush', 'sleep']] }
+  const expected = { weather: [['sunny', 'rainy'], ['windy', 'snowy']], clothes: [['hat', 'coat'], ['boots', 'umbrella']], routines: [['wash', 'eat'], ['brush', 'sleep']], kitchen: [['bread', 'milk'], ['egg', 'water']] }
   for (const [id, introductions] of Object.entries(expected)) {
     const theme = themes.find(theme => theme.id === id)
     assert.equal(theme.words.length, 4)
@@ -165,6 +172,31 @@ test('everyday places introduce two words at a time and keep the child’s actua
     assert.equal(lesson.steps.find(step => step.kind === 'speak').outfitFrom, outfit.id)
     assert.ok(!adventureSteps(lesson, true).some(step => step.id === outfit.id))
   }
+})
+
+test('kitchen orders preserve real serving quantities and expression follows a freely chosen tray', () => {
+  const kitchen = themes.find(theme => theme.id === 'kitchen')
+  assert.deepEqual(kitchen.words, ['bread', 'milk', 'egg', 'water'])
+  assert.equal(kitchen.lessons.reduce((total, lesson) => total + lesson.steps.length, 0), 34)
+  const first = kitchen.lessons[0].steps.find(step => step.kind === 'serve')
+  assert.equal(first.guided, true)
+  assert.deepEqual(first.options.map(word => word.id), ['bread', 'milk'])
+  const repair = kitchen.lessons[2].steps.find(step => step.id === 'fix-puppys-order')
+  assert.deepEqual(repair.requests.map(request => [request.word.id, request.count]), [['bread', 2], ['egg', 1]])
+  assert.deepEqual(repair.initial, ['bread', 'milk'])
+  assert.equal(repair.guest, 'puppy')
+  for (const lesson of kitchen.lessons.slice(1)) {
+    const own = lesson.steps.find(step => step.id === 'my-order')
+    assert.equal(own.kind, 'serve')
+    assert.equal(own.requests, undefined)
+    assert.equal(lesson.steps.find(step => step.kind === 'speak').mealFrom, own.id)
+    assert.ok(!adventureSteps(lesson, true).some(step => step.id === own.id))
+  }
+  const cafe = kitchen.lessons[3].steps.filter(step => step.kind === 'serve' && step.requests)
+  assert.deepEqual(cafe.map(step => step.guest), ['puppy', 'cat'])
+  assert.deepEqual(cafe.map(step => step.requests.map(request => request.word.id)), [['bread', 'water'], ['egg', 'milk']])
+  const breakfastSort = kitchen.lessons[2].steps.find(step => step.kind === 'sort')
+  assert.ok(breakfastSort.items.every(item => item.group === (['milk', 'water'].includes(item.word.id) ? 'drinks' : 'food')))
 })
 
 test('an outfit matches the whole request and rejects extra items, omissions and repeated boots', () => {

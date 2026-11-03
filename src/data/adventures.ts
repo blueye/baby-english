@@ -8,6 +8,7 @@ import { petsTheme } from './adventurePets'
 import { weatherTheme } from './adventureWeather'
 import { clothesTheme } from './adventureClothes'
 import { routinesTheme } from './adventureRoutines'
+import { kitchenTheme } from './adventureKitchen'
 
 export { say } from './adventureContent'
 
@@ -98,6 +99,7 @@ export const ADVENTURE_THEMES: AdventureTheme[] = [
   { id: 'picnic', difficulty: 1, challenge: { en: 'Name a fruit → pack a short list', zh: '从认水果，到按数量装一小篮' }, title: { en: 'Picnic meadow', zh: '水果野餐地' }, question: { en: 'What shall we pack?', zh: '野餐带什么？' }, description: { en: 'Find fruit, choose your favourite and share.', zh: '认识水果，说出喜好，一起分享。' }, words: ['apple', 'banana', 'orange'], icon: '🍎', color: '#e49b66', scene: 'picnic', lessons: [picnic1, picnic2, picnic3] },
   colorsTheme,
   weatherTheme,
+  kitchenTheme,
   toysTheme,
   petsTheme,
   { id: 'move', difficulty: 2, challenge: { en: 'One move → a two- or three-move game', zh: '从一个动作，到两三步口令和自己编游戏' }, title: { en: 'Wiggle garden', zh: '身体游戏园' }, question: { en: 'Can you lead the game?', zh: '你能当小老师吗？' }, description: { en: 'Listen with your ears. Answer with your whole body.', zh: '用耳朵听，用身体回答，轮流当老师。' }, words: ['head', 'hand', 'nose', 'foot', 'clap', 'jump'], icon: '🌿', color: '#77a986', scene: 'move', lessons: [body1, body2, move3, move4] },
@@ -118,8 +120,8 @@ export function adventureSteps(lesson: AdventureLesson, review: boolean): Advent
   if (!review) return lesson.steps
   let gameIncluded = false
   return lesson.steps.filter(step => {
-    if (step.kind === 'pack' || step.kind === 'sort' || step.kind === 'sequence' || step.kind === 'paint' || step.kind === 'search' || step.kind === 'missing' || step.kind === 'dress') {
-      if (step.guided || gameIncluded || (step.kind === 'sequence' && step.mode === 'create') || ((step.kind === 'paint' || step.kind === 'dress') && !step.target)) return false
+    if (step.kind === 'pack' || step.kind === 'sort' || step.kind === 'sequence' || step.kind === 'paint' || step.kind === 'search' || step.kind === 'missing' || step.kind === 'dress' || step.kind === 'serve') {
+      if (step.guided || gameIncluded || (step.kind === 'sequence' && step.mode === 'create') || ((step.kind === 'paint' || step.kind === 'dress') && !step.target) || (step.kind === 'serve' && !step.requests)) return false
       gameIncluded = true
       return true
     }

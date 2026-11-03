@@ -94,15 +94,20 @@ export default function AdventureLessonPage() {
     const word = previousOutfit.options.find(item => item.id === id)!
     return { word, speech: word.speech }
   }) : undefined
+  const previousMeal = 'mealFrom' in step ? lesson.steps.find(item => item.id === step.mealFrom) : undefined
+  const meal = previousMeal?.kind === 'serve' ? responses.find(response => response.stepId === previousMeal.id)?.meal?.map(id => {
+    const word = previousMeal.options.find(item => item.id === id)!
+    return { word, speech: previousMeal.replies[id] ?? word.speech }
+  }) : undefined
   return (
     <AdventureShell lesson>
       <header className="adventure-lesson-header">
-        <div className="adventure-lesson-heading"><h1>{lesson.title[language]}</h1><span className="adventure-tag">{review ? text('Short review', '短复习') : <AdventureIcon name={theme.id === 'picnic' ? 'choose' : theme.id === 'move' ? 'move' : theme.id === 'colors' ? 'paint' : theme.id === 'toys' ? 'search' : theme.id === 'pets' ? 'leaf' : theme.id === 'weather' ? 'weather' : theme.id === 'clothes' ? 'dress' : theme.id === 'routines' ? 'day' : 'talk'} />}</span></div>
+        <div className="adventure-lesson-heading"><h1>{lesson.title[language]}</h1><span className="adventure-tag">{review ? text('Short review', '短复习') : <AdventureIcon name={theme.id === 'picnic' ? 'choose' : theme.id === 'move' ? 'move' : theme.id === 'colors' ? 'paint' : theme.id === 'toys' ? 'search' : theme.id === 'pets' ? 'leaf' : theme.id === 'weather' ? 'weather' : theme.id === 'clothes' ? 'dress' : theme.id === 'routines' ? 'day' : theme.id === 'kitchen' ? 'kitchen' : 'talk'} />}</span></div>
         <div className="adventure-progress" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={index + 1} aria-label={text('Story progress', '故事进度')}>
           {steps.map((item, position) => <span key={item.id} className={`adventure-progress-dot ${position < index ? 'is-past' : position === index ? 'is-current' : ''}`} />)}<span className="adventure-progress-label">{index + 1} / {steps.length}</span>
         </div>
       </header>
-      <AdventureActivity key={`${run}:${index}`} step={step} onComplete={complete} choice={selected} routine={routine} outfit={outfit} />
+      <AdventureActivity key={`${run}:${index}`} step={step} onComplete={complete} choice={selected} routine={routine} outfit={outfit} meal={meal} />
     </AdventureShell>
   )
 }

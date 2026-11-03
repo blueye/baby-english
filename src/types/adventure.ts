@@ -14,7 +14,7 @@ export interface AdventureWord {
 
 export type AdventureRoutine = { word: AdventureWord; speech: AdventureSpeech }[]
 
-export type AdventureScene = 'picnic' | 'sharing' | 'move' | 'welcome' | 'oops' | 'workshop' | 'room' | 'pets' | 'weather' | 'wardrobe' | 'daily'
+export type AdventureScene = 'picnic' | 'sharing' | 'move' | 'welcome' | 'oops' | 'workshop' | 'room' | 'pets' | 'weather' | 'wardrobe' | 'daily' | 'kitchen'
 export type AdventureObservation = 'independent' | 'supported' | 'participated' | 'unobserved' | 'later'
 export type AdventureSkill = 'listening' | 'understanding' | 'speaking' | 'transfer'
 export type AdventureDifficulty = 1 | 2 | 3
@@ -61,6 +61,17 @@ export interface AdventureTogetherStep extends StepBase {
   choiceFrom?: string
   sequenceFrom?: string
   outfitFrom?: string
+  mealFrom?: string
+}
+
+export interface AdventureServeStep extends StepBase {
+  kind: 'serve'
+  options: AdventureWord[]
+  requests?: AdventurePackStep['requests']
+  replies: Record<string, AdventureSpeech>
+  guest?: 'bear' | 'puppy' | 'cat'
+  initial?: string[]
+  guided?: boolean
 }
 
 export interface AdventureDressStep extends StepBase {
@@ -120,7 +131,7 @@ export interface AdventureMissingStep extends StepBase {
 export type AdventureNewGameStep = AdventurePaintStep | AdventureSearchStep | AdventureMissingStep
 export type AdventureGameStep = AdventurePackStep | AdventureSortStep | AdventureSequenceStep
 export type AdventureStep = AdventureStoryStep | AdventureDiscoverStep | AdventureListenStep | AdventureChooseStep | AdventureTogetherStep | AdventureGameStep
-  | AdventureNewGameStep | AdventureDressStep
+  | AdventureNewGameStep | AdventureDressStep | AdventureServeStep
 
 export interface AdventureLesson {
   id: string
@@ -155,6 +166,7 @@ export interface AdventureResponse {
   selected?: string
   sequence?: string[]
   outfit?: string[]
+  meal?: string[]
 }
 
 export interface AdventureRecord {

@@ -5,6 +5,7 @@ import { Dog } from '@/components/story/Pets'
 import { AdventureScene, AdventureWord } from '@/types/adventure'
 import AdventureNewArt from './AdventureNewArt'
 import AdventureDailyArt from './AdventureDailyArt'
+import AdventureKitchenArt from './AdventureKitchenArt'
 
 interface Props {
   scene: AdventureScene
@@ -12,12 +13,14 @@ interface Props {
   celebrate?: boolean
   decorative?: boolean
   outfit?: string[]
+  meal?: AdventureWord[]
 }
 
-export default function AdventureArt({ scene, item, celebrate = false, decorative = false, outfit }: Props) {
+export default function AdventureArt({ scene, item, celebrate = false, decorative = false, outfit, meal }: Props) {
   const gradient = useId().replace(/:/g, '')
   if (scene === 'workshop' || scene === 'room' || scene === 'pets') return <AdventureNewArt scene={scene} item={item} celebrate={celebrate} decorative={decorative} />
   if (scene === 'weather' || scene === 'wardrobe' || scene === 'daily') return <AdventureDailyArt scene={scene} item={item} outfit={outfit} celebrate={celebrate} decorative={decorative} />
+  if (scene === 'kitchen') return <AdventureKitchenArt item={item} meal={meal} celebrate={celebrate} decorative={decorative} />
   const moving = scene === 'move'
   const sharing = scene === 'sharing' || scene === 'welcome' || scene === 'oops'
   const clubhouse = scene === 'welcome' || scene === 'oops'
