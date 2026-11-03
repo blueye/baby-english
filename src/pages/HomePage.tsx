@@ -104,7 +104,21 @@ const HomePage: React.FC = () => {
                 )}
 
                 {/* Main Navigation */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.3 }}
+                    >
+                        <button
+                            onClick={() => navigate('/play')}
+                            className="w-full h-64 rounded-3xl border-4 border-emerald-200 bg-gradient-to-br from-emerald-50 to-lime-100 p-6 flex flex-col items-center justify-center text-center shadow-xl transition-shadow hover:shadow-2xl"
+                        >
+                            <div className="text-7xl mb-4" aria-hidden="true">🌱</div>
+                            <h3 className="text-3xl font-bold text-emerald-900">{t('lifeIsland')}</h3>
+                            <p className="text-lg text-emerald-800 mt-2">{t('lifeIslandDesc')}</p>
+                        </button>
+                    </motion.div>
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}

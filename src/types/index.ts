@@ -1,3 +1,5 @@
+import type { AdventureRecord } from './adventure'
+
 // Core data types based on implementation-plan.md and requirements.md
 
 export type LevelType = 'S1' | 'S2' | 'S3'
@@ -159,6 +161,8 @@ export interface UserProfile {
   stickers: string[]
   lessons: Record<string, UserProgress> // lessonId -> progress
   practice?: PracticeRecord[] // Phonics practice per finished lesson, oldest first
+  adventures?: AdventureRecord[]
+  adventureCompleted?: string[]
   consecutiveDays: number
   lastActiveDate?: string // Store as ISO string for persistence
 }

@@ -1,0 +1,1070 @@
+{
+  "hello": {
+    "en": "Hello! Let's play together!",
+    "zh": "你好！一起玩吧！"
+  },
+  "hungry": {
+    "en": "I'm hungry. Let's have a picnic!",
+    "zh": "我饿了。我们去野餐吧！"
+  },
+  "pack": {
+    "en": "Let's put some fruit in the basket.",
+    "zh": "一起把水果装进篮子。"
+  },
+  "meet-fruit": {
+    "en": "Apples, bananas, oranges. Let's listen!",
+    "zh": "苹果、香蕉、橙子，一起听一听！"
+  },
+  "apple-please": {
+    "en": "An apple, please.",
+    "zh": "请给我一个苹果。"
+  },
+  "banana-please": {
+    "en": "A banana, please.",
+    "zh": "请给我一根香蕉。"
+  },
+  "orange-please": {
+    "en": "An orange, please.",
+    "zh": "请给我一个橙子。"
+  },
+  "fruit-choice": {
+    "en": "What do you like? Choose a fruit!",
+    "zh": "你喜欢什么？选一个水果！"
+  },
+  "your-choice": {
+    "en": "Your turn! What do you like?",
+    "zh": "轮到你啦！你喜欢什么？"
+  },
+  "find-real-fruit": {
+    "en": "Let's find a real fruit. What is it?",
+    "zh": "找一个真的水果。它是什么？"
+  },
+  "friend-hungry": {
+    "en": "Hello, Puppy! Are you hungry?",
+    "zh": "你好，小狗！你饿了吗？"
+  },
+  "share": {
+    "en": "Let's share our fruit!",
+    "zh": "一起分享水果吧！"
+  },
+  "friend-choice": {
+    "en": "Choose a fruit for your friend.",
+    "zh": "给朋友选一个水果。"
+  },
+  "ask-fruit": {
+    "en": "What would you like?",
+    "zh": "你想要什么？"
+  },
+  "fruit-shop": {
+    "en": "Let's play fruit shop. Your turn!",
+    "zh": "一起玩水果店。轮到你啦！"
+  },
+  "body-game": {
+    "en": "Let's play a body game!",
+    "zh": "一起玩身体游戏！"
+  },
+  "bear-ready": {
+    "en": "Little Bear is ready. Are you ready?",
+    "zh": "小熊准备好了。你准备好了吗？"
+  },
+  "meet-body": {
+    "en": "Head, hand, nose, foot. Listen and point!",
+    "zh": "头、手、鼻子、脚，听一听，指一指！"
+  },
+  "touch-head": {
+    "en": "Touch your head!",
+    "zh": "摸摸你的头！"
+  },
+  "touch-nose": {
+    "en": "Touch your nose!",
+    "zh": "摸摸你的鼻子！"
+  },
+  "touch-hands": {
+    "en": "Touch your hands!",
+    "zh": "摸摸你的手！"
+  },
+  "body-choice": {
+    "en": "Choose a body part. Little Bear will copy you!",
+    "zh": "选一个身体部位，让小熊学你！"
+  },
+  "your-command": {
+    "en": "Your turn! Tell me what to touch.",
+    "zh": "轮到你啦！告诉我摸哪里。"
+  },
+  "mirror": {
+    "en": "Let's play the mirror game!",
+    "zh": "一起玩照镜子游戏！"
+  },
+  "move-story": {
+    "en": "Puppy wants to play. Let's move!",
+    "zh": "小狗想玩。一起动起来！"
+  },
+  "move-model": {
+    "en": "Clap your hands. Jump up and down!",
+    "zh": "拍拍手。跳一跳！"
+  },
+  "meet-moves": {
+    "en": "Clap! Jump! Let's try!",
+    "zh": "拍手！跳一跳！一起试试！"
+  },
+  "clap": {
+    "en": "Clap your hands!",
+    "zh": "拍拍手！"
+  },
+  "jump": {
+    "en": "Jump up and down!",
+    "zh": "跳一跳！"
+  },
+  "move-choice": {
+    "en": "What shall we do? You choose!",
+    "zh": "我们做什么？你来选！"
+  },
+  "your-move": {
+    "en": "Your turn! Tell me what to do.",
+    "zh": "轮到你啦！告诉我做什么。"
+  },
+  "move-family": {
+    "en": "Let's take turns. You go first!",
+    "zh": "轮流来。你先！"
+  },
+  "new-friend": {
+    "en": "Here comes Puppy. Let's say hello!",
+    "zh": "小狗来了。打个招呼吧！"
+  },
+  "toy-please": {
+    "en": "A toy, please!",
+    "zh": "请给我一个玩具！"
+  },
+  "here-you-are": {
+    "en": "Here you are!",
+    "zh": "给你！"
+  },
+  "meet-greetings": {
+    "en": "Hello! Please! Thank you! Goodbye!",
+    "zh": "你好！请！谢谢！再见！"
+  },
+  "find-hello": {
+    "en": "Hello! Find the friends saying hello.",
+    "zh": "你好！找找正在打招呼的朋友。"
+  },
+  "find-thanks": {
+    "en": "Thank you! Find the friend saying thank you.",
+    "zh": "谢谢！找找正在道谢的朋友。"
+  },
+  "gift-choice": {
+    "en": "Choose a gift for Puppy!",
+    "zh": "给小狗选个礼物！"
+  },
+  "say-thanks": {
+    "en": "Here you are! What do you say?",
+    "zh": "给你！你会说什么？"
+  },
+  "toy-shop": {
+    "en": "Let's play toy shop!",
+    "zh": "一起玩玩具店！"
+  },
+  "oops": {
+    "en": "Oops! Little Bear bumps into Puppy.",
+    "zh": "哎呀！小熊碰到了小狗。"
+  },
+  "sorry-dialogue": {
+    "en": "Sorry! That's OK!",
+    "zh": "对不起！没关系！"
+  },
+  "meet-kind": {
+    "en": "Sorry. That's OK. You're welcome!",
+    "zh": "对不起。没关系。不客气！"
+  },
+  "find-sorry": {
+    "en": "Sorry! Find the friend saying sorry.",
+    "zh": "对不起！找找正在道歉的朋友。"
+  },
+  "kind-choice": {
+    "en": "Choose something to share with your friend.",
+    "zh": "选一样东西和朋友分享。"
+  },
+  "reply-sorry": {
+    "en": "Sorry! What do you say?",
+    "zh": "对不起！你怎么回答？"
+  },
+  "kind-family": {
+    "en": "Let's take turns with our toys.",
+    "zh": "一起轮流玩玩具吧。"
+  },
+  "listen-again": {
+    "en": "Let's listen again. I'll help you.",
+    "zh": "再听一次，我来帮你。"
+  },
+  "ready": {
+    "en": "Ready? Your turn!",
+    "zh": "准备好了吗？轮到你啦！"
+  },
+  "bye": {
+    "en": "Thank you for playing! Goodbye!",
+    "zh": "谢谢你一起玩！再见！"
+  },
+  "pack-share": {
+    "en": "One apple and one orange, please.",
+    "zh": "请装一个苹果和一个橙子。"
+  },
+  "pack-list": {
+    "en": "Little Bear has a list. Let's pack for our friends!",
+    "zh": "小熊有一张清单，一起给朋友们装野餐篮！"
+  },
+  "two-apples": {
+    "en": "Two apples, please. One, two!",
+    "zh": "请装两个苹果，一个、两个！"
+  },
+  "pack-three": {
+    "en": "Two apples and one banana, please.",
+    "zh": "请装两个苹果和一根香蕉。"
+  },
+  "fix-fruit": {
+    "en": "I need one apple and one orange. Can you fix my basket?",
+    "zh": "我需要一个苹果和一个橙子，能帮我改改篮子吗？"
+  },
+  "look-list": {
+    "en": "Look at the list. Let's try together.",
+    "zh": "看看清单，我们一起试试。"
+  },
+  "check-basket": {
+    "en": "Let's check our basket!",
+    "zh": "一起检查篮子！"
+  },
+  "game-done": {
+    "en": "We did it! Thank you for helping!",
+    "zh": "我们完成啦！谢谢你帮忙！"
+  },
+  "head-nose": {
+    "en": "First, touch your head. Then, touch your nose.",
+    "zh": "先摸摸头，再摸摸鼻子。"
+  },
+  "head-clap": {
+    "en": "First, touch your head. Then, clap your hands.",
+    "zh": "先摸摸头，再拍拍手。"
+  },
+  "clap-jump": {
+    "en": "First, clap your hands. Then, jump up and down.",
+    "zh": "先拍拍手，再跳一跳。"
+  },
+  "head-jump": {
+    "en": "First, touch your head. Then, jump up and down.",
+    "zh": "先摸摸头，再跳一跳。"
+  },
+  "three-moves": {
+    "en": "Clap your hands. Touch your head. Jump up and down!",
+    "zh": "拍拍手，摸摸头，跳一跳！"
+  },
+  "clap-nose-jump": {
+    "en": "Clap your hands. Touch your nose. Jump up and down!",
+    "zh": "拍拍手，摸摸鼻子，跳一跳！"
+  },
+  "relay-story": {
+    "en": "Puppy has an action game. Listen and remember!",
+    "zh": "小狗带来了动作接力游戏，听一听，记一记！"
+  },
+  "relay-turn": {
+    "en": "Two moves, then three. Let's try together!",
+    "zh": "先两个动作，再三个动作，我们一起试试！"
+  },
+  "hands-group": {
+    "en": "Hands!",
+    "zh": "小手！"
+  },
+  "feet-group": {
+    "en": "Feet!",
+    "zh": "小脚！"
+  },
+  "sort-moves": {
+    "en": "What goes with hands? What goes with feet?",
+    "zh": "哪些和小手有关？哪些和小脚有关？"
+  },
+  "sports-day": {
+    "en": "Welcome to our games! Let's take turns being the leader.",
+    "zh": "欢迎来到运动会，我们轮流当小老师！"
+  },
+  "create-moves": {
+    "en": "You choose! Make your own three-move game.",
+    "zh": "你来选，编一个有三个动作的游戏！"
+  },
+  "family-relay": {
+    "en": "Tell your family two moves. Can they follow you?",
+    "zh": "给家人两个动作口令，看看他们能不能跟上你！"
+  },
+  "family-sports": {
+    "en": "Let's play your game with the family!",
+    "zh": "和家人玩你自己编的游戏吧！"
+  },
+  "friend-thanks": {
+    "en": "Thank you, Little Bear!",
+    "zh": "谢谢你，小熊！"
+  },
+  "friend-goodbye": {
+    "en": "Goodbye, Puppy! See you soon!",
+    "zh": "再见，小狗！下次见！"
+  },
+  "story-order": {
+    "en": "Remember our story. What comes first?",
+    "zh": "想想刚才的故事，什么先发生？"
+  },
+  "shop-open": {
+    "en": "Our treehouse shop is open!",
+    "zh": "小树屋的商店开门啦！"
+  },
+  "shop-mixed": {
+    "en": "Fruit, toys and books got mixed up. Let's sort them!",
+    "zh": "水果、玩具和书混在一起了，我们来分一分！"
+  },
+  "fruit-group": {
+    "en": "Fruit!",
+    "zh": "水果！"
+  },
+  "toys-group": {
+    "en": "Toys and books!",
+    "zh": "玩具和书！"
+  },
+  "sort-shop": {
+    "en": "Put the fruit together. Put the toys and books together.",
+    "zh": "把水果放在一起，把玩具和书放在一起。"
+  },
+  "book-please": {
+    "en": "A book, please!",
+    "zh": "请给我一本书！"
+  },
+  "pack-gifts": {
+    "en": "One book and one toy, please.",
+    "zh": "请装一本书和一个玩具。"
+  },
+  "ask-toy": {
+    "en": "Can I have a toy, please?",
+    "zh": "请给我一个玩具，好吗？"
+  },
+  "reply-thanks": {
+    "en": "Puppy says, thank you! What can you say?",
+    "zh": "小狗说谢谢你，你会怎么回应？"
+  },
+  "books-fall": {
+    "en": "Oh no! The books are on the ground.",
+    "zh": "哎呀，书掉在地上了！"
+  },
+  "puppy-helps": {
+    "en": "Puppy helps Little Bear. Thank you for helping me!",
+    "zh": "小狗帮了小熊，谢谢你帮助我！"
+  },
+  "kind-exchange": {
+    "en": "A book, please. Here you are. Thank you. You're welcome!",
+    "zh": "请给我一本书。给你。谢谢。不客气！"
+  },
+  "tidy-family": {
+    "en": "Let's tidy our toys together. Please, thank you, you're welcome!",
+    "zh": "一起收拾玩具吧，请、谢谢、不客气！"
+  },
+  "party-story": {
+    "en": "Let's have a picnic party! We need snacks, games and kind words.",
+    "zh": "一起办野餐会！我们需要点心、游戏和友善的话语。"
+  },
+  "party-help": {
+    "en": "Can you help everybody get ready?",
+    "zh": "你能帮大家准备好吗？"
+  },
+  "party-story-order": {
+    "en": "Hello! An apple, please. Thank you! Goodbye!",
+    "zh": "你好！请给我一个苹果。谢谢！再见！"
+  },
+  "party-family": {
+    "en": "Invite your family to your picnic party!",
+    "zh": "邀请家人来参加你的野餐会！"
+  },
+  "c-open": {
+    "en": "Welcome to my color workshop!",
+    "zh": "欢迎来到我的颜色工坊！"
+  },
+  "c-balloon-story": {
+    "en": "Two balloons! Let’s give them some color.",
+    "zh": "两个气球！我们给它们涂上颜色吧。"
+  },
+  "c-meet-two": {
+    "en": "Red. Yellow. Let’s play with colors!",
+    "zh": "红色。黄色。来玩颜色吧！"
+  },
+  "c-red-please": {
+    "en": "Red, please.",
+    "zh": "请给我红色。"
+  },
+  "c-paint-red": {
+    "en": "Paint the balloon red.",
+    "zh": "把气球涂成红色。"
+  },
+  "c-you-paint": {
+    "en": "You choose a color. Tap the picture to paint it!",
+    "zh": "你来选颜色，再点图片涂一涂！"
+  },
+  "c-tell-color": {
+    "en": "What color is it? Tell your grown-up.",
+    "zh": "它是什么颜色？告诉家人吧。"
+  },
+  "c-home-hunt": {
+    "en": "Find something red at home!",
+    "zh": "在家里找一件红色的东西吧！"
+  },
+  "c-car-story": {
+    "en": "Oh! My little car needs a color too.",
+    "zh": "噢！我的小汽车也想穿上颜色。"
+  },
+  "c-new-paints": {
+    "en": "Here is blue. Here is green. More colors to play with!",
+    "zh": "这是蓝色，这是绿色。有更多颜色可以玩啦！"
+  },
+  "c-meet-four": {
+    "en": "Red, yellow, blue, green. Hello again, colors!",
+    "zh": "红、黄、蓝、绿。颜色朋友又见面啦！"
+  },
+  "c-red-balloon": {
+    "en": "Find the red balloon.",
+    "zh": "找一找红色气球。"
+  },
+  "c-blue-car": {
+    "en": "A blue car.",
+    "zh": "一辆蓝色小汽车。"
+  },
+  "c-red-balloon-word": {
+    "en": "A red balloon.",
+    "zh": "一个红色气球。"
+  },
+  "c-blue-balloon-word": {
+    "en": "A blue balloon.",
+    "zh": "一个蓝色气球。"
+  },
+  "c-red-car-word": {
+    "en": "A red car.",
+    "zh": "一辆红色小汽车。"
+  },
+  "c-yellow-flower-word": {
+    "en": "A yellow flower.",
+    "zh": "一朵黄色小花。"
+  },
+  "c-green-flower-word": {
+    "en": "A green flower.",
+    "zh": "一朵绿色小花。"
+  },
+  "c-sort-two": {
+    "en": "Red things here. Blue things there.",
+    "zh": "红色的东西放这边，蓝色的放那边。"
+  },
+  "c-paint-blue": {
+    "en": "Paint the car blue.",
+    "zh": "把小汽车涂成蓝色。"
+  },
+  "c-home-sort": {
+    "en": "Find a red thing and a blue thing. Put them in two groups.",
+    "zh": "找一件红色和一件蓝色的东西，分成两组。"
+  },
+  "c-party-story": {
+    "en": "Our garden party is almost ready!",
+    "zh": "我们的花园派对快准备好啦！"
+  },
+  "c-party-help": {
+    "en": "We need balloons and a little car. Will you help?",
+    "zh": "我们需要气球和一辆小汽车。你来帮忙好吗？"
+  },
+  "c-party-list": {
+    "en": "Two red balloons and one blue car, please.",
+    "zh": "请给我两个红色气球和一辆蓝色小汽车。"
+  },
+  "c-find-green": {
+    "en": "Find green.",
+    "zh": "找一找绿色。"
+  },
+  "c-garden-paint": {
+    "en": "Choose a color for your flower. Every color is welcome!",
+    "zh": "给你的小花选一种颜色。每种颜色都可以！"
+  },
+  "c-home-party": {
+    "en": "Make a little color party with your grown-up!",
+    "zh": "和家人办一个小小颜色派对吧！"
+  },
+  "t-room-story": {
+    "en": "Oh, my room is a mess!",
+    "zh": "哎呀，我的房间乱糟糟的！"
+  },
+  "t-room-help": {
+    "en": "Where is my book? Let’s find it and tidy up.",
+    "zh": "我的书在哪里？找到它，再一起收拾吧。"
+  },
+  "t-meet": {
+    "en": "A toy, a book, a bag, a cup. Let’s find them!",
+    "zh": "玩具、书、包、杯子。一起找找它们！"
+  },
+  "t-book-please": {
+    "en": "A book, please.",
+    "zh": "请给我一本书。"
+  },
+  "t-find-book": {
+    "en": "Find the book in my room.",
+    "zh": "在我的房间里找找书。"
+  },
+  "t-tidy-two": {
+    "en": "One toy and one book, please.",
+    "zh": "请给我一个玩具和一本书。"
+  },
+  "t-choice": {
+    "en": "What would you like? You choose!",
+    "zh": "你想要什么？你来选吧！"
+  },
+  "t-speak": {
+    "en": "Tell your grown-up what you want.",
+    "zh": "告诉家人你想要什么。"
+  },
+  "t-toy-please": {
+    "en": "A toy, please.",
+    "zh": "请给我一个玩具。"
+  },
+  "t-bag-please": {
+    "en": "A bag, please.",
+    "zh": "请给我一个包。"
+  },
+  "t-cup-please": {
+    "en": "A cup, please.",
+    "zh": "请给我一个杯子。"
+  },
+  "t-home-tidy": {
+    "en": "Let’s find a book and put it away!",
+    "zh": "找一本书，再把它放回去吧！"
+  },
+  "t-outing-story": {
+    "en": "I’m going out with Puppy today!",
+    "zh": "今天我要和小狗一起出门！"
+  },
+  "t-outing-pack": {
+    "en": "Let’s pack a book and a cup.",
+    "zh": "我们带上一本书和一个杯子吧。"
+  },
+  "t-remember": {
+    "en": "Look carefully. One thing will hide!",
+    "zh": "仔细看看，有一样东西要藏起来啦！"
+  },
+  "t-missing": {
+    "en": "What is missing? Find the picture.",
+    "zh": "什么不见了？找出它的图片。"
+  },
+  "t-home-bag": {
+    "en": "Pack a little bag together. Then swap roles!",
+    "zh": "一起装个小包，再交换角色吧！"
+  },
+  "t-hide-story": {
+    "en": "Puppy has moved my things!",
+    "zh": "小狗把我的东西挪了位置！"
+  },
+  "t-hide-help": {
+    "en": "Can you find two things, then fix my basket?",
+    "zh": "你能找到两样东西，再帮我改改篮子吗？"
+  },
+  "t-find-cup-bag": {
+    "en": "Find the cup and the bag.",
+    "zh": "找找杯子和包。"
+  },
+  "t-home-hide": {
+    "en": "Hide a toy. Ask your grown-up to find it!",
+    "zh": "藏起一个玩具，请家人找找它！"
+  },
+  "t-shop-story": {
+    "en": "Welcome to our little toy shop!",
+    "zh": "欢迎来到我们的小小玩具店！"
+  },
+  "t-shop-help": {
+    "en": "Let’s sort the books and toys, then help our customer.",
+    "zh": "把书和玩具整理好，再来招待客人吧。"
+  },
+  "t-sort": {
+    "en": "Books here. Toys there.",
+    "zh": "书放这边，玩具放那边。"
+  },
+  "t-books-group": {
+    "en": "Books.",
+    "zh": "书。"
+  },
+  "t-toys-group": {
+    "en": "Toys.",
+    "zh": "玩具。"
+  },
+  "t-shop-list": {
+    "en": "Two toys and one book, please.",
+    "zh": "请给我两个玩具和一本书。"
+  },
+  "t-home-shop": {
+    "en": "Open a little toy shop with your family!",
+    "zh": "和家人开一家小小玩具店吧！"
+  },
+  "p-open": {
+    "en": "Welcome to our animal garden!",
+    "zh": "欢迎来到我们的小动物伙伴园！"
+  },
+  "p-dog-cat-story": {
+    "en": "Puppy has a new friend. Hello, Cat!",
+    "zh": "小狗有新朋友啦。你好，小猫！"
+  },
+  "p-meet-two": {
+    "en": "A dog and a cat. Let’s say hello!",
+    "zh": "一只小狗和一只小猫。打个招呼吧！"
+  },
+  "p-find-dog": {
+    "en": "Find the dog.",
+    "zh": "找找小狗。"
+  },
+  "p-search-dog": {
+    "en": "Where is the dog in our garden?",
+    "zh": "园子里的小狗在哪里？"
+  },
+  "p-choice": {
+    "en": "Which animal do you like? You choose!",
+    "zh": "你喜欢哪种小动物？你来选吧！"
+  },
+  "p-like-dog": {
+    "en": "I like dogs.",
+    "zh": "我喜欢小狗。"
+  },
+  "p-like-cat": {
+    "en": "I like cats.",
+    "zh": "我喜欢小猫。"
+  },
+  "p-like-bird": {
+    "en": "I like birds.",
+    "zh": "我喜欢小鸟。"
+  },
+  "p-like-fish": {
+    "en": "I like fish.",
+    "zh": "我喜欢小鱼。"
+  },
+  "p-speak": {
+    "en": "Tell your grown-up which animal you like.",
+    "zh": "告诉家人你喜欢哪种小动物。"
+  },
+  "p-home-hunt": {
+    "en": "Find an animal in a book or a toy box!",
+    "zh": "到书里或玩具箱里找找小动物吧！"
+  },
+  "p-pond-story": {
+    "en": "Two more friends are here today!",
+    "zh": "今天又来了两个朋友！"
+  },
+  "p-bird-fish-story": {
+    "en": "Bird is by her nest. Fish is in his pond. Hello, friends!",
+    "zh": "小鸟在她的鸟窝旁，小鱼在他的池塘里。朋友们好！"
+  },
+  "p-meet-new": {
+    "en": "A bird and a fish. Hello, new friends!",
+    "zh": "小鸟和小鱼。新朋友好！"
+  },
+  "p-find-fish": {
+    "en": "Find the fish.",
+    "zh": "找找小鱼。"
+  },
+  "p-sort-homes": {
+    "en": "Bird goes to her nest. Fish goes to his pond.",
+    "zh": "小鸟去她的鸟窝，小鱼去他的池塘。"
+  },
+  "p-nest": {
+    "en": "Bird’s nest.",
+    "zh": "小鸟的窝。"
+  },
+  "p-pond": {
+    "en": "Fish’s pond.",
+    "zh": "小鱼的池塘。"
+  },
+  "p-home-move": {
+    "en": "Be a bird or a fish. Let your grown-up guess!",
+    "zh": "扮演小鸟或小鱼，让家人猜一猜！"
+  },
+  "p-hide-story": {
+    "en": "Our friends are playing hide-and-seek!",
+    "zh": "朋友们在玩捉迷藏！"
+  },
+  "p-hide-help": {
+    "en": "Listen, look, and find our friends.",
+    "zh": "听一听，看一看，找到我们的朋友。"
+  },
+  "p-meet-four": {
+    "en": "Dog, cat, bird, fish. Hello again!",
+    "zh": "小狗、小猫、小鸟、小鱼，又见面啦！"
+  },
+  "p-meow": {
+    "en": "Meow, meow! Who is it?",
+    "zh": "喵，喵！是谁呀？"
+  },
+  "p-find-cat": {
+    "en": "Find the cat.",
+    "zh": "找找小猫。"
+  },
+  "p-find-dog-cat": {
+    "en": "Find the dog and the cat.",
+    "zh": "找找小狗和小猫。"
+  },
+  "p-home-hide": {
+    "en": "Hide an animal toy or picture. Take turns finding it!",
+    "zh": "藏起动物玩具或图片，轮流找找吧！"
+  },
+  "p-party-story": {
+    "en": "Our animal friends are coming to a picnic!",
+    "zh": "动物朋友要来野餐啦！"
+  },
+  "p-party-order": {
+    "en": "First Dog arrives. Then Cat. Last, Bird.",
+    "zh": "小狗先到，接着是小猫，最后是小鸟。"
+  },
+  "p-find-bird-fish": {
+    "en": "Find the bird and the fish.",
+    "zh": "找找小鸟和小鱼。"
+  },
+  "p-order-cue": {
+    "en": "Who came first? Put our picnic story in order.",
+    "zh": "谁先来的？排一排刚才的野餐故事。"
+  },
+  "p-home-party": {
+    "en": "Have a picnic with your toy animals!",
+    "zh": "和你的玩具动物一起野餐吧！"
+  },
+  "w-sunny": {
+    "en": "sunny",
+    "zh": "晴天"
+  },
+  "w-rainy": {
+    "en": "rainy",
+    "zh": "下雨的"
+  },
+  "w-windy": {
+    "en": "windy",
+    "zh": "有风的"
+  },
+  "w-snowy": {
+    "en": "snowy",
+    "zh": "下雪的"
+  },
+  "w-its-sunny": {
+    "en": "It's sunny!",
+    "zh": "天气晴朗！"
+  },
+  "w-its-rainy": {
+    "en": "It's rainy!",
+    "zh": "下雨啦！"
+  },
+  "w-its-windy": {
+    "en": "It's windy!",
+    "zh": "起风啦！"
+  },
+  "w-its-snowy": {
+    "en": "It's snowy!",
+    "zh": "下雪啦！"
+  },
+  "w-open": {
+    "en": "Good morning, Little Bear! Let's look outside.",
+    "zh": "早上好，小熊！我们看看窗外吧。"
+  },
+  "w-look": {
+    "en": "Sunshine today. Rain another day. There's something to play every day!",
+    "zh": "今天有阳光，另一天会下雨。每天都能找到好玩的事！"
+  },
+  "w-meet-two": {
+    "en": "Sunny and rainy. Tap a picture and listen.",
+    "zh": "晴天和雨天。点图片听一听。"
+  },
+  "w-find-sunny": {
+    "en": "It's sunny. Can you find the sunny picture?",
+    "zh": "天气晴朗。你能找到晴天的图片吗？"
+  },
+  "w-find-rainy": {
+    "en": "It's rainy. Can you find the rainy picture?",
+    "zh": "下雨啦。你能找到雨天的图片吗？"
+  },
+  "w-choice": {
+    "en": "Let's make a pretend day. Which weather do you choose?",
+    "zh": "编一个想象中的日子吧。你选什么天气？"
+  },
+  "w-tell": {
+    "en": "Tell Little Bear about the weather. A word or a gesture is welcome.",
+    "zh": "告诉小熊天气怎么样。说一个词或做个动作都可以。"
+  },
+  "w-rain-dance": {
+    "en": "Sunny! Stretch up to the sun. Rainy! Tap your fingers like raindrops.",
+    "zh": "晴天！伸伸手，迎接阳光。雨天！动动手指，变成小雨点。"
+  },
+  "w-home-window": {
+    "en": "Look outside with your grown-up. What's the weather like?",
+    "zh": "和家人看看窗外，天气怎么样？"
+  },
+  "w-wind-story": {
+    "en": "On the first day, it's windy. Little Bear's ribbon waves in the wind.",
+    "zh": "第一天起风了，小熊的丝带随风飘动。"
+  },
+  "w-snow-story": {
+    "en": "On the next day in our story, it's snowy. Little Bear sees soft snowflakes.",
+    "zh": "故事里的第二天下雪了，小熊看到了轻轻飘落的雪花。"
+  },
+  "w-meet-more": {
+    "en": "Windy and snowy. Two more kinds of weather!",
+    "zh": "有风的，下雪的。又认识两种天气！"
+  },
+  "w-find-windy": {
+    "en": "It's windy. Find the windy picture.",
+    "zh": "起风啦。找找有风的图片。"
+  },
+  "w-find-snowy": {
+    "en": "It's snowy. Find the snowy picture.",
+    "zh": "下雪啦。找找下雪的图片。"
+  },
+  "w-order": {
+    "en": "In our story, first it's windy. Then it's snowy. Put the two days in order.",
+    "zh": "刚才的故事先起风，后下雪。排一排故事里的两天。"
+  },
+  "w-weather-act": {
+    "en": "Windy! Sway like a tree. Snowy! Float your hands like snowflakes.",
+    "zh": "起风！像小树一样摆一摆。下雪！让双手像雪花一样飘一飘。"
+  },
+  "w-home-move": {
+    "en": "Make a weather game together. Take turns calling out the weather!",
+    "zh": "一起玩天气动作游戏，轮流发天气口令！"
+  },
+  "w-plan-story": {
+    "en": "It's rainy in our story. Little Bear and Puppy will read together indoors.",
+    "zh": "故事里下雨了，小熊和小狗准备在屋里一起看书。"
+  },
+  "w-plan-list": {
+    "en": "One book and one cup, please. Let's get ready for our rainy-day story!",
+    "zh": "请带一本书和一个杯子，准备好我们的雨天故事！"
+  },
+  "w-meet-all": {
+    "en": "Sunny, rainy, windy, snowy. Hello again, weather friends!",
+    "zh": "晴天、雨天、起风、下雪。天气朋友，又见面啦！"
+  },
+  "w-home-plan": {
+    "en": "Choose a little game for today. Tell your grown-up what you need.",
+    "zh": "给今天挑一个小游戏，告诉家人你需要什么。"
+  },
+  "d-hat": {
+    "en": "hat",
+    "zh": "帽子"
+  },
+  "d-coat": {
+    "en": "coat",
+    "zh": "外套"
+  },
+  "d-boots": {
+    "en": "boots",
+    "zh": "靴子"
+  },
+  "d-umbrella": {
+    "en": "umbrella",
+    "zh": "雨伞"
+  },
+  "d-hat-please": {
+    "en": "A hat, please.",
+    "zh": "请给我一顶帽子。"
+  },
+  "d-coat-please": {
+    "en": "A coat, please.",
+    "zh": "请给我一件外套。"
+  },
+  "d-boots-please": {
+    "en": "Boots, please.",
+    "zh": "请给我靴子。"
+  },
+  "d-umbrella-please": {
+    "en": "An umbrella, please.",
+    "zh": "请给我一把雨伞。"
+  },
+  "d-open": {
+    "en": "Little Bear opens the wardrobe. Let's get dressed for a little adventure!",
+    "zh": "小熊打开衣柜，我们穿戴好，准备一场小冒险！"
+  },
+  "d-hat-story": {
+    "en": "Here is a hat. Here is a coat. Little Bear wants to try them on.",
+    "zh": "这里有帽子，还有外套，小熊想试穿一下。"
+  },
+  "d-meet-two": {
+    "en": "A hat and a coat. Tap to meet them.",
+    "zh": "一顶帽子，一件外套。点图片认识它们。"
+  },
+  "d-first-dress": {
+    "en": "A hat, please. Put just the hat on Little Bear.",
+    "zh": "请给我帽子。先只给小熊戴上帽子。"
+  },
+  "d-free": {
+    "en": "Your turn to choose! What shall Little Bear wear or carry?",
+    "zh": "换你来决定！小熊穿什么、带什么？"
+  },
+  "d-tell": {
+    "en": "Show Little Bear some clothes. Can you name one thing?",
+    "zh": "给小熊看看衣物，能说出一样的名字吗？"
+  },
+  "d-put-on": {
+    "en": "Pretend to put on your hat. Now put on your coat!",
+    "zh": "假装戴上帽子，再假装穿上外套！"
+  },
+  "d-home-hat": {
+    "en": "Let's play a dress-up game with your grown-up!",
+    "zh": "和家人一起玩穿戴游戏吧！"
+  },
+  "d-rain-story": {
+    "en": "It's rainy in our story. Little Bear wants to try boots and carry an umbrella.",
+    "zh": "故事里下雨了，小熊想试试靴子，再撑一把雨伞。"
+  },
+  "d-rain-list": {
+    "en": "Boots and an umbrella, please. Just these two things for our story.",
+    "zh": "请给我靴子和一把雨伞，故事里这次只要这两样。"
+  },
+  "d-meet-more": {
+    "en": "Boots for your feet. An umbrella to carry. Tap and listen!",
+    "zh": "靴子穿在脚上，雨伞可以拿在手里。点图片听听！"
+  },
+  "d-home-rain": {
+    "en": "Find some clothes or pictures. Take turns asking for what you need.",
+    "zh": "找找衣物或图片，轮流说说你需要哪一样。"
+  },
+  "d-umbrella-act": {
+    "en": "Pretend to put on your boots. Now pretend to open your umbrella!",
+    "zh": "假装穿上靴子，再假装撑开雨伞！"
+  },
+  "d-fix-story": {
+    "en": "Little Bear asks for a hat and a coat. Oops! Puppy brings an umbrella instead.",
+    "zh": "小熊要帽子和外套。哎呀，小狗却拿来了一把雨伞。"
+  },
+  "d-fix-list": {
+    "en": "A hat and a coat, please. Take the umbrella back and help Little Bear get ready.",
+    "zh": "请给我帽子和外套。把雨伞收回去，帮小熊准备好吧。"
+  },
+  "d-meet-all": {
+    "en": "Hat, coat, boots, umbrella. Our dress-up friends are back!",
+    "zh": "帽子、外套、靴子、雨伞，穿戴小伙伴都来啦！"
+  },
+  "d-home-shop": {
+    "en": "Open a little dress-up shop. You choose what to ask for!",
+    "zh": "开一家小小穿戴店，你来决定想要哪一样！"
+  },
+  "r-wash": {
+    "en": "wash hands",
+    "zh": "洗手"
+  },
+  "r-brush": {
+    "en": "brush teeth",
+    "zh": "刷牙"
+  },
+  "r-eat": {
+    "en": "eat",
+    "zh": "吃东西"
+  },
+  "r-sleep": {
+    "en": "sleep",
+    "zh": "睡觉"
+  },
+  "r-wash-command": {
+    "en": "Wash your hands.",
+    "zh": "洗洗你的小手。"
+  },
+  "r-brush-command": {
+    "en": "Brush your teeth.",
+    "zh": "刷刷你的牙齿。"
+  },
+  "r-eat-command": {
+    "en": "Time to eat!",
+    "zh": "吃东西的时间到啦！"
+  },
+  "r-sleep-command": {
+    "en": "Time to sleep!",
+    "zh": "睡觉的时间到啦！"
+  },
+  "r-morning-story": {
+    "en": "Good morning! Little Bear is hungry. Breakfast is ready.",
+    "zh": "早上好！小熊饿了，早餐已经准备好。"
+  },
+  "r-wash-story": {
+    "en": "First Little Bear washes hands. Then Little Bear eats. Puppy joins in too!",
+    "zh": "小熊先洗手，再吃早餐，小狗也来一起吃！"
+  },
+  "r-meet-two": {
+    "en": "Wash hands. Eat. Two little things we do every day.",
+    "zh": "洗手，吃东西。每天会做的两件小事。"
+  },
+  "r-wash-eat": {
+    "en": "Wash your hands. Then eat. Listen, put the pictures in order, and pretend!",
+    "zh": "先洗手，再吃东西。听一听，排图片，再演一演！"
+  },
+  "r-choose": {
+    "en": "What shall we pretend to do? You choose a little action.",
+    "zh": "我们来演哪个动作？你来选一个。"
+  },
+  "r-tell": {
+    "en": "Show us your action, or tell Little Bear what to do.",
+    "zh": "演演你的动作，或告诉小熊该做什么。"
+  },
+  "r-rhyme": {
+    "en": "Wash, wash, wash your hands. Eat, eat, time to eat!",
+    "zh": "洗呀洗，洗小手。吃呀吃，开饭喽！"
+  },
+  "r-home-wash": {
+    "en": "At your next meal, try a little English together.",
+    "zh": "下次吃饭时，一起试着用一点英语吧。"
+  },
+  "r-night-story": {
+    "en": "The moon is up. Little Bear is getting ready for bed.",
+    "zh": "月亮出来了，小熊准备睡觉啦。"
+  },
+  "r-brush-story": {
+    "en": "Little Bear brushes teeth, then goes to sleep. Good night, Little Bear!",
+    "zh": "小熊刷刷牙，再去睡觉。晚安，小熊！"
+  },
+  "r-meet-night": {
+    "en": "Brush teeth. Sleep. Let's meet our bedtime actions.",
+    "zh": "刷牙，睡觉。认识两个睡前动作吧。"
+  },
+  "r-brush-sleep": {
+    "en": "Brush your teeth. Then sleep. Can you show the two actions?",
+    "zh": "先刷牙，再睡觉。你能演出这两个动作吗？"
+  },
+  "r-home-night": {
+    "en": "Help a toy get ready for bed. Say good night together.",
+    "zh": "帮玩具准备睡觉，再一起说晚安。"
+  },
+  "r-silly-story": {
+    "en": "Puppy mixes up Little Bear's bedtime pictures. Can you help tell the story again?",
+    "zh": "小狗弄乱了小熊的睡前图片，你能帮忙再讲一遍故事吗？"
+  },
+  "r-night-order": {
+    "en": "In this story, Little Bear washes hands, brushes teeth, then sleeps.",
+    "zh": "在这个故事里，小熊先洗手，再刷牙，最后睡觉。"
+  },
+  "r-meet-all": {
+    "en": "Wash hands, eat, brush teeth, sleep. Hello again, little actions!",
+    "zh": "洗手、吃东西、刷牙、睡觉。生活小动作，又见面啦！"
+  },
+  "r-order-cue": {
+    "en": "What happened in our bedtime story? Put those three pictures in order.",
+    "zh": "刚才的睡前故事里发生了什么？把那三张图片排好吧。"
+  },
+  "r-home-story": {
+    "en": "Tell a little story with a toy. Your grown-up can act it out!",
+    "zh": "和玩具编一个小故事，让家人来演一演！"
+  },
+  "r-day-story": {
+    "en": "Let's look at Little Bear's day, then make a pretend day of our own.",
+    "zh": "看看小熊的一天，再编一个我们自己的想象日！"
+  },
+  "r-day-order": {
+    "en": "In this little story: wash hands, eat, brush teeth, then sleep.",
+    "zh": "这个小故事的顺序是：洗手、吃东西、刷牙、睡觉。"
+  },
+  "r-day-cue": {
+    "en": "Put Little Bear's four story pictures in order.",
+    "zh": "把刚才小熊故事里的四张图片排好。"
+  },
+  "r-make-day": {
+    "en": "Now make your own pretend day. Choose three actions. You can repeat an action!",
+    "zh": "现在编自己的想象日，选三个动作，也可以重复！"
+  },
+  "r-follow": {
+    "en": "Your turn to lead. Show your grown-up some little actions!",
+    "zh": "换你来带领，给家人演演生活小动作！"
+  },
+  "r-home-day": {
+    "en": "Make a little plan with pictures. Take turns being the storyteller.",
+    "zh": "用图片编个小安排，轮流当讲故事的人。"
+  }
+}

@@ -2,12 +2,14 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { PracticeRecord, UserProfile, UserProgress } from '@/types'
 import { getNewlyEarnedBadges } from '@/data/rewards'
+import { AdventureRecord } from '@/types/adventure'
 
 interface UserStore {
   profile: UserProfile | null
   initializeUser: (name: string) => void
   updateProgress: (progress: UserProgress) => void
   recordPractice: (record: PracticeRecord) => void
+  recordAdventure: (record: AdventureRecord) => void
   addCoins: (amount: number) => void
   addStars: (amount: number) => void
   addBadge: (badgeId: string) => void
@@ -29,6 +31,8 @@ const createDefaultProfile = (name: string): UserProfile => ({
   badges: [],
   stickers: [],
   lessons: {},
+  adventures: [],
+  adventureCompleted: [],
   consecutiveDays: 1,
   lastActiveDate: new Date().toISOString(),
 })
@@ -71,6 +75,19 @@ export const useUserStore = create<UserStore>()(
             profile: {
               ...state.profile,
               practice: [...(state.profile.practice ?? []), record].slice(-PRACTICE_KEPT),
+            },
+          }
+        })
+      },
+
+      recordAdventure: (record: AdventureRecord) => {
+        set((state) => {
+          if (!state.profile) return state
+          return {
+            profile: {
+              ...state.profile,
+              adventures: [...(state.profile.adventures ?? []), record].slice(-160),
+              adventureCompleted: [...new Set([...(state.profile.adventureCompleted ?? []), ...(state.profile.adventures ?? []).filter(item => item.mode === 'lesson').map(item => item.lessonId), ...(record.mode === 'lesson' ? [record.lessonId] : [])])],
             },
           }
         })
@@ -207,6 +224,8 @@ export const useUserStore = create<UserStore>()(
               stickers: [],
               lessons: {},
               practice: [],
+              adventures: [],
+              adventureCompleted: [],
               consecutiveDays: 1,
               lastActiveDate: new Date().toISOString(),
             },
