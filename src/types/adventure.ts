@@ -14,7 +14,7 @@ export interface AdventureWord {
 
 export type AdventureRoutine = { word: AdventureWord; speech: AdventureSpeech }[]
 
-export type AdventureScene = 'picnic' | 'sharing' | 'move' | 'welcome' | 'oops' | 'workshop' | 'room' | 'pets' | 'weather' | 'wardrobe' | 'daily' | 'kitchen'
+export type AdventureScene = 'picnic' | 'sharing' | 'move' | 'welcome' | 'oops' | 'workshop' | 'room' | 'pets' | 'weather' | 'wardrobe' | 'daily' | 'kitchen' | 'feelings' | 'positions' | 'family' | 'park' | 'transport' | 'birthday' | 'shapes'
 export type AdventureObservation = 'independent' | 'supported' | 'participated' | 'unobserved' | 'later'
 export type AdventureSkill = 'listening' | 'understanding' | 'speaking' | 'transfer'
 export type AdventureDifficulty = 1 | 2 | 3
@@ -53,6 +53,7 @@ export interface AdventureChooseStep extends StepBase {
 
 export interface AdventureTogetherStep extends StepBase {
   kind: 'act' | 'speak' | 'transfer'
+  skill?: AdventureSkill
   model: AdventureSpeech
   image?: string
   modelImage?: string
@@ -62,6 +63,31 @@ export interface AdventureTogetherStep extends StepBase {
   sequenceFrom?: string
   outfitFrom?: string
   mealFrom?: string
+  buildFrom?: string
+}
+
+export interface AdventureLocateStep extends StepBase {
+  kind: 'locate'
+  scene: 'positions'
+  options: AdventureWord[]
+  replies: Record<string, AdventureSpeech>
+  target?: string
+  guided?: boolean
+}
+
+export interface AdventureBuildStep extends StepBase {
+  kind: 'build'
+  scene: 'family' | 'shapes' | 'birthday'
+  options: AdventureWord[]
+  replies: Record<string, AdventureSpeech>
+  slots: { id: string; x: number; y: number; width: number; height: number }[]
+  target?: Record<string, string>
+  guided?: boolean
+}
+
+export interface AdventureCreation {
+  step: AdventureBuildStep
+  placements: Record<string, string>
 }
 
 export interface AdventureServeStep extends StepBase {
@@ -131,7 +157,7 @@ export interface AdventureMissingStep extends StepBase {
 export type AdventureNewGameStep = AdventurePaintStep | AdventureSearchStep | AdventureMissingStep
 export type AdventureGameStep = AdventurePackStep | AdventureSortStep | AdventureSequenceStep
 export type AdventureStep = AdventureStoryStep | AdventureDiscoverStep | AdventureListenStep | AdventureChooseStep | AdventureTogetherStep | AdventureGameStep
-  | AdventureNewGameStep | AdventureDressStep | AdventureServeStep
+  | AdventureNewGameStep | AdventureDressStep | AdventureServeStep | AdventureLocateStep | AdventureBuildStep
 
 export interface AdventureLesson {
   id: string
@@ -167,6 +193,7 @@ export interface AdventureResponse {
   sequence?: string[]
   outfit?: string[]
   meal?: string[]
+  placements?: Record<string, string>
 }
 
 export interface AdventureRecord {

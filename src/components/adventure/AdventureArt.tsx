@@ -6,6 +6,7 @@ import { AdventureScene, AdventureWord } from '@/types/adventure'
 import AdventureNewArt from './AdventureNewArt'
 import AdventureDailyArt from './AdventureDailyArt'
 import AdventureKitchenArt from './AdventureKitchenArt'
+import AdventureWorldArt from './AdventureWorldArt'
 
 interface Props {
   scene: AdventureScene
@@ -21,6 +22,7 @@ export default function AdventureArt({ scene, item, celebrate = false, decorativ
   if (scene === 'workshop' || scene === 'room' || scene === 'pets') return <AdventureNewArt scene={scene} item={item} celebrate={celebrate} decorative={decorative} />
   if (scene === 'weather' || scene === 'wardrobe' || scene === 'daily') return <AdventureDailyArt scene={scene} item={item} outfit={outfit} celebrate={celebrate} decorative={decorative} />
   if (scene === 'kitchen') return <AdventureKitchenArt item={item} meal={meal} celebrate={celebrate} decorative={decorative} />
+  if (scene === 'feelings' || scene === 'positions' || scene === 'family' || scene === 'park' || scene === 'transport' || scene === 'birthday' || scene === 'shapes') return <AdventureWorldArt scene={scene} item={item} celebrate={celebrate} decorative={decorative} />
   const moving = scene === 'move'
   const sharing = scene === 'sharing' || scene === 'welcome' || scene === 'oops'
   const clubhouse = scene === 'welcome' || scene === 'oops'

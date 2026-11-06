@@ -12,11 +12,16 @@ import edge_tts
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXT = ROOT / 'src/data/adventureSpeech.json'
+EXPANSION_TEXT = ROOT / 'src/data/adventureExpansionSpeech.json'
 OUTPUT = ROOT / 'public/audio/adventure'
 
 
 async def main(force):
     lines = json.loads(TEXT.read_text())
+    expansion = json.loads(EXPANSION_TEXT.read_text())
+    if lines.keys() & expansion.keys():
+        raise ValueError('Adventure speech IDs must be unique across transcript files')
+    lines.update(expansion)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     transcript_file = OUTPUT / 'transcripts.json'
     previous = json.loads(transcript_file.read_text()) if transcript_file.exists() else {}

@@ -1,5 +1,8 @@
-import speech from './adventureSpeech.json'
+import baseSpeech from './adventureSpeech.json'
+import expansionSpeech from './adventureExpansionSpeech.json'
 import { AdventureListenStep, AdventureSpeech, AdventureStep, AdventureStoryStep, AdventureTheme, AdventureWord } from '@/types/adventure'
+
+const speech = { ...baseSpeech, ...expansionSpeech }
 
 export const say = (key: keyof typeof speech): AdventureSpeech => ({ text: speech[key], audioUrl: `/audio/adventure/${key}.mp3` })
 export const line = (en: string, zh: string, audioUrl: string): AdventureSpeech => ({ text: { en, zh }, audioUrl })

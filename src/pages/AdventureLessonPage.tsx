@@ -3,12 +3,14 @@ import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-
 import AdventureActivity from '@/components/adventure/AdventureActivity'
 import AdventureArt from '@/components/adventure/AdventureArt'
 import AdventureShell from '@/components/adventure/AdventureShell'
-import AdventureIcon from '@/components/adventure/AdventureIcon'
+import AdventureIcon, { AdventureIconName } from '@/components/adventure/AdventureIcon'
 import { ADVENTURE_THEMES, adventureSteps, findAdventure } from '@/data/adventures'
 import { useTranslation } from '@/stores/languageStore'
 import { useUserStore } from '@/stores/userStore'
 import { AdventureRecord, AdventureResponse } from '@/types/adventure'
 import { adventureSummary } from '@/utils/adventure'
+
+const THEME_ICONS: Record<string, AdventureIconName> = { picnic: 'choose', colors: 'paint', weather: 'weather', kitchen: 'kitchen', toys: 'search', pets: 'leaf', move: 'move', clothes: 'dress', routines: 'day', friends: 'talk', feelings: 'feelings', positions: 'locate', family: 'photo', park: 'move', transport: 'ride', birthday: 'party', shapes: 'build' }
 
 export default function AdventureLessonPage() {
   const { lessonId = '' } = useParams<{ lessonId: string }>()
@@ -83,7 +85,8 @@ export default function AdventureLessonPage() {
   const previousChoice = 'choiceFrom' in step ? lesson.steps.find(item => item.id === step.choiceFrom) : undefined
   const selectedId = responses.find(response => response.stepId === previousChoice?.id)?.selected
   const selected = previousChoice?.kind === 'choose' ? previousChoice.options.find(option => option.word.id === selectedId)
-    : previousChoice?.kind === 'paint' ? previousChoice.colors.find(color => color.word.id === selectedId) : undefined
+    : previousChoice?.kind === 'paint' ? previousChoice.colors.find(color => color.word.id === selectedId)
+      : previousChoice?.kind === 'locate' ? previousChoice.options.map(word => ({ word, reply: previousChoice.replies[word.id] })).find(option => option.word.id === selectedId) : undefined
   const previousRoutine = 'sequenceFrom' in step ? lesson.steps.find(item => item.id === step.sequenceFrom) : undefined
   const routine = previousRoutine?.kind === 'sequence' ? responses.find(response => response.stepId === previousRoutine.id)?.sequence?.map(id => {
     const word = previousRoutine.options.find(item => item.id === id)!
@@ -99,15 +102,18 @@ export default function AdventureLessonPage() {
     const word = previousMeal.options.find(item => item.id === id)!
     return { word, speech: previousMeal.replies[id] ?? word.speech }
   }) : undefined
+  const previousBuild = 'buildFrom' in step ? lesson.steps.find(item => item.id === step.buildFrom) : undefined
+  const placements = responses.find(response => response.stepId === previousBuild?.id)?.placements
+  const creation = previousBuild?.kind === 'build' && placements ? { step: previousBuild, placements } : undefined
   return (
     <AdventureShell lesson>
       <header className="adventure-lesson-header">
-        <div className="adventure-lesson-heading"><h1>{lesson.title[language]}</h1><span className="adventure-tag">{review ? text('Short review', '短复习') : <AdventureIcon name={theme.id === 'picnic' ? 'choose' : theme.id === 'move' ? 'move' : theme.id === 'colors' ? 'paint' : theme.id === 'toys' ? 'search' : theme.id === 'pets' ? 'leaf' : theme.id === 'weather' ? 'weather' : theme.id === 'clothes' ? 'dress' : theme.id === 'routines' ? 'day' : theme.id === 'kitchen' ? 'kitchen' : 'talk'} />}</span></div>
+        <div className="adventure-lesson-heading"><h1>{lesson.title[language]}</h1><span className="adventure-tag">{review ? text('Short review', '短复习') : <AdventureIcon name={THEME_ICONS[theme.id] ?? 'talk'} />}</span></div>
         <div className="adventure-progress" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={index + 1} aria-label={text('Story progress', '故事进度')}>
           {steps.map((item, position) => <span key={item.id} className={`adventure-progress-dot ${position < index ? 'is-past' : position === index ? 'is-current' : ''}`} />)}<span className="adventure-progress-label">{index + 1} / {steps.length}</span>
         </div>
       </header>
-      <AdventureActivity key={`${run}:${index}`} step={step} onComplete={complete} choice={selected} routine={routine} outfit={outfit} meal={meal} />
+      <AdventureActivity key={`${run}:${index}`} step={step} onComplete={complete} choice={selected} routine={routine} outfit={outfit} meal={meal} creation={creation} />
     </AdventureShell>
   )
 }

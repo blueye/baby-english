@@ -2,7 +2,7 @@ import { CSSProperties, useEffect, useRef, useState } from 'react'
 import { useTranslation } from '@/stores/languageStore'
 import { shuffleArray } from '@/utils/array'
 import { say } from '@/data/adventureContent'
-import { AdventureChooseStep, AdventureDiscoverStep, AdventureListenStep, AdventureObservation, AdventureResponse, AdventureRoutine, AdventureStep, AdventureStoryStep, AdventureTogetherStep, AdventureWord } from '@/types/adventure'
+import { AdventureChooseStep, AdventureCreation, AdventureDiscoverStep, AdventureListenStep, AdventureObservation, AdventureResponse, AdventureRoutine, AdventureStep, AdventureStoryStep, AdventureTogetherStep, AdventureWord } from '@/types/adventure'
 import AdventureArt from './AdventureArt'
 import AdventureIcon from './AdventureIcon'
 import { Cue, useNarration } from './AdventureAudio'
@@ -10,6 +10,7 @@ import AdventureGames from './AdventureGames'
 import AdventureNewGames from './AdventureNewGames'
 import AdventureDress from './AdventureDress'
 import AdventureServe from './AdventureServe'
+import AdventureBuilders, { AdventureBuildPicture } from './AdventureBuilders'
 
 type ActivityResult = Omit<AdventureResponse, 'stepId' | 'kind'>
 type Complete = (result: ActivityResult) => void
@@ -124,14 +125,18 @@ function Choose({ step, complete }: { step: AdventureChooseStep; complete: Compl
   )
 }
 
-function Together({ step, complete, choice, routine, outfit, meal }: { step: AdventureTogetherStep; complete: Complete; choice?: AdventureChooseStep['options'][number]; routine?: AdventureRoutine; outfit?: AdventureRoutine; meal?: AdventureRoutine }) {
+function Together({ step, complete, choice, routine, outfit, meal, creation }: { step: AdventureTogetherStep; complete: Complete; choice?: AdventureChooseStep['options'][number]; routine?: AdventureRoutine; outfit?: AdventureRoutine; meal?: AdventureRoutine; creation?: AdventureCreation }) {
   const audio = useNarration()
   const { language } = useTranslation()
   const [modeled, setModeled] = useState(false)
   const [observation, setObservation] = useState<AdventureObservation>('unobserved')
   const model = choice?.reply ?? step.model
-  const models = meal?.length ? meal.map(item => item.speech) : outfit?.length ? outfit.map(item => item.speech) : routine?.length ? routine.map(item => item.speech) : [model]
-  const skill = step.kind === 'act' ? 'listening' : step.kind === 'speak' ? 'speaking' : 'transfer'
+  const creationModels = creation?.step.slots.flatMap(slot => {
+    const word = creation.step.options.find(item => item.id === creation.placements[slot.id])
+    return word ? [creation.step.replies[word.id] ?? word.speech] : []
+  })
+  const models = creationModels?.length ? creationModels : meal?.length ? meal.map(item => item.speech) : outfit?.length ? outfit.map(item => item.speech) : routine?.length ? routine.map(item => item.speech) : [model]
+  const skill = step.skill ?? (step.kind === 'act' ? 'listening' : step.kind === 'speak' ? 'speaking' : 'transfer')
   const showModel = () => {
     setModeled(true)
     if (observation === 'independent') setObservation('supported')
@@ -147,14 +152,14 @@ function Together({ step, complete, choice, routine, outfit, meal }: { step: Adv
   ]
   return (
     <>
-      <div className="adventure-stage"><AdventureArt scene={step.scene} item={choice?.word} outfit={outfit?.map(item => item.word.id)} meal={meal?.map(item => item.word)} /></div>
+      {creation ? <div className="adventure-created-picture" aria-label={language === 'zh' ? '我刚做的作品' : 'My own picture'}><AdventureBuildPicture step={creation.step} placements={creation.placements} /></div> : <div className="adventure-stage"><AdventureArt scene={step.scene} item={choice?.word} outfit={outfit?.map(item => item.word.id)} meal={meal?.map(item => item.word)} /></div>}
       <Cue speech={step.cue} audio={audio} />
       {step.kind === 'transfer' && <div className="adventure-offline"><AdventureIcon name="home" size={42} /><p>{step.materials?.[language]}</p><p>{step.parentTip[language]}</p></div>}
       {choice && step.kind === 'speak' && <img className="adventure-model-image" src={choice.word.image} alt={choice.word.name[language]} />}
       {routine && <div className="adventure-sequence-example adventure-own-routine" aria-label={language === 'zh' ? '我编的动作串' : 'My own routine'}>{routine.map((item, index) => <div key={index}><span>{index + 1}</span><img src={item.word.image} alt={item.word.name[language]} /></div>)}</div>}
       {outfit && <div className="adventure-outfit-chosen" aria-label={language === 'zh' ? '我选的衣物' : 'My chosen clothes'}>{outfit.map(item => <img key={item.word.id} src={item.word.image} alt={item.word.name[language]} />)}</div>}
       {meal && <div className="adventure-meal-chosen" aria-label={language === 'zh' ? '我点的餐点' : 'My chosen breakfast'}>{meal.map((item, index) => <img key={index} src={item.word.image} alt={item.word.name[language]} />)}</div>}
-      {modeled && <div className="adventure-speech" role="status"><p>{models.map(item => item.text.en).join(' ')}</p>{step.modelImage && !outfit?.length && !meal?.length && <img className="adventure-model-image" src={step.modelImage} alt={language === 'zh' ? '一起做的示范' : 'A model to try together'} />}</div>}
+      {modeled && <div className="adventure-speech" role="status"><p>{models.map(item => item.text.en).join(' ')}</p>{step.modelImage && !outfit?.length && !meal?.length && !creation && <img className="adventure-model-image" src={step.modelImage} alt={language === 'zh' ? '一起做的示范' : 'A model to try together'} />}</div>}
       <div className="adventure-controls"><button className="adventure-secondary" onClick={showModel}><AdventureIcon name="sound" />{language === 'zh' ? '听一句示范' : 'Hear a model'}</button></div>
       <details className="adventure-parent">
         <summary>{language === 'zh' ? '给陪伴的大人 · 提示与观察' : 'For your grown-up · tips & observations'}</summary>
@@ -175,9 +180,9 @@ function Together({ step, complete, choice, routine, outfit, meal }: { step: Adv
   )
 }
 
-export default function AdventureActivity({ step, onComplete, choice, routine, outfit, meal }: { step: AdventureStep; onComplete: (response: AdventureResponse) => void; choice?: AdventureChooseStep['options'][number]; routine?: AdventureRoutine; outfit?: AdventureRoutine; meal?: AdventureRoutine }) {
+export default function AdventureActivity({ step, onComplete, choice, routine, outfit, meal, creation }: { step: AdventureStep; onComplete: (response: AdventureResponse) => void; choice?: AdventureChooseStep['options'][number]; routine?: AdventureRoutine; outfit?: AdventureRoutine; meal?: AdventureRoutine; creation?: AdventureCreation }) {
   const { language } = useTranslation()
-  const instruction = 'sequenceFrom' in step && step.sequenceFrom && !routine ? (language === 'zh' ? '试试故事里一个熟悉的动作，指一指、做一做、说一个词都可以。' : 'Try a familiar action from this story. You can point, move, or say a word.') : step.instruction[language]
+  const instruction = 'sequenceFrom' in step && step.sequenceFrom && !routine ? (language === 'zh' ? '试试故事里一个熟悉的动作，指一指、做一做、说一个词都可以。' : 'Try a familiar action from this story. You can point, move, or say a word.') : 'buildFrom' in step && step.buildFrom && !creation ? (language === 'zh' ? '选一个熟悉的图片或实物，指一指、说一个词或试试短句。' : 'Use a familiar picture or object. Point, say a word, or try a short sentence.') : step.instruction[language]
   const completed = useRef(false)
   const complete: Complete = result => {
     if (completed.current) return
@@ -195,7 +200,8 @@ export default function AdventureActivity({ step, onComplete, choice, routine, o
       {(step.kind === 'paint' || step.kind === 'search' || step.kind === 'missing') && <AdventureNewGames step={step} complete={complete} />}
       {step.kind === 'dress' && <AdventureDress step={step} complete={complete} />}
       {step.kind === 'serve' && <AdventureServe step={step} complete={complete} />}
-      {(step.kind === 'act' || step.kind === 'speak' || step.kind === 'transfer') && <Together step={step} complete={complete} choice={choice} routine={routine} outfit={outfit} meal={meal} />}
+      {(step.kind === 'locate' || step.kind === 'build') && <AdventureBuilders step={step} complete={complete} />}
+      {(step.kind === 'act' || step.kind === 'speak' || step.kind === 'transfer') && <Together step={step} complete={complete} choice={choice} routine={routine} outfit={outfit} meal={meal} creation={creation} />}
     </section>
   )
 }

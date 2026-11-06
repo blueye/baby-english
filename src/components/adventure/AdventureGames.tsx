@@ -163,7 +163,7 @@ function Sequence({ step, complete }: { step: AdventureSequenceStep; complete: C
     <>
       <Cue speech={step.cue} audio={game.audio} disabled={performing} />
       {game.modeled && <div className="adventure-game-example"><strong>{language === 'zh' ? (create ? '这是一种玩法，你可以换个顺序' : '和小熊一起按这个顺序试试') : (create ? 'One example; your order can be different' : 'Try this order with Little Bear')}</strong><div className="adventure-sequence-example">{step.order.map((id, index) => <div key={index}><span>{index + 1}</span><img src={step.options.find(word => word.id === id)!.image} alt={step.options.find(word => word.id === id)!.name[language]} /></div>)}</div></div>}
-      <div className="adventure-performance" aria-live="polite">{step.mode === 'story' && active ? <img src={active.image} alt={active.name[language]} /> : <AdventureArt scene={step.mode === 'story' || step.scene === 'daily' ? step.scene : 'move'} item={active} celebrate={game.done} />}</div>
+      <div className="adventure-performance" aria-live="polite">{step.mode === 'story' && active ? <img src={active.image} alt={active.name[language]} /> : <AdventureArt scene={step.mode === 'story' || step.scene === 'daily' || step.scene === 'park' || step.scene === 'shapes' ? step.scene : 'move'} item={active} celebrate={game.done} />}</div>
       <div className="adventure-sequence-slots" style={{ gridTemplateColumns: `repeat(${step.order.length}, minmax(0, 1fr))` }} aria-label={language === 'zh' ? '我排的顺序' : 'My order'}>
         {step.order.map((_, index) => {
           const word = step.options.find(item => item.id === answer[index])

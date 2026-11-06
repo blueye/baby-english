@@ -1,4 +1,4 @@
-export type AdventureIconName = 'sound' | 'leaf' | 'listen' | 'story' | 'choose' | 'move' | 'talk' | 'home' | 'help' | 'language' | 'sort' | 'order' | 'paint' | 'search' | 'missing' | 'weather' | 'dress' | 'day' | 'serve' | 'kitchen'
+export type AdventureIconName = 'sound' | 'leaf' | 'listen' | 'story' | 'choose' | 'move' | 'talk' | 'home' | 'help' | 'language' | 'sort' | 'order' | 'paint' | 'search' | 'missing' | 'weather' | 'dress' | 'day' | 'serve' | 'kitchen' | 'feelings' | 'locate' | 'photo' | 'ride' | 'party' | 'build'
 
 export default function AdventureIcon({ name, size = 23 }: { name: AdventureIconName; size?: number }) {
   return (
@@ -23,6 +23,12 @@ export default function AdventureIcon({ name, size = 23 }: { name: AdventureIcon
       {name === 'day' && <><circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 2M12 1v1m0 20v1M1 12h1m20 0h1" /></>}
       {name === 'serve' && <><ellipse cx="12" cy="13" rx="6" ry="5" /><path d="M2 2v5q0 4 3 4V2M3.5 11v11M22 2v9h-3V6q0-4 3-4Zm0 9v11" /></>}
       {name === 'kitchen' && <><path d="M6 16V9a4 4 0 0 1 1-8 6 6 0 0 1 10 0 4 4 0 0 1 1 8v7ZM6 20h12M9 9v4m6-4v4" /></>}
+      {name === 'feelings' && <><circle cx="12" cy="12" r="9" /><path d="M7 13q5 7 10 0M8 8h.01M16 8h.01" /></>}
+      {name === 'locate' && <><path d="m2 10 10-6 10 6-10 6Zm0 0v10l10 3 10-3V10M12 16v7" /><circle cx="12" cy="4" r="3" /></>}
+      {name === 'photo' && <><rect x="2" y="3" width="20" height="18" rx="3" /><circle cx="8" cy="9" r="2" /><path d="m4 18 5-5 4 3 4-7 4 9" /></>}
+      {name === 'ride' && <><rect x="3" y="3" width="18" height="16" rx="4" /><path d="M3 11h18M7 19v3m10-3v3M7 15h.01M17 15h.01M8 6h8" /></>}
+      {name === 'party' && <><path d="M4 22h16V12H4Zm-2-10h20M8 8V4m4 4V2m4 6V4M4 16q4 4 8 0 4 4 8 0" /></>}
+      {name === 'build' && <><circle cx="6" cy="17" r="4" /><path d="M14 13h8v8h-8ZM12 2l5 8H7Z" /></>}
     </svg>
   )
 }

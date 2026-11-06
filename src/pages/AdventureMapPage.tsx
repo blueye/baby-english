@@ -31,7 +31,7 @@ export default function AdventureMapPage() {
         <div>
           <span className="adventure-eyebrow">{text('A little English. A real little adventure.', '听一听，动一动，用英语一起玩。')}</span>
           <h1>{text('Little moments,', '和小熊一起，')}<br />{text('big adventures.', '把英语玩进生活。')}</h1>
-          <p>{text(`Paint a balloon. Make breakfast for friends. Dress Little Bear and plan a little day. ${ADVENTURE_THEMES.length} little places to listen, choose, move and talk together.`, `涂一只气球，给朋友准备早餐，帮小熊穿好衣物，再安排一天的小生活。在 ${ADVENTURE_THEMES.length} 个小天地里听懂、行动，慢慢说出自己的意思。`)}</p>
+          <p>{text(`Hide a toy. Build a little house. Make breakfast, meet family friends and decorate a party. ${ADVENTURE_THEMES.length} little places to listen, choose, move and talk together.`, `藏一个玩具，拼一座小屋，准备早餐，拍张合照，再布置一场派对。在 ${ADVENTURE_THEMES.length} 个小天地里听懂、行动，慢慢说出自己的意思。`)}</p>
           <button className="adventure-primary" onClick={() => navigate(`/play/lesson/${next.id}`)}>{completed.size ? text('Continue our story', '继续我们的故事') : text("Let's visit Little Bear", '去找小熊玩')} <span aria-hidden="true">→</span></button>
           <div className="adventure-tags"><span className="adventure-tag">{text('Ages 4–5 · with a grown-up', '4–5 岁 · 家人一起玩')}</span><span className="adventure-tag">{text(`${lessons.length} short stories`, `${lessons.length} 节生活小故事`)}</span><span className="adventure-tag">{text('A word or a gesture counts', '单词、动作都能参与')}</span></div>
         </div>

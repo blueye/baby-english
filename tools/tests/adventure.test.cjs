@@ -18,13 +18,13 @@ const themes = ADVENTURE_THEMES
 const lessons = themes.flatMap(theme => theme.lessons)
 const record = (day, mode = 'lesson', lessonId = 'picnic-1') => ({ themeId: 'picnic', lessonId, mode, completedAt: `${day}T12:00:00+08:00`, responses: [] })
 
-test('thirty-seven stories retain all original places and add Little Bear’s kitchen', () => {
-  assert.equal(themes.length, 10)
-  assert.deepEqual(Object.fromEntries(themes.map(theme => [theme.id, theme.lessons.length])), { picnic: 3, colors: 3, weather: 3, kitchen: 4, toys: 4, pets: 4, move: 4, clothes: 3, routines: 4, friends: 5 })
-  assert.deepEqual(themes.map(theme => theme.difficulty), [1, 1, 1, 2, 2, 2, 2, 2, 3, 3])
-  assert.equal(lessons.length, 37)
-  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 37)
-  for (const [id, count] of [['picnic', 3], ['colors', 3], ['weather', 3], ['toys', 4], ['pets', 4], ['move', 4], ['clothes', 3], ['routines', 4], ['friends', 5]]) {
+test('sixty-one stories retain all original places and complete the seven proposed themes', () => {
+  assert.equal(themes.length, 17)
+  assert.deepEqual(Object.fromEntries(themes.map(theme => [theme.id, theme.lessons.length])), { picnic: 3, colors: 3, weather: 3, feelings: 4, family: 3, kitchen: 4, toys: 4, pets: 4, move: 4, clothes: 3, positions: 4, park: 3, transport: 3, birthday: 3, shapes: 4, routines: 4, friends: 5 })
+  assert.deepEqual(themes.map(theme => theme.difficulty), [...Array(5).fill(1), ...Array(10).fill(2), ...Array(2).fill(3)])
+  assert.equal(lessons.length, 61)
+  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 61)
+  for (const [id, count] of [['picnic', 3], ['colors', 3], ['weather', 3], ['kitchen', 4], ['toys', 4], ['pets', 4], ['move', 4], ['clothes', 3], ['routines', 4], ['friends', 5]]) {
     assert.deepEqual(themes.find(theme => theme.id === id).lessons.map(lesson => lesson.id), Array.from({ length: count }, (_, i) => `${id}-${i + 1}`))
   }
   const sizes = ['picnic', 'move', 'friends'].map(id => themes.find(theme => theme.id === id).lessons.reduce((total, lesson) => total + lesson.steps.length, 0))
@@ -32,17 +32,18 @@ test('thirty-seven stories retain all original places and add Little Bear’s ki
   for (const lesson of lessons) {
     assert.equal(new Set(lesson.steps.map(step => step.id)).size, lesson.steps.length)
     for (const kind of ['story', 'discover', 'listen', 'speak', 'transfer']) assert.ok(lesson.steps.some(step => step.kind === kind), `${lesson.id} lacks ${kind}`)
-    assert.ok(lesson.steps.some(step => step.kind === 'choose' || (step.kind === 'sequence' && step.mode === 'create') || (step.kind === 'paint' && !step.target) || (step.kind === 'dress' && !step.target) || (step.kind === 'serve' && !step.requests)), `${lesson.id} lacks a free choice`)
+    assert.ok(lesson.steps.some(step => step.kind === 'choose' || (step.kind === 'sequence' && step.mode === 'create') || (['paint', 'dress', 'locate', 'build'].includes(step.kind) && !step.target) || (step.kind === 'serve' && !step.requests)), `${lesson.id} lacks a free choice`)
     assert.equal(lesson.steps.at(-1).kind, 'transfer')
     assert.ok(lesson.steps.length <= 10)
     assert.ok([1, 2, 3].includes(lesson.difficulty))
     for (const step of lesson.steps) {
       if (step.kind === 'listen') assert.equal(step.options.filter(word => word.id === step.target).length, 1)
       if (step.kind === 'choose') assert.ok(step.options.every(option => !Object.hasOwn(option, 'correct')))
-      if (step.choiceFrom) assert.ok(lesson.steps.slice(0, lesson.steps.indexOf(step)).some(item => (item.kind === 'choose' || (item.kind === 'paint' && !item.target)) && item.id === step.choiceFrom))
+      if (step.choiceFrom) assert.ok(lesson.steps.slice(0, lesson.steps.indexOf(step)).some(item => (item.kind === 'choose' || (['paint', 'locate'].includes(item.kind) && !item.target)) && item.id === step.choiceFrom))
       if (step.sequenceFrom) assert.ok(lesson.steps.some(item => item.kind === 'sequence' && item.mode === 'create' && item.id === step.sequenceFrom))
       if (step.outfitFrom) assert.ok(lesson.steps.slice(0, lesson.steps.indexOf(step)).some(item => item.kind === 'dress' && !item.target && item.id === step.outfitFrom))
       if (step.mealFrom) assert.ok(lesson.steps.slice(0, lesson.steps.indexOf(step)).some(item => item.kind === 'serve' && !item.requests && item.id === step.mealFrom))
+      if (step.buildFrom) assert.ok(lesson.steps.slice(0, lesson.steps.indexOf(step)).some(item => item.kind === 'build' && !item.target && item.id === step.buildFrom))
       if (step.kind === 'discover') assert.ok(step.words.length <= 4)
       if (step.kind === 'pack' || step.kind === 'serve') {
         assert.equal(new Set(step.options.map(word => word.id)).size, step.options.length)
@@ -98,6 +99,25 @@ test('thirty-seven stories retain all original places and add Little Bear’s ki
           assert.ok(step.target.every(id => ids.includes(id)))
         }
       }
+      if (step.kind === 'locate') {
+        const ids = step.options.map(word => word.id)
+        assert.ok(ids.length >= 2 && ids.length <= 4)
+        assert.equal(new Set(ids).size, ids.length)
+        assert.ok(ids.every(id => ['in', 'on', 'under', 'behind'].includes(id) && step.replies[id]))
+        if (step.target) assert.ok(ids.includes(step.target))
+      }
+      if (step.kind === 'build') {
+        assert.ok(step.options.length >= 2 && step.options.length <= 4)
+        assert.equal(new Set(step.options.map(word => word.id)).size, step.options.length)
+        assert.equal(new Set(step.slots.map(slot => slot.id)).size, step.slots.length)
+        assert.ok(step.slots.length >= 2 && step.slots.length <= 4)
+        assert.ok(step.slots.every(slot => [slot.x, slot.y, slot.width, slot.height].every(Number.isFinite) && slot.x >= 0 && slot.y >= 0 && slot.width > 0 && slot.height > 0 && slot.x + slot.width <= 100 && slot.y + slot.height <= 100))
+        assert.ok(step.options.every(word => step.replies[word.id]?.audioUrl && step.replies[word.id]?.text.en))
+        if (step.target) {
+          assert.deepEqual(Object.keys(step.target).sort(), step.slots.map(slot => slot.id).sort())
+          assert.ok(Object.values(step.target).every(id => step.options.some(word => word.id === id)))
+        }
+      }
     }
   }
 })
@@ -114,7 +134,10 @@ test('every course image and English audio exists, and new audio matches the tra
     assert.ok(fs.existsSync(file), `Missing ${ref}`)
     assert.ok(fs.statSync(file).size > 0, `Empty ${ref}`)
   }
-  const source = JSON.parse(fs.readFileSync(path.join(root, 'src/data/adventureSpeech.json')))
+  const base = JSON.parse(fs.readFileSync(path.join(root, 'src/data/adventureSpeech.json')))
+  const expansion = JSON.parse(fs.readFileSync(path.join(root, 'src/data/adventureExpansionSpeech.json')))
+  assert.ok(Object.keys(expansion).every(key => !Object.hasOwn(base, key)))
+  const source = { ...base, ...expansion }
   const generated = JSON.parse(fs.readFileSync(path.join(root, 'public/audio/adventure/transcripts.json')))
   for (const [id, line] of Object.entries(source)) assert.equal(generated[id], line.en, `Stale speech: ${id}`)
 })
@@ -149,13 +172,51 @@ test('spaced review uses distinct calendar days; same-day replays cannot acceler
 test('review omits introductions and keeps an expression opportunity and offline transfer', () => {
   for (const lesson of lessons) {
     const steps = adventureSteps(lesson, true)
-    assert.ok(steps.every(step => !['story', 'discover', 'choose'].includes(step.kind) && !(['paint', 'dress'].includes(step.kind) && !step.target) && !(step.kind === 'serve' && !step.requests)))
+    assert.ok(steps.every(step => !['story', 'discover', 'choose'].includes(step.kind) && !(['paint', 'dress', 'locate', 'build'].includes(step.kind) && !step.target) && !(step.kind === 'serve' && !step.requests)))
     assert.ok(steps.some(step => step.kind === 'speak'))
     assert.equal(steps.at(-1).kind, 'transfer')
-    const games = steps.filter(step => ['pack', 'sort', 'sequence', 'paint', 'search', 'missing', 'dress', 'serve'].includes(step.kind))
+    const games = steps.filter(step => ['pack', 'sort', 'sequence', 'paint', 'search', 'missing', 'dress', 'serve', 'locate', 'build'].includes(step.kind))
     assert.ok(games.length <= 1)
     assert.ok(games.every(step => !step.guided && step.mode !== 'create'))
   }
+})
+
+test('new themes recycle a few words, preserve genuine personal choices and retain actual creations for expression', () => {
+  const expected = { feelings: [['happy', 'sad'], ['angry', 'tired']], positions: [['in', 'on'], ['under', 'behind']], family: [['mom', 'dad'], ['grandma', 'grandpa']], park: [['swing', 'slide'], ['run', 'stop']], transport: [['car', 'bus'], ['bike', 'train']], birthday: [['cake', 'gift'], ['candle', 'balloon']] }
+  for (const [id, introductions] of Object.entries(expected)) {
+    const theme = themes.find(item => item.id === id)
+    assert.deepEqual(theme.lessons.slice(0, 2).map(lesson => lesson.steps.find(step => step.kind === 'discover').words.map(word => word.id)), introductions)
+    for (const lesson of theme.lessons) {
+      if (id === 'feelings') {
+        const personal = lesson.steps.find(step => step.id === 'my-feeling')
+        assert.equal(personal.kind, 'choose')
+        assert.ok(personal.options.every(option => !Object.hasOwn(option, 'correct')))
+        assert.equal(lesson.steps.find(step => step.id === 'tell-feeling').choiceFrom, personal.id)
+      }
+    }
+  }
+  const soundGame = lessons.find(lesson => lesson.id === 'transport-2').steps.find(step => step.id === 'ride-sound-rhyme')
+  assert.equal(soundGame.skill, 'understanding')
+  const ownGame = lessons.find(lesson => lesson.id === 'park-3')
+  assert.equal(ownGame.steps.find(step => step.id === 'act-my-game').skill, 'understanding')
+  assert.equal(ownGame.steps.find(step => step.id === 'tell-my-game').skill, 'speaking')
+  for (const lesson of lessons) {
+    for (const step of lesson.steps.filter(item => item.buildFrom)) {
+      const source = lesson.steps.find(item => item.id === step.buildFrom)
+      assert.equal(source.kind, 'build')
+      assert.equal(source.target, undefined)
+      assert.ok(!adventureSteps(lesson, true).some(item => item.id === source.id))
+    }
+  }
+})
+
+test('color-and-shape prompts cannot be answered by matching only one feature', () => {
+  const task = lessons.find(lesson => lesson.id === 'shapes-3').steps.find(step => step.id === 'red-circle-request')
+  assert.equal(task.target, 'red-circle')
+  assert.deepEqual(new Set(task.options.map(word => word.id)), new Set(['red-circle', 'blue-circle', 'red-square']))
+  const pattern = lessons.find(lesson => lesson.id === 'shapes-4').steps.find(step => step.id === 'shape-path')
+  assert.equal(pattern.mode, 'actions')
+  assert.deepEqual(pattern.order, ['circle', 'square', 'circle'])
 })
 
 test('everyday places introduce two words at a time and keep the child’s actual outfit for expression', () => {
