@@ -11,7 +11,7 @@ interface FlashCardsProps {
 }
 
 /** 宽屏每行几张卡；Tailwind 只认完整写出的类名，所以列出来 */
-const ROW_CLASS: Record<number, string> = { 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }
+const ROW_CLASS: Record<number, string> = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'md:grid-cols-4', 5: 'md:grid-cols-5' }
 
 /**
  * FlashCards Component（认一认）

@@ -185,10 +185,10 @@ const LessonPage: React.FC = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-6">
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-purple-50 p-3 sm:p-6">
             <div className="max-w-7xl mx-auto">
                 {/* Top Bar */}
-                <div className="mb-6 flex items-center justify-between">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <Button
                         onClick={() => {
                             resetGame()
@@ -200,7 +200,7 @@ const LessonPage: React.FC = () => {
                         {t('exit')}
                     </Button>
 
-                    <div className="flex-1 mx-8">
+                    <div className="order-3 w-full sm:order-none sm:w-auto sm:flex-1 sm:mx-8">
                         <ProgressBar
                             current={gameState.currentStageIndex + 1}
                             total={lesson.stages.length}
@@ -209,13 +209,13 @@ const LessonPage: React.FC = () => {
                         />
                     </div>
 
-                    <div className="text-xl font-bold bg-white px-6 py-3 rounded-2xl shadow">
+                    <div className="max-w-full text-lg sm:text-xl font-bold bg-white px-3 sm:px-6 py-3 rounded-2xl shadow">
                         {getLocalizedText(lesson.title, language)}
                     </div>
                 </div>
 
                 {/* Stage Content */}
-                <div className="bg-white rounded-3xl shadow-2xl p-8">
+                <div className="bg-white rounded-3xl shadow-2xl p-3 sm:p-8">
                     {currentStage.type === 'listen-tap' && (
                         <ListenTap
                             key={currentStage.id}

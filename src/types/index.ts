@@ -20,6 +20,7 @@ export type ThemeType =
   | 'Seasons'
   | 'Bingo'
   | 'Marriage'
+  | 'AnimalBand'
   | 'Phonics1'
   | 'Vehicles'
 
@@ -111,7 +112,7 @@ export interface LessonStage {
   scenes?: StoryScene[] // For story stages
   finale?: { text: BilingualText; audioUrl: string } // Closing line of photo-tap, count-tap and paint
   revealImage?: string // For paint: the colored picture shown after the right pot is picked
-  rowOf?: number // For flash-cards: cards per row on wide screens (3, 4 or 5, default 5), e.g. a letter and its three keywords
+  rowOf?: number // For flash-cards: cards per row on wide screens (2, 3, 4 or 5, default 5), e.g. a letter and its three keywords
   labels?: 'hide' | 'quiet' // For listen-tap, find-all and memory-match: 'hide' drops the words under the pictures when they would give the answer away; 'quiet' shows them small and gray for the grown-up (find-all adds a button to hide them)
   graphemes?: Grapheme[] // For blend and build-word: the sounds of the word in order
   wordAudio?: string // For blend: the word read slowly then normally; for build-word: sounded out then read

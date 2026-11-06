@@ -31,11 +31,11 @@ const ThemePage: React.FC = () => {
         <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 p-6">
             <div className="max-w-4xl mx-auto">
                 {/* Header */}
-                <div className="flex items-center justify-between gap-4 mb-8">
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                     <Button onClick={() => navigate(mapPathOf(themeId))} variant="outline" size="medium">
                         {mapPathOf(themeId) === '/phonics' ? t('backToPhonics') : t('backToMap')}
                     </Button>
-                    <h1 className="text-4xl font-bold flex items-center gap-3">
+                    <h1 className="order-3 w-full min-w-0 text-3xl md:order-none md:w-auto md:text-4xl font-bold flex items-center gap-3">
                         <span>{theme.icon}</span>
                         {t(theme.nameKey)}
                     </h1>

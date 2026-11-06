@@ -1,0 +1,13 @@
+{
+  "word-elephant": { "en": "Elephant.", "zh": "大象。" },
+  "word-octopus": { "en": "Octopus.", "zh": "章鱼。" },
+  "see-elephant": { "en": "I can see an elephant.", "zh": "我能看见一头大象。" },
+  "see-octopus": { "en": "I can see an octopus.", "zh": "我能看见一只章鱼。" },
+  "elephant-gray": { "en": "The elephant is gray.", "zh": "这头大象是灰色的。" },
+  "find-elephant": { "en": "Where is the elephant?", "zh": "大象在哪里？" },
+  "find-octopus": { "en": "Where is the octopus?", "zh": "章鱼在哪里？" },
+  "play-together": { "en": "An elephant and an octopus. Let's play together!", "zh": "一头大象和一只章鱼。我们一起演奏吧！" },
+  "paint-gray": { "en": "The elephant is gray. Find gray!", "zh": "这头大象是灰色的。找找灰色吧！" },
+  "read-words": { "en": "Elephant. Octopus.", "zh": "大象。章鱼。" },
+  "elephant-lines": { "en": "I can see an elephant. The elephant is gray.", "zh": "我能看见一头大象。这头大象是灰色的。" }
+}

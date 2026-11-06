@@ -32,6 +32,7 @@ export const S1_THEMES: ThemeInfo[] = [
     { id: 'seasons', nameKey: 'theme.seasons', icon: '⛄', lessons: 5, alwaysUnlocked: true },
     { id: 'bingo', nameKey: 'theme.bingo', icon: '👏', lessons: 6, alwaysUnlocked: true },
     { id: 'marriage', nameKey: 'theme.marriage', icon: '💍', lessons: 5, alwaysUnlocked: true },
+    { id: 'animalband', nameKey: 'theme.animalband', icon: '🥁', lessons: 7, alwaysUnlocked: true },
 ]
 
 /** 自然拼读是单独的一条线（/phonics 页面），按单元顺序解锁，第一单元随时可进；课程设计见 docs/phonics-curriculum.md */

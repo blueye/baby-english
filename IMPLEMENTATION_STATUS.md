@@ -54,6 +54,7 @@
 - [x] S1-Seasons 5课数据 (课本 It's Fun 单元: spring, flowers, summer, stream, fish, fall, leaves, winter, snow, crying；Unit 4 句型 It's winter. It's snowing. / I like colorful snow. / Oh, my! I am crying.；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
 - [x] S1-Bingo 6课数据 (课堂儿歌 Bingo，唱到被换掉的字母改做动作: clap, jump, pat your head, pat your legs, pat your tummy；句型 Clap your hands. / Jump up and down. / Pat your head. / Pat your legs. / Pat your tummy.；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 跟着做)
 - [x] S1-Marriage 5课数据 (课本 Marry Me 单元 Unit 1-4 复习: love, marry, teddy bear, shout, voice, throw, talk, milk, ring, veil；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
+- [x] S1-AnimalBand 7课数据 (The animal band：elephant、octopus，句型 I can see an elephant. / The elephant is gray.；配套原创短故事 / 认一认 / 听一听 / 一起读 / 涂灰色 / 翻牌配对 / 家庭重读与新词练习)
 - [x] 自然拼读第 1 单元 7课数据 (s a t p i n，课程设计见 `docs/phonics-curriculum.md`；每课按复习、新内容、认词、合音（跟我练/自己试）、拆音或拼词循环：认识 s a t p / 认识 i n / a 还是 i / 拼一拼 / 自己拼 / 故事 Nat and Pip / 单元小测)
 - [x] 小熊生活岛另有 61 节课程、514 个活动环节、511 段英文提示音；保留装篮、分类、排序、涂色、寻物、记忆、穿戴、配餐和动作编排，新增位置搬家、合照、形状小屋及派对图画工坊；表达沿用实际穿搭、动作、餐点、位置与作品，个人心情及自由选择不设标准答案，节奏模仿与车声不视作独立英语听懂证据；复习最多穿插一个独立动手任务，原课程完成记录兼容；玩法与维护说明见 `docs/life-island.md`，运行 `npm run test:adventure` 验证内容资源、操作判定和复习记录边界
 - [x] 勋章系统数据配置 (14个勋章)
@@ -85,7 +86,7 @@
 - **组件数量**: 17 个
 - **页面数量**: 6 个
 - **状态Store**: 2 个
-- **课程数据**: **103 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 6 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + Phonics 1 7)
+- **课程数据**: **110 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 6 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + AnimalBand 7 + Phonics 1 7)
 - **交互类型**: **15 种** (全部完成，新增拼读用的 blend、build-word)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)

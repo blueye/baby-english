@@ -385,6 +385,14 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  'sticker-animalband-octopus': {
+    id: 'sticker-animalband-octopus',
+    name: '章鱼小乐手',
+    image: '/images/animalband/octopus.svg',
+    theme: 'AnimalBand',
+    rarity: 'common',
+  },
+
   // Bingo theme stickers
   'sticker-bingo-dog': {
     id: 'sticker-bingo-dog',

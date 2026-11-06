@@ -1,0 +1,11 @@
+@keyframes animal-band-rock { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes animal-band-wave { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes animal-band-float { 0%, 100% { transform: translateY(0); opacity: .7; } 50% { transform: translateY(-7px); opacity: 1; } }
+.animal-band-elephant { transform-origin: 0 -50px; animation: animal-band-rock 2.4s ease-in-out infinite; }
+.animal-band-arm { transform-origin: 0 -50px; animation: animal-band-wave 1.8s ease-in-out infinite; animation-delay: var(--arm-delay); }
+.animal-band-shakers { transform-origin: 0 -40px; animation: animal-band-wave 1.2s ease-in-out infinite; }
+.animal-band-drum { animation: animal-band-float 1.2s ease-in-out infinite; }
+.animal-band-notes { animation: animal-band-float 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+    .animal-band-elephant, .animal-band-arm, .animal-band-shakers, .animal-band-drum, .animal-band-notes { animation: none; }
+}

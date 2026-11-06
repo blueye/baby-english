@@ -1,4 +1,5 @@
 import { animalsLessons } from './lessons/animals'
+import { animalBandLessons } from './lessons/animalband'
 import { bingoLessons } from './lessons/bingo'
 import { bodyLessons } from './lessons/body'
 import { colorsLessons } from './lessons/colors'
@@ -32,6 +33,7 @@ const LESSON_LIST: LessonConfig[] = [
   ...seasonsLessons,
   ...bingoLessons,
   ...marriageLessons,
+  ...animalBandLessons,
   ...phonics1Lessons,
 ]
 
