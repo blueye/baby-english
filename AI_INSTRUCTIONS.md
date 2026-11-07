@@ -155,13 +155,8 @@ const lessonConfig = {
 
 1. 参考 `requirements.md` 第 8 章（完整规则）
 2. 星星评级：
-   - 3 星：错误 ≤ 2 + 完成语音
-   - 2 星：错误 ≤ 5
-   - 1 星：完成即可
-3. 积分公式：
-   ```javascript
-   const points = correctCount * 10 + voiceSuccessCount * 10 + (consecutiveCorrect >= 3 ? 10 : 0);
-   ```
+   - 见 `src/utils/scoring.ts`：按每关错误次数打分，整课平均分 ≥ 0.9 得 3 星，≥ 0.6 得 2 星，否则 1 星
+3. 金币：每关 10 × 该关得分，不计分的关给满
 
 #### 实现课程地图页面
 
