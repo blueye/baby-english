@@ -403,6 +403,15 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // Hear theme stickers
+  'sticker-hear-rooster': {
+    id: 'sticker-hear-rooster',
+    name: '喔喔叫的公鸡',
+    image: '/images/hear/rooster.svg',
+    theme: 'Hear',
+    rarity: 'common',
+  },
+
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',
     name: '章鱼小乐手',

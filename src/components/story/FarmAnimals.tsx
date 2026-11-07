@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 import { Dog } from './Pets'
 
 /**
- * 农场主题的八种动物，风格与宠物、动物园一致。
+ * 农场主题的八种动物，风格与宠物、动物园一致；另有儿歌 "What Do You Hear?" 里的公鸡。
  *
  * 坐标原点都在脚底中间；除小狗（沿用宠物主题，坐着朝向观众）外都画侧面并朝左。
  * 大致尺寸见 farmThings.ts 的 FARM_BOX。带 animate 参数的部件（甩尾巴）在单词卡里不开启。
@@ -162,6 +162,33 @@ export function Chicken() {
             <polygon points="-42,-74 -54,-70 -42,-66" fill="#F2A93B" />
             <ellipse cx={-40} cy={-60} rx={4} ry={6} fill="#E53935" />
             <Eye x={-28} y={-76} r={3.5} />
+        </g>
+    )
+}
+
+/** 公鸡：比母鸡高大，红冠子和肉垂更大，尾巴是几根弯弯的长羽毛 */
+export function Rooster({ animate = false }: { animate?: boolean }) {
+    const feather = '#E8833A'
+    const dark = '#C0602A'
+    const neck = '#F6B940'
+    const red = '#E53935'
+    return (
+        <g>
+            <path d="M -8 -34 V -6 M 10 -34 V -6 M -16 -4 H -2 M 4 -4 H 18" stroke="#F2A93B" strokeWidth={5} strokeLinecap="round" />
+            <Swing deg={6} x={34} y={-60} on={animate}>
+                <path d="M 30 -58 Q 50 -136 96 -110 Q 64 -108 46 -50 Z" fill="#2E8B57" />
+                <path d="M 34 -54 Q 66 -120 104 -84 Q 70 -90 46 -44 Z" fill="#1F6F8B" />
+                <path d="M 36 -48 Q 74 -84 98 -50 Q 70 -62 44 -38 Z" fill={red} />
+            </Swing>
+            <ellipse cx={6} cy={-56} rx={40} ry={30} fill={feather} />
+            <ellipse cx={14} cy={-56} rx={22} ry={15} fill={dark} />
+            <path d="M 2 -52 Q 14 -46 28 -52 M 4 -60 Q 16 -54 30 -60" stroke={feather} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+            <path d="M -42 -104 Q -52 -72 -34 -60 Q -12 -52 -6 -70 Q -6 -94 -16 -112 Z" fill={neck} />
+            <circle cx={-28} cy={-108} r={17} fill={feather} />
+            <path d="M -46 -120 q 0 -14 10 -8 q 2 -16 12 -6 q 4 -14 12 -2 q 8 -6 6 6 Z" fill={red} />
+            <polygon points="-43,-111 -58,-105 -43,-99" fill="#F2A93B" />
+            <ellipse cx={-41} cy={-91} rx={5} ry={9} fill={red} />
+            <Eye x={-32} y={-111} r={3.5} />
         </g>
     )
 }

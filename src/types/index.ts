@@ -23,6 +23,7 @@ export type ThemeType =
   | 'House'
   | 'Market'
   | 'AnimalBand'
+  | 'Hear'
   | 'Phonics1'
   | 'Vehicles'
 

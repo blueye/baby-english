@@ -7,6 +7,7 @@ import { familyLessons } from './lessons/family'
 import { farmLessons } from './lessons/farm'
 import { fruitsLessons } from './lessons/fruits'
 import { habitLessons } from './lessons/habit'
+import { hearLessons } from './lessons/hear'
 import { houseLessons } from './lessons/house'
 import { lettersLessons } from './lessons/letters'
 import { marketLessons } from './lessons/market'
@@ -38,6 +39,7 @@ const LESSON_LIST: LessonConfig[] = [
   ...houseLessons,
   ...marketLessons,
   ...animalBandLessons,
+  ...hearLessons,
   ...phonics1Lessons,
 ]
 

@@ -17,9 +17,10 @@ import * as Phonics from './phonicsScenes'
 import * as Social from './socialScenes'
 import * as Things from './thingsScenes'
 import * as TheAnimalBand from './theAnimalBandScenes'
+import * as WhatDoYouHear from './whatDoYouHearScenes'
 import * as Zoo from './zooScenes'
 
-/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts 和 house.ts 的 songStage、family.ts 的 storyStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts、marriage.ts 和 market.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
+/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts、house.ts 和 hear.ts 的 songStage、family.ts 的 storyStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts、marriage.ts 和 market.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
 export const STORY_SCENES: Record<string, React.FC> = {
     'animalband-elephant': TheAnimalBand.ElephantScene,
     'animalband-gray': TheAnimalBand.GrayScene,
@@ -53,6 +54,12 @@ export const STORY_SCENES: Record<string, React.FC> = {
     'market-go': GoToTheMarket.GoScene,
     'market-market': GoToTheMarket.MarketScene,
     'market-shop': GoToTheMarket.ShopScene,
+    'hear-dog': WhatDoYouHear.DogScene,
+    'hear-cat': WhatDoYouHear.CatScene,
+    'hear-duck': WhatDoYouHear.DuckScene,
+    'hear-rooster': WhatDoYouHear.RoosterScene,
+    'hear-pig': WhatDoYouHear.PigScene,
+    'hear-elephant': WhatDoYouHear.ElephantScene,
     'fun-spring': ItsFun.SpringScene,
     'fun-flowers': ItsFun.FlowersScene,
     'fun-summer': ItsFun.SummerScene,
