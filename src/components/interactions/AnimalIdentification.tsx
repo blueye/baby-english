@@ -143,10 +143,8 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
                         const isPlaying = playingAudioId === option.id
 
                         return (
-                            <motion.button
+                            <motion.div
                                 key={option.id}
-                                onClick={() => handleOptionClick(option.id)}
-                                disabled={feedback !== null}
                                 whileHover={{ scale: feedback ? 1 : 1.02 }}
                                 whileTap={{ scale: feedback ? 1 : 0.98 }}
                                 animate={
@@ -158,9 +156,7 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
                                         : {}
                                 }
                                 className={`
-                    relative flex items-center justify-between
-                    min-h-[56px] px-6 py-4 rounded-2xl
-                    text-lg font-semibold text-left
+                    relative flex items-stretch min-h-[80px] rounded-2xl overflow-hidden
                     transition-all duration-300
                     ${isCorrect
                                         ? 'bg-green-500 text-white shadow-lg'
@@ -168,65 +164,68 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
                                             ? 'bg-red-400 text-white'
                                             : shouldHighlight
                                                 ? 'bg-yellow-200 border-4 border-yellow-400 text-gray-800 animate-pulse'
-                                                : 'bg-white text-gray-800 hover:bg-blue-50 shadow-md'
+                                                : 'bg-white text-gray-800 shadow-md'
                                     }
-                    ${feedback ? 'cursor-not-allowed' : 'cursor-pointer'}
                   `}
                             >
-                                {/* Speaker icon */}
-                                <div className="flex items-center gap-3 flex-1">
-                                    <div
-                                        onClick={(e) => {
-                                            e.stopPropagation()
-                                            if (option.audioUrl) {
-                                                handlePlayAudio(option.audioUrl, option.id)
-                                            }
-                                        }}
-                                        className={`
-                        flex items-center justify-center
-                        w-12 h-12 rounded-full
-                        transition-all duration-300
+                                {/* 喇叭单独占左边整行高的一块正方形，和答案分开，小手听选项时不容易误选 */}
+                                <button
+                                    type="button"
+                                    onClick={() => option.audioUrl && handlePlayAudio(option.audioUrl, option.id)}
+                                    aria-label={t('listenOption')}
+                                    className={`
+                        flex items-center justify-center w-20 shrink-0
+                        border-r-4 border-white touch-manipulation
+                        transition-colors duration-300
                         ${isPlaying
-                                                ? 'bg-blue-500 text-white scale-110'
-                                                : isCorrect
-                                                    ? 'bg-green-600 text-white'
-                                                    : isIncorrect
-                                                        ? 'bg-red-600 text-white'
-                                                        : 'bg-blue-100 text-blue-600 hover:bg-blue-200'
-                                            }
+                                            ? 'bg-blue-500 text-white'
+                                            : isCorrect
+                                                ? 'bg-green-600 text-white'
+                                                : isIncorrect
+                                                    ? 'bg-red-600 text-white'
+                                                    : 'bg-blue-100 hover:bg-blue-200'
+                                        }
                       `}
-                                    >
-                                        <span className={`text-2xl ${isPlaying ? 'animate-pulse' : ''}`}>
-                                            🔊
-                                        </span>
-                                    </div>
+                                >
+                                    <span className={`text-4xl ${isPlaying ? 'animate-pulse' : ''}`}>🔊</span>
+                                </button>
 
+                                <button
+                                    type="button"
+                                    onClick={() => handleOptionClick(option.id)}
+                                    disabled={feedback !== null}
+                                    className={`
+                        flex flex-1 items-center gap-3 px-5 py-4
+                        text-lg font-semibold text-left touch-manipulation
+                        ${feedback ? 'cursor-not-allowed' : 'cursor-pointer hover:bg-blue-50/60'}
+                      `}
+                                >
                                     {/* Option text：数字这类很短的答案放大显示 */}
                                     <span className={`flex-1 ${(option.text?.length ?? 0) <= 2 ? 'text-4xl font-bold text-center' : ''}`}>
                                         {option.text}
                                     </span>
-                                </div>
 
-                                {/* Feedback icons */}
-                                {isCorrect && (
-                                    <motion.span
-                                        initial={{ scale: 0 }}
-                                        animate={{ scale: 1 }}
-                                        className="text-2xl"
-                                    >
-                                        ✓
-                                    </motion.span>
-                                )}
-                                {isIncorrect && (
-                                    <motion.span
-                                        initial={{ scale: 0 }}
-                                        animate={{ scale: 1 }}
-                                        className="text-2xl"
-                                    >
-                                        ✗
-                                    </motion.span>
-                                )}
-                            </motion.button>
+                                    {/* Feedback icons */}
+                                    {isCorrect && (
+                                        <motion.span
+                                            initial={{ scale: 0 }}
+                                            animate={{ scale: 1 }}
+                                            className="text-2xl"
+                                        >
+                                            ✓
+                                        </motion.span>
+                                    )}
+                                    {isIncorrect && (
+                                        <motion.span
+                                            initial={{ scale: 0 }}
+                                            animate={{ scale: 1 }}
+                                            className="text-2xl"
+                                        >
+                                            ✗
+                                        </motion.span>
+                                    )}
+                                </button>
+                            </motion.div>
                         )
                     })}
                 </div>
