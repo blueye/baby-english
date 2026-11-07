@@ -20,6 +20,8 @@ export type ThemeType =
   | 'Seasons'
   | 'Bingo'
   | 'Marriage'
+  | 'House'
+  | 'Market'
   | 'AnimalBand'
   | 'Phonics1'
   | 'Vehicles'

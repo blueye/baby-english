@@ -385,6 +385,24 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // House theme stickers
+  'sticker-house-cat': {
+    id: 'sticker-house-cat',
+    name: '找到小猫啦',
+    image: '/images/pet/cat.svg',
+    theme: 'House',
+    rarity: 'common',
+  },
+
+  // Market theme stickers
+  'sticker-market-bag': {
+    id: 'sticker-market-bag',
+    name: '大袋子',
+    image: '/images/market/big-bag.svg',
+    theme: 'Market',
+    rarity: 'common',
+  },
+
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',
     name: '章鱼小乐手',

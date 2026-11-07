@@ -2,10 +2,12 @@ import React from 'react'
 import * as Abc from './abcScenes'
 import * as AreYouHungry from './areYouHungryScenes'
 import * as Bingo from './bingoScenes'
+import * as CanYouFindACat from './canYouFindACatScenes'
 import * as Body from './bodyScenes'
 import * as Counting from './countingScenes'
 import * as Farm from './farmScenes'
 import * as MarryMe from './marryMeScenes'
+import * as GoToTheMarket from './goToTheMarketScenes'
 import * as GoToTheToilet from './goToTheToiletScenes'
 import * as IHaveAPet from './iHaveAPetScenes'
 import * as ItsFun from './itsFunScenes'
@@ -17,7 +19,7 @@ import * as Things from './thingsScenes'
 import * as TheAnimalBand from './theAnimalBandScenes'
 import * as Zoo from './zooScenes'
 
-/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts 的 songStage、family.ts 的 storyStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts 和 marriage.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
+/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts 和 house.ts 的 songStage、family.ts 的 storyStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts、marriage.ts 和 market.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
 export const STORY_SCENES: Record<string, React.FC> = {
     'animalband-elephant': TheAnimalBand.ElephantScene,
     'animalband-gray': TheAnimalBand.GrayScene,
@@ -40,6 +42,17 @@ export const STORY_SCENES: Record<string, React.FC> = {
     'pet-fish': IHaveAPet.FishScene,
     'pet-lion': IHaveAPet.LionScene,
     'pet-mouse': IHaveAPet.MouseScene,
+    'house-cat': CanYouFindACat.CatScene,
+    'house-dog': CanYouFindACat.DogScene,
+    'house-fish': CanYouFindACat.FishScene,
+    'house-bird': CanYouFindACat.BirdScene,
+    'house-all': CanYouFindACat.AllScene,
+    'market-list': GoToTheMarket.ListScene,
+    'market-bag': GoToTheMarket.BagScene,
+    'market-big-bag': GoToTheMarket.BigBagScene,
+    'market-go': GoToTheMarket.GoScene,
+    'market-market': GoToTheMarket.MarketScene,
+    'market-shop': GoToTheMarket.ShopScene,
     'fun-spring': ItsFun.SpringScene,
     'fun-flowers': ItsFun.FlowersScene,
     'fun-summer': ItsFun.SummerScene,
