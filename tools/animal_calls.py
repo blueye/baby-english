@@ -1,8 +1,8 @@
 """
-Animal calls cut from real recordings, used by tools/generate_hear_audio.py. A TTS
-voice reading "Woof! Woof!" does not sound like a dog, so the calls come from the
-recordings in tools/animal-sounds (sources and licenses in its README). Requires numpy
-and ffmpeg on PATH.
+Animal calls cut from real recordings, shared by tools/generate_farm_audio.py and
+tools/generate_hear_audio.py. A TTS voice reading "Woof! Woof!" does not sound like a
+dog, so the calls come from the recordings in tools/animal-sounds (sources and licenses
+in its README). Requires numpy and ffmpeg on PATH.
 """
 
 import subprocess
@@ -14,7 +14,8 @@ import numpy as np
 SOURCES_DIR = Path(__file__).parent / "animal-sounds"
 
 # animal -> segments (recording in tools/animal-sounds, start, end in seconds), joined with CALL_GAP.
-# The number of calls should match the bubble text, ANIMAL_INFO.call in src/components/story/hearThings.ts
+# The number of calls should match the bubble text: FARM_INFO.call in src/components/story/farmThings.ts
+# and ANIMAL_INFO.call in src/components/story/hearThings.ts
 CALLS = {
     "dog": [("barking-of-a-dog.ogg", 1.05, 2.35)],
     "cat": [("felis-silvestris-catus-meows.ogg", 0.5, 1.42), ("felis-silvestris-catus-meows.ogg", 6.98, 7.98)],
@@ -22,6 +23,11 @@ CALLS = {
     "rooster": [("rooster-crowing.ogg", 0.95, 2.62)],
     "pig": [("mudchute-pig-1.ogg", 0.06, 0.36), ("mudchute-pig-2.ogg", 0.0, 0.35)],
     "elephant": [("elephant-sound-effect-7-11s.flac", 1.12, 3.1)],
+    "cow": [("single-cow-moo.ogg", 1.1, 2.55)],
+    "sheep": [("sheep-bleating.ogg", 0.52, 1.62), ("sheep-bleating.ogg", 5.62, 6.6)],
+    "horse": [("stallion-whinny-pone-0118468-s001.oga", 0.22, 1.7)],
+    "chicken": [("hen-announcing-egg.ogg", 0.3, 1.15)],
+    "goat": [("herd-of-goats-bleating-2.5-5.5s.flac", 0.53, 0.92), ("herd-of-goats-bleating-2.5-5.5s.flac", 1.88, 2.5)],
 }
 CALL_GAP = 0.2
 # Loudness of the calls, about that of the speech clips: RMS of the sounding part, and a peak limit (dBFS)

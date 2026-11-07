@@ -42,7 +42,7 @@
 - [x] S1-Numbers 7课数据 (1-10 认读和数数：看故事 / 认一认 / 听一听 / 数一数 / 有几个 / 数字和数量翻牌配对 / 数字火车)
 - [x] S1-Colors 7课数据 (10 种颜色，句型 What color is it? / It's red.；看故事 / 认一认 / 听一听 / 说一说 / 涂一涂 / 找一找 / 颜料和同色东西翻牌配对)
 - [x] S1-Animals 7课数据 (10 种动物: elephant, monkey, giraffe, zebra, panda, hippo, leopard, turtle, hamster, goldfish；句型 I see an elephant. / It's a monkey.；看故事 / 认一认 / 听一听 / 说一说 / 猜影子 / 动物和影子翻牌配对 / 动物园全景)
-- [x] S1-Farm 7课数据 (cow, pig, sheep, horse, chicken, duck, goat, dog 和叫声；句型 The cow says moo.；看故事 / 认一认 / 听一听 / 谁在叫 / 怎么叫 / 翻一翻 / 农场里找动物)
+- [x] S1-Farm 7课数据 (cow, pig, sheep, horse, chicken, duck, goat, dog 和叫声，叫声是真实录音，来源见 `tools/animal-sounds/README.md`；句型 The cow says moo.；看故事 / 认一认 / 听一听 / 谁在叫 / 怎么叫 / 翻一翻 / 农场里找动物)
 - [x] S1-Fruits 7课数据 (第 1 课儿歌 Are You Hungry?；其余 6 课 12 种水果: 认一认 / 听一听 / 说一说 I like apples. / 找一找 / 翻一翻 / 水果店)
 - [x] S1-Social 7课数据 (good morning, hello, please, thank you, you're welcome, sorry, that's OK, goodbye, good night；看故事 / 认一认 / 听一听 / 怎么说 / 接一接 / 翻一翻 / 演一演)
 - [x] S1-Body 7课数据 (12 个部位；儿歌 Head, Shoulders, Knees and Toes / 认一认 / 在全身图上点部位 / 说一说 This is my nose. / 数一数 / 翻一翻 / 跟着摸)

@@ -5,14 +5,14 @@ S1 Farm Theme Audio Generator
 
 Generates all audio files for the S1 Farm theme (story "On the Farm") with
 edge-tts. The teacher voice en-US-EmmaNeural reads words and questions, Little
-Bear is the child voice en-US-AnaNeural, and each animal call is a voice with
-its own pitch (a deep "Moo!", a high "Cluck!").
+Bear is the child voice en-US-AnaNeural, and the animal calls are cut from real
+recordings by tools/animal_calls.py.
 Requires `pip install -U edge-tts`, numpy and ffmpeg on PATH.
 
 Files (one per animal):
   word-{a}.mp3       the word ("Cow.") - flash cards, memory match, farm game answers
   where-{a}.mp3      "Where is the cow?" - listen and find, farm game
-  call-{a}.mp3       the animal call ("Moo! Moo!")
+  call-{a}.mp3       the recorded animal call
   says-{a}.mp3       "The cow says moo." - answer options of "Say it"
   what-says-{a}.mp3  "What does the cow say?" - prompt of "Say it"
   who-{a}.mp3        the call, then "Who says moo?" - prompt of "Who says it?"
@@ -31,6 +31,8 @@ from pathlib import Path
 import edge_tts
 import numpy as np
 
+from animal_calls import cut_call
+
 OUTPUT_DIR = Path(__file__).parent.parent / "public" / "audio" / "s1" / "farm"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -39,16 +41,16 @@ TEACHER_WORD = ("en-US-EmmaNeural", "-20%", "+0Hz")
 BEAR = ("en-US-AnaNeural", "-5%", "+0Hz")
 SAMPLE_RATE = 24000
 
-# Must match FARM_INFO in src/components/story/farmThings.ts: animal -> (sound, call, voice of the call)
+# Must match FARM_INFO.sound in src/components/story/farmThings.ts: animal -> the word of its call
 ANIMALS = {
-    "cow": ("moo", "Moo! Moo!", ("en-US-GuyNeural", "-10%", "-20Hz")),
-    "pig": ("oink", "Oink! Oink!", ("en-US-AnaNeural", "-5%", "-10Hz")),
-    "sheep": ("baa", "Baa! Baa!", ("en-US-AnaNeural", "-10%", "+10Hz")),
-    "horse": ("neigh", "Neigh!", ("en-US-GuyNeural", "-10%", "+10Hz")),
-    "chicken": ("cluck", "Cluck! Cluck!", ("en-US-AnaNeural", "+10%", "+30Hz")),
-    "duck": ("quack", "Quack! Quack!", ("en-US-AnaNeural", "+0%", "+20Hz")),
-    "goat": ("maa", "Maa! Maa!", ("en-US-AnaNeural", "-10%", "+15Hz")),
-    "dog": ("woof", "Woof! Woof!", ("en-US-GuyNeural", "+0%", "+0Hz")),
+    "cow": "moo",
+    "pig": "oink",
+    "sheep": "baa",
+    "horse": "neigh",
+    "chicken": "cluck",
+    "duck": "quack",
+    "goat": "maa",
+    "dog": "woof",
 }
 
 # Must match FARM_SLOTS in src/components/story/farmThings.ts
@@ -133,12 +135,18 @@ async def generate_audio():
                 print(f"  ✓ Generated {filepath.name}")
             return read_wav(wav)
 
-        for animal, (sound, call, voice) in ANIMALS.items():
+        for animal, sound in ANIMALS.items():
             try:
                 await clip(f"word-{animal}", f"{animal.capitalize()}.", TEACHER_WORD)
                 await clip(f"where-{animal}", f"Where is the {animal}?", TEACHER)
                 await clip(f"what-says-{animal}", f"What does the {animal} say?", TEACHER)
-                call_audio = await clip(f"call-{animal}", call, voice)
+                call_wav = Path(tmp) / f"call-{animal}.wav"
+                cut_call(animal, call_wav, SAMPLE_RATE)
+                call_file = OUTPUT_DIR / f"call-{animal}.mp3"
+                if not call_file.exists():
+                    to_mp3(call_wav, call_file)
+                    print(f"  ✓ Generated {call_file.name}")
+                call_audio = read_wav(call_wav)
                 says_audio = await clip(f"says-{animal}", f"The {animal} says {sound}.", BEAR)
                 look_audio = await clip(f"look-{animal}", f"Look! A {animal}!", BEAR, save=False)
                 who_audio = await clip(f"who-says-{animal}", f"Who says {sound}?", TEACHER, save=False)

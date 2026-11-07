@@ -7,9 +7,9 @@
 export const FARM_ANIMALS = ['cow', 'pig', 'sheep', 'horse', 'chicken', 'duck', 'goat', 'dog'] as const
 export type FarmAnimal = (typeof FARM_ANIMALS)[number]
 
-/** sound 是叫声的词（"The cow says moo."），call 是动物叫两声，英文要与 tools/generate_farm_audio.py 的 ANIMALS 一致 */
+/** sound 是叫声的词（"The cow says moo."），要与 tools/generate_farm_audio.py 的 ANIMALS 一致；call 是气泡里写的叫声，叫几声要和 tools/animal_calls.py 里的录音对上 */
 export const FARM_INFO: Record<FarmAnimal, { zh: string; sound: string; call: string; zhCall: string }> = {
-    cow: { zh: '奶牛', sound: 'moo', call: 'Moo! Moo!', zhCall: '哞哞' },
+    cow: { zh: '奶牛', sound: 'moo', call: 'Moo!', zhCall: '哞哞' },
     pig: { zh: '小猪', sound: 'oink', call: 'Oink! Oink!', zhCall: '哼哼' },
     sheep: { zh: '绵羊', sound: 'baa', call: 'Baa! Baa!', zhCall: '咩咩' },
     horse: { zh: '马', sound: 'neigh', call: 'Neigh!', zhCall: '咴儿咴儿' },
