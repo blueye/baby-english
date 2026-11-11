@@ -33,7 +33,7 @@
 - [x] 自然拼读地图页 (PhonicsMapPage, `/phonics`) - 按阶段列出 14 个拼读单元，未实现的显示即将推出，首页单独入口；上方是给家长的学习记录（字母音、合音、拆音、拼词四项的独立正确率、提示次数、隔天保持和复习建议）
 - [x] 小熊生活岛 (`/play`) - 首页独立入口，17 个主题：水果 3 课、颜色 3 课、天气 3 课、心情 4 课、家庭相册 3 课、厨房 4 课、玩具整理 4 课、动物伙伴 4 课、身体 4 课、穿衣 3 课、位置捉迷藏 4 课、公园 3 课、交通 3 课、生日 3 课、形状 4 课、生活日程 4 课、朋友 5 课；地图展示三个难度阶段并可筛选，穿插故事、听做、图画搭建、位置搬家、节奏、表达和亲子活动，包含独立记录的动手理解及家长观察
 - [x] 课程列表页 (ThemePage) - 点主题后自选课程，标出下一课和已得星星
-- [x] 课程页面 (LessonPage) - 支持15种交互类型，完成后可直接进入同主题下一课；星级按每关错误次数计算（`src/utils/scoring.ts`），重玩保留最好成绩
+- [x] 课程页面 (LessonPage) - 支持16种交互类型，完成后可直接进入同主题下一课；星级按每关错误次数计算（`src/utils/scoring.ts`），重玩保留最好成绩
 - [x] 奖励屋页面 (RewardPage) - 显示勋章和贴纸
 - [x] 复习岛页面 (ReviewPage) - 占位页面
 
@@ -55,7 +55,7 @@
 - [x] S1-Bingo 6课数据 (课堂儿歌 Bingo，唱到被换掉的字母改做动作: clap, jump, pat your head, pat your legs, pat your tummy；句型 Clap your hands. / Jump up and down. / Pat your head. / Pat your legs. / Pat your tummy.；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 跟着做)
 - [x] S1-Marriage 5课数据 (课本 Marry Me 单元 Unit 1-4 复习: love, marry, teddy bear, shout, voice, throw, talk, milk, ring, veil；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
 - [x] S1-House 7课数据 (课堂儿歌 Can You Find a Cat?: cat, dog, bird, fish, bathroom, kitchen, bedroom；句型 Can you find a cat? / Where is the bird? / The fish is in the kitchen.；唱一唱 / 认一认 / 听一听 / 房子里找动物 / 说一说 / 翻一翻 / 捉迷藏)
-- [x] S1-Market 6课数据 (课本 Go to the Market 单元 Unit 1: bag, list, market；句型 This is a bag / a market / a list. / I can see a big bag. / Let's go to the market.；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻 / 跟着说)
+- [x] S1-Market 13课数据 (课本 Go to the Market 单元。Unit 1: bag, list, market；句型 This is a bag / a market / a list. / I can see a big bag. / Let's go to the market.；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻 / 跟着说。Unit 4: car, puzzle；句型 Here you are! / I love this puzzle! / I want a red car!；玩具摊故事 / 认一认 / 听一听 / 给小汽车涂色 / 说一说 / 翻一翻 / 家庭活动：重看整个故事、读学过的词、挑三样东西写购物清单)
 - [x] S1-AnimalBand 7课数据 (The animal band：elephant、octopus，句型 I can see an elephant. / The elephant is gray.；配套原创短故事 / 认一认 / 听一听 / 一起读 / 涂灰色 / 翻牌配对 / 家庭重读与新词练习)
 - [x] S1-Hear 7课数据 (课堂儿歌 What Do You Hear?: dog, cat, duck, rooster, pig, elephant 和叫声；句型 Listen, listen. What do you hear? / I hear a dog.；唱一唱 / 认一认 / 听一听 / 谁在叫 / 说一说 / 动物和叫声翻牌配对 / 猜叫声)
 - [x] 自然拼读第 1 单元 7课数据 (s a t p i n，课程设计见 `docs/phonics-curriculum.md`；每课按复习、新内容、认词、合音（跟我练/自己试）、拆音或拼词循环：认识 s a t p / 认识 i n / a 还是 i / 拼一拼 / 自己拼 / 故事 Nat and Pip / 单元小测)
@@ -89,8 +89,8 @@
 - **组件数量**: 17 个
 - **页面数量**: 6 个
 - **状态Store**: 2 个
-- **课程数据**: **130 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 6 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + House 7 + Market 6 + AnimalBand 7 + Hear 7 + Phonics 1 7)
-- **交互类型**: **15 种** (全部完成，新增拼读用的 blend、build-word)
+- **课程数据**: **137 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 6 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + House 7 + Market 13 + AnimalBand 7 + Hear 7 + Phonics 1 7)
+- **交互类型**: **16 种** (全部完成，含拼读用的 blend、build-word 和购物清单 shopping-list)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)
   - Drag-Match (拖拽匹配)
@@ -104,6 +104,7 @@
   - Find-All (一堆里找出所有目标)
   - Paint (选颜料给图上色)
   - Tap-Spot (在大图上点出说到的位置)
+  - Shopping-List (挑几样想要的东西写到购物清单上，不分对错)
 - **音频/图片资源**: 覆盖 Numbers、Letters、Colors、Animals、Farm、Fruits、Social、Body、Family、Things、Pet、Habit、Seasons、Bingo、House、Market、Hear 主题所需的核心素材
 - **完成度**: **~70%** (核心功能完整，内容待扩展)
 

@@ -3,21 +3,26 @@
 S1 Market Theme Audio Generator
 ================================
 
-Generates the audio of the Market theme (textbook unit "Go to the Market", Unit 1)
+Generates the audio of the Market theme (textbook unit "Go to the Market", Units 1 and 4)
 with edge-tts, using the same voices as the Social theme: the teacher voice
 en-US-EmmaNeural reads words and questions, Little Bear is the child voice
 en-US-AnaNeural and Mama Bear is en-US-JennyNeural.
 Requires `pip install -U edge-tts` and ffmpeg on PATH.
 
 Files:
-  word-{w}.mp3        the bare word: bag, list, market - flash cards and memory match
+  word-{w}.mp3        the bare word: bag, list, market, car, puzzle - flash cards and memory match
   where-{w}.mp3       "Where is the bag?" - listen and pick the picture
   this-is-{w}.mp3     "This is a bag." - key sentence, said by Little Bear
   big-bag.mp3         "I can see a big bag." - key sentence, said by Little Bear
   go.mp3              "Let's go to the market." - key sentence, said by Little Bear
+  here-you-are.mp3    "Here you are!" - Unit 4 key sentence, said by Mama Bear
+  love-puzzle.mp3     "I love this puzzle!" - Unit 4 key sentence, said by Little Bear
+  want-{thing}.mp3    "I want a red car!" and the other things of the shopping list game (WANTS), said by Little Bear
   what-is-this.mp3    "What's this?" - question of the sentence stage
   what-can-you-see.mp3  "What can you see?" - question of the sentence stage
-  story-{page}.mp3    one page of the story: list, bag, big-bag, go, market, shop
+  what-does-bear-say.mp3 / what-does-mama-say.mp3  questions of the Unit 4 sentence stage
+  story-{page}.mp3    one page of the story: list, bag, big-bag, go, market, shop (Unit 1),
+                      toys, red-car, here-car, puzzle, love-puzzle (Unit 4)
 
 Each story page is a short dialogue. The second line starts at a fixed time (SLOTS),
 so the animation in src/components/story/goToTheMarketScenes.tsx can act it out
@@ -44,7 +49,19 @@ VOICES = {
 WORD_RATE = "-20%"
 SAMPLE_RATE = 24000
 
-WORDS = ["bag", "list", "market"]
+WORDS = ["bag", "list", "market", "car", "puzzle"]
+
+# Must match WANTS in src/components/story/marketThings.ts
+WANTS = {
+    "red-car": "I want a red car!",
+    "blue-car": "I want a blue car!",
+    "puzzle": "I want a puzzle!",
+    "apple": "I want an apple!",
+    "banana": "I want a banana!",
+    "orange": "I want an orange!",
+    "carrot": "I want a carrot!",
+    "milk": "I want some milk!",
+}
 
 # Start time (seconds) of the second line of each page. Must match T in src/components/story/goToTheMarketScenes.tsx
 SLOTS = {
@@ -54,10 +71,15 @@ SLOTS = {
     "go": 1.8,
     "market": 1.5,
     "shop": 1.7,
+    "toys": 2.2,
+    "red-car": 1.1,
+    "here-car": 1.3,
+    "puzzle": 1.2,
+    "love-puzzle": 1.3,
 }
 MIN_GAP = 0.15
 
-# Must match STORY in src/components/story/marketThings.ts
+# Must match STORY and TOY_STORY in src/components/story/marketThings.ts
 STORY = {
     "list": [("bear", "What's this, Mama?"), ("mom", "This is a list.")],
     "bag": [("bear", "What's this?"), ("mom", "This is a bag.")],
@@ -65,6 +87,11 @@ STORY = {
     "go": [("bear", "Let's go to the market!"), ("mom", "OK!")],
     "market": [("mom", "This is a market."), ("bear", "Wow!")],
     "shop": [("mom", "Apples and bananas."), ("bear", "In my big bag!")],
+    "toys": [("bear", "Look! A car!"), ("mom", "This is a car.")],
+    "red-car": [("mom", "Which one?"), ("bear", "I want a red car!")],
+    "here-car": [("mom", "Here you are!"), ("bear", "Thank you, Mama!")],
+    "puzzle": [("bear", "What's this?"), ("mom", "This is a puzzle.")],
+    "love-puzzle": [("mom", "Here you are!"), ("bear", "I love this puzzle!")],
 }
 
 # Trims the leading/trailing silence edge-tts adds and evens out loudness across clips
@@ -118,9 +145,15 @@ def build_audio_files():
     files = {
         "big-bag.mp3": ("I can see a big bag.", *bear),
         "go.mp3": ("Let's go to the market.", *bear),
+        "here-you-are.mp3": ("Here you are!", *VOICES["mom"]),
+        "love-puzzle.mp3": ("I love this puzzle!", *bear),
         "what-is-this.mp3": ("What's this?", *TEACHER),
         "what-can-you-see.mp3": ("What can you see?", *TEACHER),
+        "what-does-bear-say.mp3": ("What does Little Bear say?", *TEACHER),
+        "what-does-mama-say.mp3": ("What does Mama say?", *TEACHER),
     }
+    for thing, line in WANTS.items():
+        files[f"want-{thing}.mp3"] = (line, *bear)
     for word in WORDS:
         files[f"word-{word}.mp3"] = (f"{word.capitalize()}.", TEACHER[0], WORD_RATE)
         files[f"where-{word}.mp3"] = (f"Where is the {word}?", *TEACHER)

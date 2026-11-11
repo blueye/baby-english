@@ -168,6 +168,11 @@ export const translations = {
     
     // FindAll
     foundCount: 'Found',
+
+    // ShoppingList
+    myShoppingList: 'My shopping list',
+    pickForList: 'Tap the things you want',
+    tapToRemove: 'Tap a thing on the list to take it off',
     
     // RewardPage
     rewardHouseTitle: '🎁 Rewards',
@@ -360,6 +365,11 @@ export const translations = {
     
     // FindAll
     foundCount: '找到',
+
+    // ShoppingList
+    myShoppingList: '我的购物清单',
+    pickForList: '点你想要的东西',
+    tapToRemove: '点清单上的东西可以拿掉',
     
     // RewardPage
     rewardHouseTitle: '🎁 奖励屋',

@@ -402,6 +402,13 @@ export const STICKERS: Record<string, StickerConfig> = {
     theme: 'Market',
     rarity: 'common',
   },
+  'sticker-market-car': {
+    id: 'sticker-market-car',
+    name: '红色小汽车',
+    image: '/images/market/car.svg',
+    theme: 'Market',
+    rarity: 'common',
+  },
 
   // Hear theme stickers
   'sticker-hear-rooster': {

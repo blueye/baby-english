@@ -20,6 +20,7 @@ import PaintIt from '@/components/interactions/PaintIt'
 import TapSpot from '@/components/interactions/TapSpot'
 import BlendWord from '@/components/interactions/BlendWord'
 import BuildWord from '@/components/interactions/BuildWord'
+import ShoppingList from '@/components/interactions/ShoppingList'
 import Button from '@/components/ui/Button'
 import ProgressBar from '@/components/ui/ProgressBar'
 import Modal from '@/components/ui/Modal'
@@ -330,6 +331,14 @@ const LessonPage: React.FC = () => {
 
                     {currentStage.type === 'build-word' && (
                         <BuildWord
+                            key={currentStage.id}
+                            stage={currentStage}
+                            onComplete={handleStageComplete}
+                        />
+                    )}
+
+                    {currentStage.type === 'shopping-list' && (
+                        <ShoppingList
                             key={currentStage.id}
                             stage={currentStage}
                             onComplete={handleStageComplete}

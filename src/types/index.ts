@@ -43,6 +43,7 @@ export type StageType =
   | 'tap-spot' // 点一点: tap the named spot on a big picture
   | 'blend' // 拼一拼: tap each letter to hear its sound, blend them into the word, then pick its picture
   | 'build-word' // 拼写: hear a word and fill its letter boxes from letter tiles
+  | 'shopping-list' // 写清单: pick a few things you want onto your own shopping list, no right or wrong
 
 // Bilingual text support
 export interface BilingualText {
@@ -113,8 +114,9 @@ export interface LessonStage {
   timeLimit?: number // Optional time limit in seconds
   required?: boolean // For voice-repeat, whether it's required or skippable
   scenes?: StoryScene[] // For story stages
-  finale?: { text: BilingualText; audioUrl: string } // Closing line of photo-tap, count-tap and paint
+  finale?: { text: BilingualText; audioUrl: string } // Closing line of photo-tap, count-tap, paint and shopping-list
   revealImage?: string // For paint: the colored picture shown after the right pot is picked
+  listSize?: number // For shopping-list: how many things go on the list (default 3)
   rowOf?: number // For flash-cards: cards per row on wide screens (2, 3, 4 or 5, default 5), e.g. a letter and its three keywords
   labels?: 'hide' | 'quiet' // For listen-tap, find-all and memory-match: 'hide' drops the words under the pictures when they would give the answer away; 'quiet' shows them small and gray for the grown-up (find-all adds a button to hide them)
   graphemes?: Grapheme[] // For blend and build-word: the sounds of the word in order

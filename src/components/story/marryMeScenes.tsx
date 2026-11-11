@@ -63,7 +63,7 @@ function Garland() {
     )
 }
 
-function Hearts({ x, y, begin, count = 3 }: { x: number; y: number; begin: number; count?: number }) {
+export function Hearts({ x, y, begin, count = 3 }: { x: number; y: number; begin: number; count?: number }) {
     return (
         <g>
             {Array.from({ length: count }, (_, i) => (

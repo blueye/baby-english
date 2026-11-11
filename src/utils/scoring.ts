@@ -9,8 +9,8 @@
 
 import { LessonStage, StageResult, StageType } from '@/types'
 
-/** Stories, flash cards, photo tours and counting have no wrong answer; child speech recognition is too unreliable to score */
-const UNSCORED: ReadonlySet<StageType> = new Set<StageType>(['story', 'flash-cards', 'photo-tap', 'count-tap', 'voice-repeat'])
+/** Stories, flash cards, photo tours, counting and shopping lists have no wrong answer; child speech recognition is too unreliable to score */
+const UNSCORED: ReadonlySet<StageType> = new Set<StageType>(['story', 'flash-cards', 'photo-tap', 'count-tap', 'shopping-list', 'voice-repeat'])
 
 /** Right first time 1, one mistake 0.5, two or more 0 */
 const SCORE_BY_MISTAKES = [1, 0.5]
