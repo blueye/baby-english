@@ -18,6 +18,7 @@ import { phonics1Lessons } from './lessons/phonics1'
 import { seasonsLessons } from './lessons/seasons'
 import { socialLessons } from './lessons/social'
 import { thingsLessons } from './lessons/things'
+import { waterLessons } from './lessons/water'
 import { LessonConfig } from '@/types'
 
 const LESSON_LIST: LessonConfig[] = [
@@ -40,6 +41,7 @@ const LESSON_LIST: LessonConfig[] = [
   ...marketLessons,
   ...animalBandLessons,
   ...hearLessons,
+  ...waterLessons,
   ...phonics1Lessons,
 ]
 

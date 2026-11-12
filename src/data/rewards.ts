@@ -419,6 +419,15 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // Water theme stickers
+  'sticker-water-swim': {
+    id: 'sticker-water-swim',
+    name: '会游泳的小熊',
+    image: '/images/water/swim.svg',
+    theme: 'Water',
+    rarity: 'common',
+  },
+
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',
     name: '章鱼小乐手',

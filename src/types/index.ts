@@ -24,6 +24,7 @@ export type ThemeType =
   | 'Market'
   | 'AnimalBand'
   | 'Hear'
+  | 'Water'
   | 'Phonics1'
   | 'Vehicles'
 
