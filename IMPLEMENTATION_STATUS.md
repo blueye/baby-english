@@ -46,7 +46,7 @@
 - [x] S1-Fruits 7课数据 (第 1 课儿歌 Are You Hungry?；其余 6 课 12 种水果: 认一认 / 听一听 / 说一说 I like apples. / 找一找 / 翻一翻 / 水果店)
 - [x] S1-Social 7课数据 (good morning, hello, please, thank you, you're welcome, sorry, that's OK, goodbye, good night；看故事 / 认一认 / 听一听 / 怎么说 / 接一接 / 翻一翻 / 演一演)
 - [x] S1-Body 7课数据 (12 个部位；儿歌 Head, Shoulders, Knees and Toes / 认一认 / 在全身图上点部位 / 说一说 This is my nose. / 数一数 / 翻一翻 / 跟着摸)
-- [x] S1-Family 6课数据 (课本 My Family 单元 Unit 4: 目标词 dad, family，句型 This is my dad. / I love my family.；扩充到 dad, mom, brother, sister, baby, grandpa, grandma, uncle, aunt；看故事 / 认一认 / 听一听 / 猜一猜 / 翻一翻 / 全家福)
+- [x] S1-Family 12课数据 (课本 My Family 单元 Unit 4: 目标词 dad, family，句型 This is my dad. / I love my family.；扩充到 dad, mom, brother, sister, baby, grandpa, grandma, uncle, aunt；看故事 / 认一认 / 听一听 / 猜一猜 / 翻一翻 / 全家福。课堂儿歌 The People in My Family: mommy, daddy, sister, brother, uncle, aunt, grandma, grandpa, cousin，句型 This is my mommy. / Say hello to the people in my family.；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 家庭活动：点全家福说 This is my ...、聊家人喜欢做什么)
 - [x] S1-Things 7课数据 (basketball, football, book, toy, chair, table, bag, pencil, cup, hat；句型 This is my book. / It's a book.；看故事 / 认一认 / 听一听 / 说一说 / 房间里找东西 / 翻一翻 / 说说我的东西)
 - [x] S1-Letters 8课数据 (字母歌 + A-Z 分组 5 课 + 找一找 + 综合复习；分组课以单词卡开场、大小写翻牌配对收尾)
 - [x] S1-Pet 6课数据 (课堂儿歌 I Have a Pet: dog, cat, bird, fish, lion, mouse, pet；句型 I have a pet. / It is a ...；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 我的宠物)
@@ -90,7 +90,7 @@
 - **组件数量**: 17 个
 - **页面数量**: 6 个
 - **状态Store**: 2 个
-- **课程数据**: **144 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 6 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + House 7 + Market 13 + AnimalBand 7 + Hear 7 + Water 7 + Phonics 1 7)
+- **课程数据**: **150 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 12 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + House 7 + Market 13 + AnimalBand 7 + Hear 7 + Water 7 + Phonics 1 7)
 - **交互类型**: **16 种** (全部完成，含拼读用的 blend、build-word 和购物清单 shopping-list)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)
@@ -117,7 +117,7 @@
 1. **剩余 S1 课程内容** (待开发主题)
    - [x] S1-Social 7课 (9 个礼貌用语，含 you're welcome / that's OK 的应答)
    - [x] S1-Body 7课 (12 个身体部位)
-   - [x] S1-Family 6课 (dad, mom, brother, sister, baby, grandpa, grandma, uncle, aunt, family)
+   - [x] S1-Family 12课 (dad, mom, brother, sister, baby, grandpa, grandma, uncle, aunt, family；儿歌 The People in My Family 加 mommy, daddy, cousin)
    - [x] S1-Things 7课 (10 样东西)
    - [x] S1-Letters 8课 (A-Z 认读、大小写辨析、音形对应、字母歌、找一找)
    - [ ] S1-Vehicles 2课 (car, bus, train, plane, bike)

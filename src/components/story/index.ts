@@ -13,6 +13,7 @@ import * as IHaveAPet from './iHaveAPetScenes'
 import * as ItsFun from './itsFunScenes'
 import * as MyFamily from './myFamilyScenes'
 import * as Paint from './paintScenes'
+import * as PeopleInMyFamily from './peopleInMyFamilyScenes'
 import * as Phonics from './phonicsScenes'
 import * as Social from './socialScenes'
 import * as Things from './thingsScenes'
@@ -21,7 +22,7 @@ import * as PlayingInTheWater from './playingInTheWaterScenes'
 import * as WhatDoYouHear from './whatDoYouHearScenes'
 import * as Zoo from './zooScenes'
 
-/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts、house.ts 和 hear.ts 的 songStage、family.ts 的 storyStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts、marriage.ts、market.ts 和 water.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
+/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts、house.ts 和 hear.ts 的 songStage、family.ts 的 storyStage 和 songStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts、marriage.ts、market.ts 和 water.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
 export const STORY_SCENES: Record<string, React.FC> = {
     'animalband-elephant': TheAnimalBand.ElephantScene,
     'animalband-gray': TheAnimalBand.GrayScene,
@@ -101,6 +102,16 @@ export const STORY_SCENES: Record<string, React.FC> = {
     'fam-uncle': MyFamily.UncleScene,
     'fam-aunt': MyFamily.AuntScene,
     'fam-family': MyFamily.FamilyScene,
+    'people-mommy': PeopleInMyFamily.MommyScene,
+    'people-daddy': PeopleInMyFamily.DaddyScene,
+    'people-sister': PeopleInMyFamily.SisterScene,
+    'people-brother': PeopleInMyFamily.BrotherScene,
+    'people-uncle': PeopleInMyFamily.UncleScene,
+    'people-aunt': PeopleInMyFamily.AuntScene,
+    'people-grandma': PeopleInMyFamily.GrandmaScene,
+    'people-grandpa': PeopleInMyFamily.GrandpaScene,
+    'people-cousin': PeopleInMyFamily.CousinScene,
+    'people-family': PeopleInMyFamily.FamilyScene,
     'count-1': Counting.OneScene,
     'count-2': Counting.TwoScene,
     'count-3': Counting.ThreeScene,

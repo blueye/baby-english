@@ -375,6 +375,13 @@ export const STICKERS: Record<string, StickerConfig> = {
     theme: 'Family',
     rarity: 'common',
   },
+  'sticker-family-hello': {
+    id: 'sticker-family-hello',
+    name: '打招呼的表姐',
+    image: '/images/family/cousin.svg',
+    theme: 'Family',
+    rarity: 'common',
+  },
 
   // Marriage theme stickers
   'sticker-marriage-ring': {

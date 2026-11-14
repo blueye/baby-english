@@ -1,12 +1,14 @@
 import React from 'react'
 import { ArmMotion } from './Bear'
+import { FamilyPerson } from './familyLayout'
 
 /**
  * 家人主题的人物，风格与小熊、宠物一致（平涂、无描边）。
  *
  * 坐标原点在两脚中间的地面上。高度大约：大人 300、爷爷奶奶 285、小孩 200、坐着的宝宝 140。
  * 年龄和身份靠一眼能看出的特征区分：大人高、小孩矮、宝宝坐着含奶嘴；
- * 爷爷奶奶白发戴眼镜，爷爷拄拐杖；爸爸胡子领带，叔叔帽子络腮胡，妈妈长发连衣裙，阿姨短发拎包。
+ * 爷爷奶奶白发戴眼镜，爷爷拄拐杖；爸爸胡子领带，叔叔帽子络腮胡，妈妈长发连衣裙，阿姨短发拎包；
+ * 表姐是姜黄色卷发、条纹 T 恤，和哥哥姐姐一眼能分开。
  * 手臂角度含义同小熊：0 自然下垂，正数向身体外侧抬起，动作同样用 SMIL 实现。
  */
 
@@ -509,6 +511,79 @@ const UNCLE: Look = {
     face: { mouthDy: 3 },
 }
 
+const COUSIN_HAIR = '#D2722E'
+const COUSIN_CURLS_BACK: Array<[number, number, number]> = [
+    [-42, -168, 15],
+    [42, -168, 15],
+    [-32, -194, 18],
+    [0, -205, 19],
+    [32, -194, 18],
+]
+const COUSIN_CURLS_FRONT: Array<[number, number, number]> = [
+    [-36, -178, 10],
+    [-25, -190, 11],
+    [-9, -196, 11],
+    [8, -196, 11],
+    [24, -190, 11],
+    [36, -178, 10],
+]
+
+/** 表姐：卷发上别一个星星发卡，红白条纹 T 恤，深蓝短裤，黄色运动鞋，脸上有雀斑 */
+const COUSIN: Look = {
+    head: { cy: -160, r: 38 },
+    shoulder: [30, -114],
+    arm: { length: 56, width: 15, sleeve: '#E53935', sleeveRatio: 0.38, angle: 10 },
+    hairBack: (
+        <g fill={COUSIN_HAIR}>
+            {COUSIN_CURLS_BACK.map(([cx, cy, r]) => (
+                <circle key={`${cx},${cy}`} cx={cx} cy={cy} r={r} />
+            ))}
+        </g>
+    ),
+    legs: (
+        <g>
+            <BareLegs top={-60} gap={4} width={15} />
+            <rect x={-20} y={-20} width={13} height={10} fill="#FFFFFF" />
+            <rect x={7} y={-20} width={13} height={10} fill="#FFFFFF" />
+            <Shoes x={14} y={-6} rx={15} color="#FFB300" />
+            <Trousers top={-78} bottom={-50} half={30} color="#2E3F6E" />
+        </g>
+    ),
+    body: (
+        <g>
+            <rect x={-34} y={-126} width={68} height={56} rx={16} fill="#E53935" />
+            {/* 条纹在圆角以内，不会伸出衣服 */}
+            <g fill="#FFFFFF">
+                <rect x={-34} y={-114} width={68} height={6} />
+                <rect x={-34} y={-102} width={68} height={6} />
+                <rect x={-34} y={-90} width={68} height={6} />
+            </g>
+        </g>
+    ),
+    hairFront: (
+        <g>
+            <g fill={COUSIN_HAIR}>
+                {COUSIN_CURLS_FRONT.map(([cx, cy, r]) => (
+                    <circle key={`${cx},${cy}`} cx={cx} cy={cy} r={r} />
+                ))}
+            </g>
+            <path d="M30 -204 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 Z" fill="#FFD54F" />
+        </g>
+    ),
+    face: { lashes: true },
+    over: (
+        <g fill="#C9774A" opacity={0.7}>
+            {[-1, 1].map((s) => (
+                <g key={s}>
+                    <circle cx={s * 20} cy={-150} r={1.8} />
+                    <circle cx={s * 26} cy={-153} r={1.8} />
+                    <circle cx={s * 24} cy={-147} r={1.8} />
+                </g>
+            ))}
+        </g>
+    ),
+}
+
 const AUNT_HAIR = BLACK_HAIR
 const AUNT: Look = {
     head: { cy: -252, r: 40 },
@@ -560,3 +635,24 @@ export const Grandpa = (props: PersonProps) => <Figure look={GRANDPA} armR={GRAN
 export const Grandma = (props: PersonProps) => <Figure look={GRANDMA} {...props} />
 export const Uncle = (props: PersonProps) => <Figure look={UNCLE} {...props} />
 export const Aunt = (props: PersonProps) => <Figure look={AUNT} holdL={<Handbag />} {...props} />
+export const Cousin = (props: PersonProps) => <Figure look={COUSIN} {...props} />
+
+const FIGURES: Record<FamilyPerson, React.FC<PersonProps>> = {
+    dad: Dad,
+    mom: Mom,
+    brother: Brother,
+    sister: Sister,
+    baby: Baby,
+    grandpa: Grandpa,
+    grandma: Grandma,
+    uncle: Uncle,
+    aunt: Aunt,
+    cousin: Cousin,
+    me: Me,
+}
+
+/** 按身份画人，单词卡、全家福和动画共用 */
+export function FamilyFigure({ who, ...props }: PersonProps & { who: FamilyPerson }) {
+    const Figure = FIGURES[who]
+    return <Figure {...props} />
+}

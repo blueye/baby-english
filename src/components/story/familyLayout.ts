@@ -1,11 +1,11 @@
 /**
- * 家人主题的人物布局数据，全家福图片（tools/family-cards.tsx）、故事最后一幕和
- * "全家福"关卡的点击区域（src/data/lessons/family.ts）共用，保证图上的人和点击区域对得上。
+ * 家人主题的人物布局数据，全家福图片（tools/family-cards.tsx）、故事和儿歌的最后一幕、
+ * "全家福"和"打招呼"关卡的点击区域（src/data/lessons/family.ts）共用，保证图上的人和点击区域对得上。
  */
 
 export type FamilyMember = 'dad' | 'mom' | 'brother' | 'sister' | 'baby' | 'grandpa' | 'grandma' | 'uncle' | 'aunt'
-/** me 是讲故事的小主人公 */
-export type FamilyPerson = FamilyMember | 'me'
+/** cousin 只在儿歌 The People in My Family 里出现，me 是讲故事的小主人公 */
+export type FamilyPerson = FamilyMember | 'cousin' | 'me'
 
 /** 每个人物占的范围和头部中心的高度，原点在脚底中间，要与 src/components/story/Family.tsx 的画法一致 */
 export const FIGURE_BOX: Record<FamilyPerson, { width: number; height: number; head: number }> = {
@@ -18,6 +18,7 @@ export const FIGURE_BOX: Record<FamilyPerson, { width: number; height: number; h
     grandma: { width: 112, height: 304, head: 238 },
     uncle: { width: 116, height: 308, head: 250 },
     aunt: { width: 120, height: 302, head: 252 },
+    cousin: { width: 112, height: 226, head: 160 },
     me: { width: 90, height: 218, head: 160 },
 }
 
@@ -47,6 +48,9 @@ export const PHOTO_LAYOUT: PhotoSpot[] = [
     { who: 'sister', x: 476, y: 436, scale: 0.86, row: 'front' },
     { who: 'baby', x: 596, y: 436, scale: 0.86, row: 'front' },
 ]
+
+/** 儿歌的全家福：没有小宝宝，表姐站在她妈妈（阿姨）前面 */
+export const SONG_PHOTO_LAYOUT: PhotoSpot[] = PHOTO_LAYOUT.map((spot) => (spot.who === 'baby' ? { ...spot, who: 'cousin' } : spot))
 
 /** 点击区域，按图片宽高的百分比给出 */
 export function photoHotspot({ who, x, y, scale, row }: PhotoSpot): { x: number; y: number; w: number; h: number } {

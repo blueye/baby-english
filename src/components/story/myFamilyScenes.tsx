@@ -1,25 +1,11 @@
-import React from 'react'
-import { Aunt, Baby, Brother, Dad, Grandma, Grandpa, Me, Mom, PersonProps, Sister, Uncle } from './Family'
-import { FamilyPerson, PHOTO_LAYOUT } from './familyLayout'
+import { Aunt, Baby, Brother, Dad, FamilyFigure, Grandma, Grandpa, Me, Mom, Sister, Uncle } from './Family'
+import { PHOTO_LAYOUT } from './familyLayout'
 import { Bob, Living, PopIn, Scene, SlideIn, Sparkle } from './sceneKit'
 
 /**
  * 故事书 "My Family" 的 10 幕动画：小主人公站在左边指着右边，每幕一位家人登场，
  * 配上他的小动作；最后一幕全家站在一起拍全家福，冒出爱心，对应 "I love my family!"。
  */
-
-const FIGURES: Record<FamilyPerson, React.FC<PersonProps>> = {
-    dad: Dad,
-    mom: Mom,
-    brother: Brother,
-    sister: Sister,
-    baby: Baby,
-    grandpa: Grandpa,
-    grandma: Grandma,
-    uncle: Uncle,
-    aunt: Aunt,
-    me: Me,
-}
 
 const GROUND = 400
 const MEMBER_X = 545
@@ -60,10 +46,9 @@ export function FamilyGroup({ popIn = false }: { popIn?: boolean }) {
     return (
         <g>
             {PHOTO_LAYOUT.map(({ who, x, y, scale }, i) => {
-                const Person = FIGURES[who]
                 const figure = (
                     <g transform={`scale(${scale})`}>
-                        <Person />
+                        <FamilyFigure who={who} />
                     </g>
                 )
                 return popIn ? (

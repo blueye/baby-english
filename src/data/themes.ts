@@ -24,7 +24,7 @@ export const S1_THEMES: ThemeInfo[] = [
     { id: 'social', nameKey: 'theme.social', icon: '👋', lessons: 7 },
     { id: 'body', nameKey: 'theme.body', icon: '💪', lessons: 7 },
     // 已改为与课堂同步的单元（故事书 My Family），要随时能复习
-    { id: 'family', nameKey: 'theme.family', icon: '👨‍👩‍👧‍👦', lessons: 6, alwaysUnlocked: true },
+    { id: 'family', nameKey: 'theme.family', icon: '👨‍👩‍👧‍👦', lessons: 12, alwaysUnlocked: true },
     { id: 'things', nameKey: 'theme.things', icon: '🎾', lessons: 7 },
     // 以下是与课堂同步的单元，要随时能复习，不等前面的主题学完
     { id: 'pet', nameKey: 'theme.pet', icon: '🐶', lessons: 6, alwaysUnlocked: true },
