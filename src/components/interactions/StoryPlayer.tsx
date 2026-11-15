@@ -47,6 +47,8 @@ const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
     const [finished, setFinished] = useState(false)
     // 每次跳转或离开都递增，正在进行的连播循环看到变化就退出
     const runRef = useRef(0)
+    // 正在读台词的那一幕；这时再点它的按钮多半是连点，重播会让动画从头开始而声音接着往下读
+    const readingRef = useRef<number | null>(null)
     const { play, stop } = useClipPlayer()
     const { t, language } = useTranslation()
 
@@ -59,6 +61,7 @@ const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
         setIndex(0)
         setStarted(false)
         setFinished(false)
+        readingRef.current = null
         return () => {
             runRef.current++
         }
@@ -73,9 +76,11 @@ const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
             setIndex(i)
             setSceneRun((n) => n + 1)
             const startedAt = Date.now()
+            readingRef.current = i
             // 音频失败时 play 也会返回，照常按最短时长往下播
             await play(scenes[i].audioUrl)
             if (runRef.current !== run) return
+            readingRef.current = null
             const elapsed = Date.now() - startedAt
             await sleep(Math.max(AFTER_LINE_MS, MIN_SCENE_MS - elapsed))
         }
@@ -153,7 +158,7 @@ const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
                 {scenes.map((item, i) => (
                     <button
                         key={item.id}
-                        onClick={() => playFrom(i)}
+                        onClick={() => readingRef.current !== i && playFrom(i)}
                         className={`
               min-h-[56px] px-5 rounded-2xl border-4 text-xl font-bold touch-manipulation transition-colors duration-300
               ${started && i === index ? 'bg-info border-info text-white' : 'bg-white border-gray-200 text-gray-700'}

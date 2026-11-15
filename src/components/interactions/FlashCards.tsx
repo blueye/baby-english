@@ -29,6 +29,7 @@ const FlashCards: React.FC<FlashCardsProps> = ({ stage, onComplete }) => {
     const [hideWords, setHideWords] = useState(false)
     // 每次打断"全部读一遍"都递增，正在进行的朗读循环看到变化就退出
     const runRef = useRef(0)
+    const playAllStartedRef = useRef(0)
     const { play, stop } = useClipPlayer()
     const { t, language } = useTranslation()
 
@@ -66,11 +67,14 @@ const FlashCards: React.FC<FlashCardsProps> = ({ stage, onComplete }) => {
 
     const handlePlayAll = async () => {
         if (playingAll) {
+            // 刚开始读就又点到，多半是连点，不当作"停止"
+            if (Date.now() - playAllStartedRef.current < 800) return
             cancelPlayAll()
             stop()
             return
         }
         const run = ++runRef.current
+        playAllStartedRef.current = Date.now()
         setPlayingAll(true)
         for (const option of options) {
             if (runRef.current !== run) return

@@ -20,10 +20,16 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
     className = '',
 }) => {
     const soundRef = useRef<Howl | null>(null)
+    // 声音真正响起（onplay）前 isPlaying 还是 false，连点两下会叠着播两遍，所以一调用 play 就记上
+    const playingRef = useRef(false)
     const [isPlaying, setIsPlaying] = useState(false)
     const [isLoading, setIsLoading] = useState(true)
 
     useEffect(() => {
+        const finished = () => {
+            playingRef.current = false
+            setIsPlaying(false)
+        }
         // Initialize Howler sound
         soundRef.current = new Howl({
             src: [audioUrl],
@@ -36,14 +42,17 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
             },
             onplay: () => setIsPlaying(true),
             onend: () => {
-                setIsPlaying(false)
+                finished()
                 if (onEnd) onEnd()
             },
-            onpause: () => setIsPlaying(false),
-            onstop: () => setIsPlaying(false),
+            onpause: finished,
+            onstop: finished,
+            onplayerror: finished,
+            onloaderror: finished,
         })
 
         return () => {
+            playingRef.current = false
             if (soundRef.current) {
                 soundRef.current.unload()
             }
@@ -51,7 +60,8 @@ const AudioPlayer: React.FC<AudioPlayerProps> = ({
     }, [audioUrl, autoPlay, onEnd])
 
     const play = () => {
-        if (soundRef.current && !isPlaying) {
+        if (soundRef.current && !playingRef.current) {
+            playingRef.current = true
             soundRef.current.play()
         }
     }

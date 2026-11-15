@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
+import { useClipPlayer } from '@/hooks/useClipPlayer'
 import { shuffleArray } from '@/utils/array'
 import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
@@ -16,7 +17,7 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
     const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null)
     const [showHint, setShowHint] = useState(false)
     const [shuffledOptions, setShuffledOptions] = useState<typeof stage.options>([]);
-    const audioRef = useRef<HTMLAudioElement | null>(null)
+    const { play } = useClipPlayer()
     const { t, language } = useTranslation()
 
     const options = stage.options || []
@@ -37,11 +38,7 @@ const MultipleChoice: React.FC<MultipleChoiceProps> = ({ stage, onComplete }) =>
 
     const playOptionAudio = (audioUrl: string, e: React.MouseEvent) => {
         e.stopPropagation() // Prevent option selection
-        if (audioRef.current) {
-            audioRef.current.pause()
-        }
-        audioRef.current = new Audio(audioUrl)
-        audioRef.current.play().catch(console.error)
+        play(audioUrl)
     }
 
     const handleOptionClick = (optionId: string) => {

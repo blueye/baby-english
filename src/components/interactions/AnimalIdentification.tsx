@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { LessonStage } from '@/types'
 import AudioPlayer from '@/components/AudioPlayer'
+import { useClipPlayer } from '@/hooks/useClipPlayer'
 import { shuffleArray } from '@/utils/array'
 import { useTranslation, getLocalizedText } from '@/stores/languageStore'
 
@@ -32,6 +33,7 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
     const [showHint, setShowHint] = useState(false)
     const [playingAudioId, setPlayingAudioId] = useState<string | null>(null)
     const [shuffledOptions, setShuffledOptions] = useState<typeof stage.options>([]);
+    const { play } = useClipPlayer()
     const { t, language } = useTranslation()
 
     // Get localized prompt text
@@ -93,11 +95,8 @@ const AnimalIdentification: React.FC<AnimalIdentificationProps> = ({ stage, onCo
 
     const handlePlayAudio = (audioUrl: string, optionId: string) => {
         setPlayingAudioId(optionId)
-        const audio = new Audio(audioUrl)
-        audio.play()
-        audio.onended = () => {
-            setPlayingAudioId(null)
-        }
+        // 换听另一个选项时，被打断的这次不清掉新选项的高亮
+        play(audioUrl).then(() => setPlayingAudioId((id) => (id === optionId ? null : id)))
     }
 
     return (
