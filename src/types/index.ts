@@ -25,6 +25,7 @@ export type ThemeType =
   | 'AnimalBand'
   | 'Hear'
   | 'Water'
+  | 'PlayColors'
   | 'Phonics1'
   | 'Vehicles'
 

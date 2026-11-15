@@ -13,7 +13,7 @@ import { Living, PopIn, Scene, Sparkle } from './sceneKit'
 const CANVAS = { x: 420, y: 60, w: 300, h: 250 }
 
 /** 小熊左手的调色板，物品坐标里 +y 指向手臂延伸方向 */
-function Palette() {
+export function Palette() {
     return (
         <g transform="rotate(-70)">
             <ellipse cx={0} cy={14} rx={28} ry={19} fill="#E8C28E" stroke="#C8A27A" strokeWidth={2} />
@@ -25,7 +25,7 @@ function Palette() {
 }
 
 /** 小熊右手的画笔，笔尖蘸着这一幕的颜色 */
-function Brush({ color }: { color: ColorName }) {
+export function Brush({ color }: { color: ColorName }) {
     return (
         <g>
             <rect x={-3.5} y={-8} width={7} height={46} rx={3} fill="#A1887F" />

@@ -435,6 +435,22 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // PlayColors theme stickers
+  'sticker-playcolors-paint': {
+    id: 'sticker-playcolors-paint',
+    name: '涂好颜色的小恐龙',
+    image: '/images/playcolors/paint-2-3.svg',
+    theme: 'PlayColors',
+    rarity: 'common',
+  },
+  'sticker-playcolors-dino': {
+    id: 'sticker-playcolors-dino',
+    name: '会飞的彩色恐龙',
+    image: '/images/playcolors/dino.svg',
+    theme: 'PlayColors',
+    rarity: 'common',
+  },
+
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',
     name: '章鱼小乐手',

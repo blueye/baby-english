@@ -59,6 +59,7 @@
 - [x] S1-AnimalBand 7课数据 (The animal band：elephant、octopus，句型 I can see an elephant. / The elephant is gray.；配套原创短故事 / 认一认 / 听一听 / 一起读 / 涂灰色 / 翻牌配对 / 家庭重读与新词练习)
 - [x] S1-Hear 7课数据 (课堂儿歌 What Do You Hear?: dog, cat, duck, rooster, pig, elephant 和叫声；句型 Listen, listen. What do you hear? / I hear a dog.；唱一唱 / 认一认 / 听一听 / 谁在叫 / 说一说 / 动物和叫声翻牌配对 / 猜叫声)
 - [x] S1-Water 7课数据 (课本 Playing in the Water 单元 Unit 1: pool, swim；句型 It is a pool. / I can swim. / Fish can swim.；看故事 / 认一认 / 听一听 / 说一说 / 谁会游泳 Can a duck swim? / 翻一翻 / 家庭活动：重看故事、跟着说重点句、Can a lion swim? 问答)
+- [x] S1-PlayColors 8课数据 (课本 Let's Play With Colors 单元 Unit 1-2: red, yellow, white, blue, tail, wings, back；句型 The dinosaur has a tail. / My back is white. / The wings are yellow.；给恐龙涂色的故事 / 认一认 / 听一听（在恐龙身上点部位）/ 说一说 / 哪只恐龙 / 涂一涂 / 翻一翻 / 家庭活动：重看故事、跟着说重点句、复习单词)
 - [x] 自然拼读第 1 单元 7课数据 (s a t p i n，课程设计见 `docs/phonics-curriculum.md`；每课按复习、新内容、认词、合音（跟我练/自己试）、拆音或拼词循环：认识 s a t p / 认识 i n / a 还是 i / 拼一拼 / 自己拼 / 故事 Nat and Pip / 单元小测)
 - [x] 小熊生活岛另有 61 节课程、514 个活动环节、511 段英文提示音；保留装篮、分类、排序、涂色、寻物、记忆、穿戴、配餐和动作编排，新增位置搬家、合照、形状小屋及派对图画工坊；表达沿用实际穿搭、动作、餐点、位置与作品，个人心情及自由选择不设标准答案，节奏模仿与车声不视作独立英语听懂证据；复习最多穿插一个独立动手任务，原课程完成记录兼容；玩法与维护说明见 `docs/life-island.md`，运行 `npm run test:adventure` 验证内容资源、操作判定和复习记录边界
 - [x] 勋章系统数据配置 (14个勋章)
@@ -90,7 +91,7 @@
 - **组件数量**: 17 个
 - **页面数量**: 6 个
 - **状态Store**: 2 个
-- **课程数据**: **150 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 12 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + House 7 + Market 13 + AnimalBand 7 + Hear 7 + Water 7 + Phonics 1 7)
+- **课程数据**: **158 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 12 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + House 7 + Market 13 + AnimalBand 7 + Hear 7 + Water 7 + PlayColors 8 + Phonics 1 7)
 - **交互类型**: **16 种** (全部完成，含拼读用的 blend、build-word 和购物清单 shopping-list)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)
@@ -106,7 +107,7 @@
   - Paint (选颜料给图上色)
   - Tap-Spot (在大图上点出说到的位置)
   - Shopping-List (挑几样想要的东西写到购物清单上，不分对错)
-- **音频/图片资源**: 覆盖 Numbers、Letters、Colors、Animals、Farm、Fruits、Social、Body、Family、Things、Pet、Habit、Seasons、Bingo、House、Market、Hear、Water 主题所需的核心素材
+- **音频/图片资源**: 覆盖 Numbers、Letters、Colors、Animals、Farm、Fruits、Social、Body、Family、Things、Pet、Habit、Seasons、Bingo、House、Market、Hear、Water、PlayColors 主题所需的核心素材
 - **完成度**: **~70%** (核心功能完整，内容待扩展)
 
 ---
