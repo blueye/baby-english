@@ -76,7 +76,7 @@
 ## 6. 第 1 单元：s a t p i n（已实现）
 
 - 课程数据：`src/data/lessons/phonics1.ts`，主题 id `phonics1`，课程 id `s1-phonics1-1` … `s1-phonics1-7`。
-- 入口：首页的「自然拼读」进入单独的拼读地图（`/phonics`，`src/pages/PhonicsMapPage.tsx`），按阶段列出全部 14 个单元，还没做的显示「即将推出」；第一单元随时可进，后续单元在前一单元有进度后解锁。单元列表在 `src/data/themes.ts`：`PHONICS_STAGES` 是全部单元学的音，`PHONICS_THEMES` 是已实现的单元（第 n 个单元的主题 id 是 `phonics{n}`）。
+- 入口：首页的「自然拼读」进入单独的拼读地图（`/phonics`，`src/pages/PhonicsMapPage.tsx`），按阶段列出全部 14 个单元，还没做的显示「即将推出」；已做好的单元都能直接进，不按顺序解锁。单元列表在 `src/data/themes.ts`：`PHONICS_STAGES` 是全部单元学的音，`PHONICS_THEMES` 是已实现的单元（第 n 个单元的主题 id 是 `phonics{n}`）。
 - 共享数据：`src/components/story/phonicsThings.ts`（音、例词、单词和认词的句子、单元小测的新词 `UNSEEN_WORDS`、认读词 `TRICKY_A`、故事、口诀时间轴 `CHANT_AT`）。
 - 图：`src/components/story/phonicsObjects.tsx`（例词和单词的图，动作词由小熊演），`tools/phonics-cards.tsx` + `tools/generate_phonics_images.cjs` 渲染到 `public/images/phonics/`；字母选项复用字母主题的 `public/images/letters/lower-*.svg`。
 - 动画：`src/components/story/phonicsScenes.tsx`，6 段本音动画（太阳升起、蚂蚁跳、小熊敲鼓、泡泡破、瓢虫钻进冰屋、小鸟哼歌）、10 段认词动画（`WORD_SCENES`：小熊坐下、小口喝、拍小狗、敲鼓、睡觉……）和故事 "Nat and Pip" 6 幕，注册在 `src/components/story/index.ts`（`phonics-sound-*`、`phonics-word-*`、`phonics-nat-*` 等）。

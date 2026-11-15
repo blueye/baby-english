@@ -92,7 +92,7 @@ function PracticePanel({ unit, title, records }: { unit: ThemeInfo; title: strin
 }
 
 /**
- * 自然拼读地图：按阶段列出全部单元，单元按顺序解锁（第一单元随时可进），
+ * 自然拼读地图：按阶段列出全部单元，已做好的单元都能直接进，
  * 还没做的单元显示"即将推出"，让家长看到整条学习路线；上面是已开放单元的学习记录。
  */
 const PhonicsMapPage: React.FC = () => {
@@ -101,8 +101,6 @@ const PhonicsMapPage: React.FC = () => {
     const { t } = useTranslation()
 
     const lessons = profile?.lessons ?? {}
-    // 课程 id 是 s1-phonics{n}-{order}，带上两边的连字符，避免 phonics1 匹配到 phonics10
-    const lessonsOf = (themeId: string) => Object.keys(lessons).filter((key) => key.includes(`-${themeId}-`))
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-pink-50 to-blue-50 p-6">
@@ -143,9 +141,6 @@ const PhonicsMapPage: React.FC = () => {
                                     )
                                 }
 
-                                // 自身已有进度也算解锁，以后在中间插入单元也不会把学过的重新锁上
-                                const previous = `phonics${n - 1}`
-                                const isUnlocked = !!theme.alwaysUnlocked || lessonsOf(previous).length > 0 || lessonsOf(theme.id).length > 0
                                 // 只数现有的课，单元调整过课数时旧进度里多出来的课不算
                                 const completed = getLessonsByTheme(theme.id).filter((lesson) => lessons[lesson.id]?.completed).length
 
@@ -153,9 +148,8 @@ const PhonicsMapPage: React.FC = () => {
                                     <motion.div key={n} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: n * 0.05 }}>
                                         <Card
                                             variant="lesson"
-                                            locked={!isUnlocked}
                                             completed={completed === theme.lessons}
-                                            onClick={() => isUnlocked && navigate(`/theme/${theme.id}`)}
+                                            onClick={() => navigate(`/theme/${theme.id}`)}
                                             className="h-60 flex flex-col items-center justify-center relative pb-10"
                                         >
                                             <div className="text-5xl mb-1">{theme.icon}</div>

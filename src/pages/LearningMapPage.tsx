@@ -41,16 +41,6 @@ const LearningMapPage: React.FC = () => {
                 {/* Theme Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {S1_THEMES.map((theme, index) => {
-                        // Check if theme is unlocked (first theme always unlocked).
-                        // 自身已有进度也算解锁，否则在主题列表中间插入新主题会把老用户
-                        // 已经学过的后续主题重新锁上。
-                        const hasProgress = (themeId: string) =>
-                            Object.keys(profile?.lessons ?? {}).some(key => key.includes(themeId))
-                        const isUnlocked = index === 0 ||
-                            theme.alwaysUnlocked ||
-                            hasProgress(S1_THEMES[index - 1].id) ||
-                            hasProgress(theme.id)
-
                         const completedLessons = profile?.lessons
                             ? Object.keys(profile.lessons).filter(key =>
                                 key.includes(theme.id) && profile.lessons[key].completed
@@ -66,9 +56,8 @@ const LearningMapPage: React.FC = () => {
                             >
                                 <Card
                                     variant="lesson"
-                                    locked={!isUnlocked}
                                     completed={completedLessons === theme.lessons}
-                                    onClick={() => isUnlocked && handleThemeClick(theme.id)}
+                                    onClick={() => handleThemeClick(theme.id)}
                                     className="h-64 flex flex-col items-center justify-center relative"
                                 >
                                     <div className="text-8xl mb-4">{theme.icon}</div>

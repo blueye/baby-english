@@ -7,8 +7,6 @@ export interface ThemeInfo {
     nameKey: TranslationKey
     icon: string
     lessons: number
-    /** 不受地图解锁顺序限制 */
-    alwaysUnlocked?: boolean
     /** 自然拼读单元：每项技能主要在第几课练，拼读地图上"建议复习"指向这一课 */
     review?: Record<PhonicsSkill, number>
 }
@@ -19,30 +17,27 @@ export const S1_THEMES: ThemeInfo[] = [
     { id: 'colors', nameKey: 'theme.colors', icon: '🎨', lessons: 7 },
     { id: 'animals', nameKey: 'theme.animals', icon: '🐘', lessons: 7 },
     { id: 'farm', nameKey: 'theme.farm', icon: '🚜', lessons: 7 },
-    // 第一课是与课堂同步的儿歌，要随时能进，不等前面的主题学完
-    { id: 'fruits', nameKey: 'theme.fruits', icon: '🍎', lessons: 7, alwaysUnlocked: true },
+    { id: 'fruits', nameKey: 'theme.fruits', icon: '🍎', lessons: 7 },
     { id: 'social', nameKey: 'theme.social', icon: '👋', lessons: 7 },
     { id: 'body', nameKey: 'theme.body', icon: '💪', lessons: 7 },
-    // 已改为与课堂同步的单元（故事书 My Family），要随时能复习
-    { id: 'family', nameKey: 'theme.family', icon: '👨‍👩‍👧‍👦', lessons: 12, alwaysUnlocked: true },
+    { id: 'family', nameKey: 'theme.family', icon: '👨‍👩‍👧‍👦', lessons: 12 },
     { id: 'things', nameKey: 'theme.things', icon: '🎾', lessons: 7 },
-    // 以下是与课堂同步的单元，要随时能复习，不等前面的主题学完
-    { id: 'pet', nameKey: 'theme.pet', icon: '🐶', lessons: 6, alwaysUnlocked: true },
-    { id: 'habit', nameKey: 'theme.habit', icon: '🚽', lessons: 4, alwaysUnlocked: true },
-    { id: 'seasons', nameKey: 'theme.seasons', icon: '⛄', lessons: 5, alwaysUnlocked: true },
-    { id: 'bingo', nameKey: 'theme.bingo', icon: '👏', lessons: 6, alwaysUnlocked: true },
-    { id: 'marriage', nameKey: 'theme.marriage', icon: '💍', lessons: 5, alwaysUnlocked: true },
-    { id: 'house', nameKey: 'theme.house', icon: '🏠', lessons: 7, alwaysUnlocked: true },
-    { id: 'market', nameKey: 'theme.market', icon: '🛒', lessons: 13, alwaysUnlocked: true },
-    { id: 'animalband', nameKey: 'theme.animalband', icon: '🥁', lessons: 7, alwaysUnlocked: true },
-    { id: 'hear', nameKey: 'theme.hear', icon: '👂', lessons: 7, alwaysUnlocked: true },
-    { id: 'water', nameKey: 'theme.water', icon: '🏊', lessons: 7, alwaysUnlocked: true },
-    { id: 'playcolors', nameKey: 'theme.playcolors', icon: '🦕', lessons: 8, alwaysUnlocked: true },
+    { id: 'pet', nameKey: 'theme.pet', icon: '🐶', lessons: 6 },
+    { id: 'habit', nameKey: 'theme.habit', icon: '🚽', lessons: 4 },
+    { id: 'seasons', nameKey: 'theme.seasons', icon: '⛄', lessons: 5 },
+    { id: 'bingo', nameKey: 'theme.bingo', icon: '👏', lessons: 6 },
+    { id: 'marriage', nameKey: 'theme.marriage', icon: '💍', lessons: 5 },
+    { id: 'house', nameKey: 'theme.house', icon: '🏠', lessons: 7 },
+    { id: 'market', nameKey: 'theme.market', icon: '🛒', lessons: 13 },
+    { id: 'animalband', nameKey: 'theme.animalband', icon: '🥁', lessons: 7 },
+    { id: 'hear', nameKey: 'theme.hear', icon: '👂', lessons: 7 },
+    { id: 'water', nameKey: 'theme.water', icon: '🏊', lessons: 7 },
+    { id: 'playcolors', nameKey: 'theme.playcolors', icon: '🦕', lessons: 8 },
 ]
 
-/** 自然拼读是单独的一条线（/phonics 页面），按单元顺序解锁，第一单元随时可进；课程设计见 docs/phonics-curriculum.md */
+/** 自然拼读是单独的一条线（/phonics 页面）；课程设计见 docs/phonics-curriculum.md */
 export const PHONICS_THEMES: ThemeInfo[] = [
-    { id: 'phonics1', nameKey: 'theme.phonics1', icon: '🐜', lessons: 7, alwaysUnlocked: true, review: { sounds: 4, blending: 4, segmenting: 3, spelling: 5 } },
+    { id: 'phonics1', nameKey: 'theme.phonics1', icon: '🐜', lessons: 7, review: { sounds: 4, blending: 4, segmenting: 3, spelling: 5 } },
 ]
 
 export interface PhonicsStage {
