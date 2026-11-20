@@ -18,13 +18,13 @@ const themes = ADVENTURE_THEMES
 const lessons = themes.flatMap(theme => theme.lessons)
 const record = (day, mode = 'lesson', lessonId = 'picnic-1') => ({ themeId: 'picnic', lessonId, mode, completedAt: `${day}T12:00:00+08:00`, responses: [] })
 
-test('sixty-one stories retain all original places and complete the seven proposed themes', () => {
+test('the island retains its places and stable lesson IDs', () => {
   assert.equal(themes.length, 17)
-  assert.deepEqual(Object.fromEntries(themes.map(theme => [theme.id, theme.lessons.length])), { picnic: 3, colors: 3, weather: 3, feelings: 4, family: 3, kitchen: 4, toys: 4, pets: 4, move: 4, clothes: 3, positions: 4, park: 3, transport: 3, birthday: 3, shapes: 4, routines: 4, friends: 5 })
+  assert.deepEqual(Object.fromEntries(themes.map(theme => [theme.id, theme.lessons.length])), { picnic: 3, colors: 3, weather: 4, feelings: 4, family: 3, kitchen: 4, toys: 4, pets: 4, move: 4, clothes: 3, positions: 4, park: 3, transport: 3, birthday: 3, shapes: 4, routines: 4, friends: 5 })
   assert.deepEqual(themes.map(theme => theme.difficulty), [...Array(5).fill(1), ...Array(10).fill(2), ...Array(2).fill(3)])
-  assert.equal(lessons.length, 61)
-  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 61)
-  for (const [id, count] of [['picnic', 3], ['colors', 3], ['weather', 3], ['kitchen', 4], ['toys', 4], ['pets', 4], ['move', 4], ['clothes', 3], ['routines', 4], ['friends', 5]]) {
+  assert.equal(lessons.length, 62)
+  assert.equal(new Set(lessons.map(lesson => lesson.id)).size, 62)
+  for (const [id, count] of [['picnic', 3], ['colors', 3], ['weather', 4], ['kitchen', 4], ['toys', 4], ['pets', 4], ['move', 4], ['clothes', 3], ['routines', 4], ['friends', 5]]) {
     assert.deepEqual(themes.find(theme => theme.id === id).lessons.map(lesson => lesson.id), Array.from({ length: count }, (_, i) => `${id}-${i + 1}`))
   }
   const sizes = ['picnic', 'move', 'friends'].map(id => themes.find(theme => theme.id === id).lessons.reduce((total, lesson) => total + lesson.steps.length, 0))

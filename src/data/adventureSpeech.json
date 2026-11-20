@@ -1198,5 +1198,53 @@
   "k-home-cafe": {
     "en": "Open your own pretend cafe. Take turns being the customer and the chef!",
     "zh": "开一家自己的想象早餐店，轮流当客人和小厨师！"
+  },
+  "w-lost-story": {
+    "en": "It's raining! Little Bear and Puppy left their umbrellas by the door.",
+    "zh": "下雨了！小熊和小狗把雨伞落在门口了。"
+  },
+  "w-lost-two": {
+    "en": "Two umbrellas! One is yellow. One is blue. Let's give them back.",
+    "zh": "两把伞！一把是黄色的，一把是蓝色的。我们把它们还回去吧。"
+  },
+  "w-lost-meet": {
+    "en": "Tap each umbrella to hear its color.",
+    "zh": "点点每把雨伞，听听它的颜色。"
+  },
+  "w-yellow-umbrella": {
+    "en": "A yellow umbrella.",
+    "zh": "一把黄雨伞。"
+  },
+  "w-blue-umbrella": {
+    "en": "A blue umbrella.",
+    "zh": "一把蓝雨伞。"
+  },
+  "w-lost-bear": {
+    "en": "My umbrella is yellow. Can you find it?",
+    "zh": "我的雨伞是黄色的。你能找到它吗？"
+  },
+  "w-lost-puppy": {
+    "en": "Oops! My umbrella is blue. Just the blue one in my basket, please.",
+    "zh": "哎呀！我的雨伞是蓝色的。请在我的篮子里放一把蓝伞。"
+  },
+  "w-lost-choice": {
+    "en": "Your turn! Which umbrella would you like?",
+    "zh": "轮到你了！你想要哪把伞？"
+  },
+  "w-lost-tell": {
+    "en": "Ask me for your umbrella.",
+    "zh": "跟我要你选的那把伞吧。"
+  },
+  "w-lost-yellow-please": {
+    "en": "The yellow umbrella, please.",
+    "zh": "请给我那把黄伞。"
+  },
+  "w-lost-blue-please": {
+    "en": "The blue umbrella, please.",
+    "zh": "请给我那把蓝伞。"
+  },
+  "w-lost-home": {
+    "en": "Draw two umbrellas. Ask for one, then swap jobs!",
+    "zh": "画两把伞，用英语要回一把，然后交换角色！"
   }
 }

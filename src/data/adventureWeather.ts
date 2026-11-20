@@ -1,4 +1,4 @@
-import { AdventureTheme } from '@/types/adventure'
+import { AdventureTheme, AdventureWord } from '@/types/adventure'
 import { book, choose, discover, listen, say, toy } from './adventureContent'
 import { pack, sequence } from './adventureGames'
 import { cup, express, family, missing } from './adventureNewContent'
@@ -7,8 +7,22 @@ import { picturedStory, pretend, rainy, snowy, sunny, weather, weatherReplies, w
 const chooseWeather = (options = weather) => choose('my-weather', 'weather', say('w-choice'), options, weatherReplies)
 const tellWeather = () => express('tell-weather', 'weather', 'my-weather', weatherReplies.sunny, say('w-tell'), { en: 'This is pretend weather, so every choice is welcome. Wait for a gesture, a word, or “It’s rainy”. Respond to the weather your child actually chose.', zh: '这里选的是想象中的天气，每种选择都可以。先等孩子用动作、单词或 It’s rainy. 回应，再根据孩子实际选择的天气接话。' })
 
+const yellowUmbrella: AdventureWord = {
+  id: 'yellow-umbrella', name: { en: 'yellow umbrella', zh: '黄雨伞' },
+  image: '/images/water/umbrella.svg', speech: say('w-yellow-umbrella'),
+}
+const blueUmbrella: AdventureWord = {
+  id: 'blue-umbrella', name: { en: 'blue umbrella', zh: '蓝雨伞' },
+  image: '/images/water/blue-umbrella.svg', speech: say('w-blue-umbrella'),
+}
+const umbrellas = [yellowUmbrella, blueUmbrella]
+const umbrellaRequests = {
+  [yellowUmbrella.id]: say('w-lost-yellow-please'),
+  [blueUmbrella.id]: say('w-lost-blue-please'),
+}
+
 export const weatherTheme: AdventureTheme = {
-  id: 'weather', difficulty: 1, title: { en: 'The weather window', zh: '天气观察站' }, question: { en: 'What is it like outside?', zh: '窗外的天气怎么样？' }, description: { en: 'Meet sunshine and raindrops, move like the wind, and plan a little day together.', zh: '认识阳光和雨点，变成风和雪花，再一起安排一个小小天气日。' }, words: ['sunny', 'rainy', 'windy', 'snowy'], icon: 'weather', color: '#9c7a38', scene: 'weather', challenge: { en: 'Two kinds of weather → four → a little plan', zh: '两种天气 → 四种天气 → 听天气做小安排' },
+  id: 'weather', difficulty: 1, title: { en: 'The weather window', zh: '天气观察站' }, question: { en: 'What is it like outside?', zh: '窗外的天气怎么样？' }, description: { en: 'Meet sunshine and raindrops, move like the wind, and plan a little day together.', zh: '认识阳光和雨点，变成风和雪花，再一起安排一个小小天气日。' }, words: ['sunny', 'rainy', 'windy', 'snowy'], icon: 'weather', color: '#9c7a38', scene: 'weather', challenge: { en: 'Two kinds of weather → four → a rainy-day lost and found', zh: '两种天气 → 四种天气 → 雨天帮朋友找伞' },
   lessons: [
     { id: 'weather-1', difficulty: 1, title: { en: 'Sunshine or raindrops?', zh: '阳光来了，雨点来了' }, goal: { en: 'Meet sunny and rainy, choose pretend weather, and answer with a word or a move.', zh: '先认识晴天和雨天，选一种想象天气，用词或动作来回应。' }, duration: { en: '5–7 min + family play', zh: '5–7 分钟 + 亲子小游戏' }, steps: [
       picturedStory('weather', [{ key: 'w-open' }, { key: 'w-look', word: sunny }]),
@@ -38,5 +52,24 @@ export const weatherTheme: AdventureTheme = {
       chooseWeather(), tellWeather(),
       family('real-day-plan', 'weather', { en: 'Make a plan for today', zh: '一起安排今天的小活动' }, say('w-home-plan'), say('t-book-please'), { en: 'A book, a cup, a toy, or pictures', zh: '书、杯子、玩具，也可以用图片' }, { en: 'Notice today’s weather, then let your child choose a real indoor or outdoor activity with you. Ask for one familiar object and swap roles. An indoor reading plan is one option, not the only rainy-day activity.', zh: '看看今天的天气，再让孩子和你一起决定一个真实活动。用熟悉的词要一样物品，再交换角色；下雨时读书只是其中一种安排，不是唯一答案。' }),
     ] },
+    {
+      id: 'weather-4', difficulty: 2,
+      title: { en: 'The umbrella lost and found', zh: '雨伞招领处' },
+      goal: { en: 'Return two umbrellas by color, then ask for one yourself.', zh: '听颜色帮两位朋友找回雨伞，再开口要一把自己选的伞。' },
+      duration: { en: '6–8 min + family play', zh: '6–8 分钟 + 亲子小游戏' },
+      steps: [
+        picturedStory('weather', [{ key: 'w-lost-story', word: rainy }, { key: 'w-lost-two', word: yellowUmbrella }, { key: 'w-blue-umbrella', word: blueUmbrella }]),
+        discover('umbrella-colors', 'weather', umbrellas, 'w-lost-meet'),
+        listen('rain-at-the-door', 'weather', say('w-find-rainy'), [sunny, rainy], rainy.id, weatherReplies.rainy),
+        listen('bears-umbrella', 'weather', say('w-lost-bear'), umbrellas, yellowUmbrella.id, yellowUmbrella.speech),
+        pack('puppys-basket', 'weather', say('w-lost-puppy'), [{ word: blueUmbrella, count: 1 }], umbrellas, false, [yellowUmbrella.id]),
+        choose('my-umbrella', 'weather', say('w-lost-choice'), umbrellas, umbrellaRequests),
+        express('ask-for-mine', 'weather', 'my-umbrella', umbrellaRequests[yellowUmbrella.id], say('w-lost-tell')),
+        family('home-lost-and-found', 'weather', { en: 'Open your own lost and found', zh: '在家开个招领处' },
+          say('w-lost-home'), umbrellaRequests[blueUmbrella.id],
+          { en: 'Two paper umbrellas colored yellow and blue', zh: '画在纸上的一把黄伞和一把蓝伞' },
+          { en: 'One person keeps the pictures. The other asks for an umbrella by color. Hand over the one they ask for, then swap. A point or a single color word works too.', zh: '一人保管两张图，另一人按颜色要回一把伞。递给对方想要的那把，再交换角色。孩子也可以先指图，或只说一个颜色词。' }),
+      ],
+    },
   ],
 }
