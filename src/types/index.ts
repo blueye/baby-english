@@ -146,6 +146,7 @@ export interface LessonConfig {
   targetWords: string[]
   stages: LessonStage[]
   reward: LessonReward
+  unit?: number // Unit number in the theme's course material
   order: number // Order within theme
 }
 

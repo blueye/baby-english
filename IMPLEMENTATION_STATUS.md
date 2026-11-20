@@ -58,7 +58,8 @@
 - [x] S1-Market 13课数据 (课本 Go to the Market 单元。Unit 1: bag, list, market；句型 This is a bag / a market / a list. / I can see a big bag. / Let's go to the market.；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻 / 跟着说。Unit 4: car, puzzle；句型 Here you are! / I love this puzzle! / I want a red car!；玩具摊故事 / 认一认 / 听一听 / 给小汽车涂色 / 说一说 / 翻一翻 / 家庭活动：重看整个故事、读学过的词、挑三样东西写购物清单)
 - [x] S1-AnimalBand 7课数据 (The animal band：elephant、octopus，句型 I can see an elephant. / The elephant is gray.；配套原创短故事 / 认一认 / 听一听 / 一起读 / 涂灰色 / 翻牌配对 / 家庭重读与新词练习)
 - [x] S1-Hear 7课数据 (课堂儿歌 What Do You Hear?: dog, cat, duck, rooster, pig, elephant 和叫声；句型 Listen, listen. What do you hear? / I hear a dog.；唱一唱 / 认一认 / 听一听 / 谁在叫 / 说一说 / 动物和叫声翻牌配对 / 猜叫声)
-- [x] S1-Water 7课数据 (课本 Playing in the Water 单元 Unit 1: pool, swim；句型 It is a pool. / I can swim. / Fish can swim.；看故事 / 认一认 / 听一听 / 说一说 / 谁会游泳 Can a duck swim? / 翻一翻 / 家庭活动：重看故事、跟着说重点句、Can a lion swim? 问答)
+- [x] S1-Water Unit 1 共 7 课 (课本 Playing in the Water 单元：pool, swim；句型 It is a pool. / I can swim. / Fish can swim.；看故事 / 认一认 / 听一听 / 说一说 / 谁会游泳 Can a duck swim? / 翻一翻 / 家庭活动：重看故事、跟着说重点句、Can a lion swim? 问答)
+- [x] S1-Water Unit 3 共 5 课。雨天故事、dirty 和 umbrella 点读、天气与雨伞颜色及小狗沾泥的听辨和问答、家庭复读和跟读。
 - [x] 取消顺序解锁：学习地图的主题和拼读地图的单元都能直接进，主题里的课本来就不锁
 - [x] S1-PlayColors 8课数据 (课本 Let's Play With Colors 单元 Unit 1-2: red, yellow, white, blue, tail, wings, back；句型 The dinosaur has a tail. / My back is white. / The wings are yellow.；给恐龙涂色的故事 / 认一认 / 听一听（在恐龙身上点部位）/ 说一说 / 哪只恐龙 / 涂一涂 / 翻一翻 / 家庭活动：重看故事、跟着说重点句、复习单词)
 - [x] 自然拼读第 1 单元 7课数据 (s a t p i n，课程设计见 `docs/phonics-curriculum.md`；每课按复习、新内容、认词、合音（跟我练/自己试）、拆音或拼词循环：认识 s a t p / 认识 i n / a 还是 i / 拼一拼 / 自己拼 / 故事 Nat and Pip / 单元小测)

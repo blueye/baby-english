@@ -31,7 +31,7 @@ export const S1_THEMES: ThemeInfo[] = [
     { id: 'market', nameKey: 'theme.market', icon: '🛒', lessons: 13 },
     { id: 'animalband', nameKey: 'theme.animalband', icon: '🥁', lessons: 7 },
     { id: 'hear', nameKey: 'theme.hear', icon: '👂', lessons: 7 },
-    { id: 'water', nameKey: 'theme.water', icon: '🏊', lessons: 7 },
+    { id: 'water', nameKey: 'theme.water', icon: '🏊', lessons: 12 },
     { id: 'playcolors', nameKey: 'theme.playcolors', icon: '🦕', lessons: 8 },
 ]
 

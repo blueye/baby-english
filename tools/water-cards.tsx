@@ -3,7 +3,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Duck } from '../src/components/story/FarmAnimals'
 import { Dog, Fish } from '../src/components/story/Pets'
-import { PoolSide, Splashes, SwimmingBear, WATER, WaterCover } from '../src/components/story/waterArt'
+import { MuddyDog, PoolSide, RainCloud, RainUmbrella, Splashes, SwimmingBear, WATER, WaterCover } from '../src/components/story/waterArt'
 
 /**
  * 玩水主题的图片，由 tools/generate_water_images.cjs 渲染到 public/images/water/：
@@ -11,6 +11,7 @@ import { PoolSide, Splashes, SwimmingBear, WATER, WaterCover } from '../src/comp
  * - swim.svg       套着游泳圈在水里扑腾的小熊（"I can swim."），也是贴纸
  * - fish.svg       水里游的小鱼和气泡（"Fish can swim."）
  * - duck-swim.svg / dog-swim.svg  在水里游的鸭子和小狗，"翻一翻"第二轮用
+ * - rainy.svg / sunny.svg、umbrella.svg / blue-umbrella.svg、dirty.svg / clean-dog.svg  第 3 单元的听辨图片
  */
 
 function Card({ bg, children }: { bg: string; children: React.ReactNode }) {
@@ -79,6 +80,26 @@ const BUBBLES = [
     [270, 214, 5],
 ]
 
+function UmbrellaCard({ color }: { color: 'yellow' | 'blue' }) {
+    return (
+        <Card bg="#E6F4FC">
+            <g transform="translate(200 145)">
+                <RainUmbrella color={color} />
+            </g>
+        </Card>
+    )
+}
+
+function DogCard({ dirty = false }: { dirty?: boolean }) {
+    return (
+        <Card bg="#F8E7CB">
+            <g transform="translate(191 248) scale(1.38)">
+                {dirty ? <MuddyDog /> : <Dog />}
+            </g>
+        </Card>
+    )
+}
+
 const CARDS: Record<string, React.ReactElement> = {
     pool: (
         <SceneCard id="card-pool">
@@ -122,6 +143,27 @@ const CARDS: Record<string, React.ReactElement> = {
             </Afloat>
         </WaterCard>
     ),
+    rainy: (
+        <Card bg="#E6F4FC">
+            <g transform="translate(200 143) scale(1.25)">
+                <RainCloud />
+            </g>
+        </Card>
+    ),
+    sunny: (
+        <Card bg="#E6F4FC">
+            <circle cx={200} cy={150} r={50} fill="#FFD84D" stroke="#E1A72B" strokeWidth={4} />
+            <g transform="translate(200 150)" stroke="#F1B22C" strokeWidth={7} strokeLinecap="round">
+                {Array.from({ length: 8 }, (_, i) => (
+                    <path key={i} d="M0 -69 V-88" transform={`rotate(${i * 45})`} />
+                ))}
+            </g>
+        </Card>
+    ),
+    umbrella: <UmbrellaCard color="yellow" />,
+    'blue-umbrella': <UmbrellaCard color="blue" />,
+    dirty: <DogCard dirty />,
+    'clean-dog': <DogCard />,
 }
 
 export function renderCards(): Record<string, string> {

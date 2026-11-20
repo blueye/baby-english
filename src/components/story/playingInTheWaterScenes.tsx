@@ -1,8 +1,9 @@
 import React from 'react'
+import unit3 from '@/data/waterUnit3.json'
 import Bear from './Bear'
-import { Living, PopIn, Scene, SlideIn, Sparkle } from './sceneKit'
+import { Bob, Living, PopIn, Scene, SlideIn, Sparkle } from './sceneKit'
 import { MamaBear, PopBubble } from './socialScenes'
-import { FishBowlStand, FishThought, InPool, PoolSide, Splashes, SwimmingBear, SwimRing } from './waterArt'
+import { FishBowlStand, FishThought, InPool, MuddyDog, PoolSide, RainCloud, RainUmbrella, Splashes, SwimmingBear, SwimRing } from './waterArt'
 
 /**
  * 故事 "Playing in the Water" 的动画，Unit 1 共 4 幕：
@@ -174,6 +175,94 @@ export function TooScene() {
                 </PopIn>
             </SlideIn>
             <Sparkles x={460} y={240} begin={T.too} />
+        </Scene>
+    )
+}
+
+function RainyYard() {
+    return (
+        <g>
+            <rect width={800} height={450} fill="#D6E9F4" />
+            <path d="M0 260 Q180 160 350 260 Q620 163 800 247 V450 H0 Z" fill="#A5CAB3" />
+            <path d="M0 295 Q240 246 466 305 Q667 340 800 267 V450 H0 Z" fill="#BAD9AA" />
+            <path d="M0 407 Q141 337 395 367 Q651 396 800 333 V450 H0 Z" fill="#DCE7C5" />
+            <ellipse cx={193} cy={419} rx={95} ry={13} fill="#8EC8E3" />
+            <ellipse cx={660} cy={374} rx={96} ry={14} fill="#8EC8E3" />
+            <path d="M123 419 Q158 413 209 417 M608 373 Q648 367 695 372" fill="none" stroke="#D5F2FB" strokeWidth={3} strokeLinecap="round" />
+            <At x={392} y={83} s={1.26}>
+                <RainCloud animate />
+            </At>
+            <At x={693} y={105} s={0.82}>
+                <RainCloud animate />
+            </At>
+        </g>
+    )
+}
+
+export function RainyScene() {
+    const answerAt = unit3.scenes.rainy.answerAt
+    return (
+        <Scene>
+            <RainyYard />
+            <At x={331} s={0.82}>
+                <Before at={answerAt}>
+                    <Bear eyes="open" mouth="o" armR={80} />
+                </Before>
+                <After at={answerAt}>
+                    <Bear eyes="happy" mouth="smile" />
+                </After>
+            </At>
+            <At x={542} s={0.9}>
+                <MamaBear eyes="open" mouth="smile" armR={55} />
+            </At>
+            <ellipse cx={661} cy={374} rx={21} ry={5} fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0}>
+                <animate attributeName="rx" values="12;56" begin={`${answerAt}s`} dur="0.9s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.9;0" begin={`${answerAt}s`} dur="0.9s" repeatCount="indefinite" />
+            </ellipse>
+        </Scene>
+    )
+}
+
+export function UmbrellaScene() {
+    const answerAt = unit3.scenes.umbrella.answerAt
+    return (
+        <Scene>
+            <RainyYard />
+            <At x={530} y={188} s={1.38}>
+                <RainUmbrella />
+            </At>
+            <At x={313} s={0.83}>
+                <MamaBear eyes="happy" mouth="smile" armR={75} />
+            </At>
+            <At x={477} s={0.84}>
+                <Bear eyes="open" mouth="smile" pawR={[63, -100]} />
+            </At>
+            <Sparkle x={645} y={145} begin={answerAt} color="#FFF4A4" />
+            <Sparkle x={462} y={107} size={0.65} begin={answerAt + 0.2} color="#FFF4A4" />
+        </Scene>
+    )
+}
+
+export function DirtyScene() {
+    const answerAt = unit3.scenes.dirty.answerAt
+    return (
+        <Scene>
+            <RainyYard />
+            <ellipse cx={630} cy={407} rx={100} ry={16} fill="#A87450" />
+            <path d="M565 408 Q602 399 635 408 M651 412 Q683 409 700 405" fill="none" stroke="#CCA480" strokeWidth={3} strokeLinecap="round" />
+            <At x={279} s={0.78}>
+                <MamaBear eyes="open" mouth="smile" />
+            </At>
+            <At x={421} s={0.78}>
+                <Bear eyes="happy" mouth="open" armR={85} />
+            </At>
+            <SlideIn dx={155} begin={0.1} dur={0.8}>
+                <At x={620} y={403} s={1.46}>
+                    <Bob dy={18} begin={answerAt - 0.55} dur={0.55} repeat={1} bounce>
+                        <MuddyDog animate />
+                    </Bob>
+                </At>
+            </SlideIn>
         </Scene>
     )
 }

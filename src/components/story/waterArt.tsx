@@ -1,6 +1,6 @@
 import Bear, { BearEyes, BearMouth } from './Bear'
 import { FishBowl } from './houseRooms'
-import { Fish } from './Pets'
+import { Dog, Fish } from './Pets'
 
 /**
  * 玩水主题的道具和布景：游泳池、游泳圈、水花、水波、鱼缸架、想着小鱼的气泡。
@@ -292,6 +292,52 @@ export function FishThought({ tip }: { tip: [number, number] }) {
                 <g transform="scale(0.85)">
                     <Fish />
                 </g>
+            </g>
+        </g>
+    )
+}
+
+export function RainCloud({ animate = false }: { animate?: boolean }) {
+    return (
+        <g>
+            <path d="M-55 12 C-82 12 -83 -19 -57 -24 C-55 -44 -36 -53 -21 -45 C-4 -72 32 -64 42 -36 C57 -38 65 -31 68 -21 C88 -13 85 12 64 12 Z"
+                fill="#EAF2F9" stroke="#839EB2" strokeWidth={4} strokeLinejoin="round" />
+            <path d="M-56 1 H63" stroke="#CDDDE9" strokeWidth={5} strokeLinecap="round" />
+            <g stroke="#3488BB" strokeWidth={6} strokeLinecap="round">
+                <path d="M-42 27 l-8 15 M-6 27 l-8 15 M30 27 l-8 15 M64 27 l-8 15 M-27 52 l-7 13 M9 52 l-7 13 M44 52 l-7 13" />
+                {animate && (
+                    <>
+                        <animateTransform attributeName="transform" type="translate" values="0 -3;-8 14" dur="0.72s" repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="0.95;0.95;0.35" dur="0.72s" repeatCount="indefinite" />
+                    </>
+                )}
+            </g>
+        </g>
+    )
+}
+
+export function RainUmbrella({ color = 'yellow' }: { color?: 'yellow' | 'blue' }) {
+    const canopy = color === 'yellow' ? '#FFD84D' : '#72C8F0'
+    const trim = color === 'yellow' ? '#B77A13' : '#307AA2'
+    return (
+        <g strokeLinecap="round" strokeLinejoin="round">
+            <path d="M0 -82 V68 C0 92 29 92 29 72" fill="none" stroke="#4A566B" strokeWidth={7} />
+            <path d="M-108 4 C-82 -91 82 -91 108 4 Q72 -15 36 4 Q0 -15 -36 4 Q-72 -15 -108 4 Z" fill={canopy} stroke={trim} strokeWidth={4} />
+            <path d="M0 -67 Q-32 -48 -36 4 M0 -67 Q32 -48 36 4" fill="none" stroke={trim} strokeWidth={3} />
+        </g>
+    )
+}
+
+export function MuddyDog({ animate = false }: { animate?: boolean }) {
+    return (
+        <g>
+            <Dog animate={animate} />
+            <g fill="#855436">
+                <path d="M-24 -55 Q-14 -49 -6 -56 Q2 -64 12 -58 Q21 -52 18 -44 Q26 -38 16 -33 Q6 -36 1 -27 Q-8 -23 -13 -34 Q-28 -31 -29 -44 Z" />
+                <path d="M22 -108 Q29 -115 33 -108 Q38 -101 32 -97 Q32 -90 25 -93 Q18 -96 22 -101 Z" />
+                <path d="M-27 -7 Q-20 -16 -12 -11 Q-4 -10 -5 -5 Q-15 4 -26 -1 Z M10 -5 Q10 -14 20 -13 Q28 -9 26 -3 Q18 3 10 -1 Z" />
+                <circle cx={-18} cy={-103} r={3} />
+                <circle cx={10} cy={-20} r={3} />
             </g>
         </g>
     )

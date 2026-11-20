@@ -48,50 +48,57 @@ const ThemePage: React.FC = () => {
                         const result = progress[lesson.id]
                         const done = !!result?.completed
                         const isNext = lesson.id === upNextId
+                        const startsUnit = lesson.unit !== undefined && lesson.unit !== lessons[index - 1]?.unit
 
                         let border = 'border-blue-300'
                         if (isNext) border = 'border-secondary ring-4 ring-secondary-light'
                         else if (done) border = 'border-success'
 
                         return (
-                            <motion.button
-                                key={lesson.id}
-                                onClick={() => navigate(`/lesson/${lesson.id}`)}
-                                className={`
+                            <React.Fragment key={lesson.id}>
+                                {startsUnit && (
+                                    <h2 className="md:col-span-2 text-2xl font-bold text-gray-800">
+                                        {language === 'zh' ? `第 ${lesson.unit} 单元` : `Unit ${lesson.unit}`}
+                                    </h2>
+                                )}
+                                <motion.button
+                                    onClick={() => navigate(`/lesson/${lesson.id}`)}
+                                    className={`
                   flex items-center gap-5 min-h-[140px] p-6 rounded-3xl border-4 bg-white text-left shadow-xl
                   touch-manipulation cursor-pointer transition-shadow duration-300 hover:shadow-2xl ${border}
                 `}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.4, delay: index * 0.08 }}
-                                whileTap={{ scale: 0.97 }}
-                            >
-                                <div
-                                    className={`flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-bold text-white ${done ? 'bg-success' : 'bg-info'}`}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.4, delay: index * 0.08 }}
+                                    whileTap={{ scale: 0.97 }}
                                 >
-                                    {lesson.order}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <div className="text-2xl font-bold">{getLocalizedText(lesson.title, language)}</div>
-                                    {lesson.description && (
-                                        <div className="text-lg text-gray-600 mt-1">
-                                            {getLocalizedText(lesson.description, language)}
-                                        </div>
-                                    )}
-                                    {done && (
-                                        <div className="mt-2 text-2xl">
-                                            {[0, 1, 2].map((i) => (
-                                                <span key={i} className={i < result.stars ? '' : 'opacity-25'}>
-                                                    ⭐
-                                                </span>
-                                            ))}
-                                        </div>
-                                    )}
-                                    {isNext && (
-                                        <div className="mt-2 text-xl font-bold text-secondary-dark">{t('upNext')}</div>
-                                    )}
-                                </div>
-                            </motion.button>
+                                    <div
+                                        className={`flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-bold text-white ${done ? 'bg-success' : 'bg-info'}`}
+                                    >
+                                        {lesson.order}
+                                    </div>
+                                    <div className="flex-1 min-w-0">
+                                        <div className="text-2xl font-bold">{getLocalizedText(lesson.title, language)}</div>
+                                        {lesson.description && (
+                                            <div className="text-lg text-gray-600 mt-1">
+                                                {getLocalizedText(lesson.description, language)}
+                                            </div>
+                                        )}
+                                        {done && (
+                                            <div className="mt-2 text-2xl">
+                                                {[0, 1, 2].map((i) => (
+                                                    <span key={i} className={i < result.stars ? '' : 'opacity-25'}>
+                                                        ⭐
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
+                                        {isNext && (
+                                            <div className="mt-2 text-xl font-bold text-secondary-dark">{t('upNext')}</div>
+                                        )}
+                                    </div>
+                                </motion.button>
+                            </React.Fragment>
                         )
                     })}
                 </div>

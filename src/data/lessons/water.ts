@@ -1,5 +1,6 @@
 import { BilingualText, Feedback, LessonConfig, LessonOption, LessonStage } from '@/types'
-import { FISH_LINE, POOL_LINE, STORY, SWIMMERS, SWIM_LINE, Swimmer, WORDS, WORD_ZH, Word, canLine, canQuestion } from '@/components/story/waterThings'
+import { FISH_LINE, POOL_LINE, STORY, SWIMMERS, SWIM_LINE, StoryPage, Swimmer, WORDS, WORD_ZH, canLine, canQuestion } from '@/components/story/waterThings'
+import unit3 from '../waterUnit3.json'
 
 /**
  * S1-Water Theme Lessons
@@ -13,10 +14,11 @@ import { FISH_LINE, POOL_LINE, STORY, SWIMMERS, SWIM_LINE, Swimmer, WORDS, WORD_
  * Lesson 5: 谁会游泳 —— 听 "Can a duck swim?"，选 "A duck can swim." 还是 "A duck can't swim."
  * Lesson 6: 翻一翻 —— 翻牌配对，两轮，第二轮是会游泳的小熊、小鱼、鸭子和小狗
  * Lesson 7: 家庭趣味活动 —— 重看故事，跟着说重点句，再玩课后活动里的 "Can a lion swim?" 问答
+ * Unit 3：雨天故事、词汇点读、听辨、看图问答和家庭跟读。台词见 waterUnit3.json。
  *
  * 图片由 tools/generate_water_images.cjs 渲染，音频由 tools/generate_water_audio.py 生成；
  * 故事每幕的动画在 src/components/story/playingInTheWaterScenes.tsx。
- * 后面的 Unit 接着往 PLANS 后面加课，已有课程的 id 不变。
+ * 后面的单元接着往 UNITS 后面加课，已有课程的 id 不变。
  */
 
 const AUDIO = '/audio/s1/water'
@@ -34,7 +36,7 @@ const KEYS: Record<Key, { label: string; sentence: string; sentenceAudio: string
     fish: { label: 'fish', sentence: FISH_LINE, sentenceAudio: `${AUDIO}/fish-can-swim.mp3` },
 }
 
-const wordAudio = (word: Word) => `${AUDIO}/word-${word}.mp3`
+const wordAudio = (word: string) => `${AUDIO}/word-${word}.mp3`
 
 function feedback(en: string, zh: string): Feedback {
     return {
@@ -49,12 +51,12 @@ function feedback(en: string, zh: string): Feedback {
     }
 }
 
-function storyStage(id: string, prompt: BilingualText): LessonStage {
+function storyStage(id: string, prompt: BilingualText, pages = STORY): LessonStage {
     return {
         id,
         type: 'story',
         prompt,
-        scenes: STORY.map((page) => ({
+        scenes: pages.map((page) => ({
             id: `water-${page.id}`,
             word: page.word,
             text: { en: page.lines.map((line) => line.en).join(' '), zh: page.zh },
@@ -65,14 +67,21 @@ function storyStage(id: string, prompt: BilingualText): LessonStage {
     }
 }
 
-function wordCards(): LessonOption[] {
-    return WORDS.map((word, index) => ({
-        id: `opt-${index + 1}`,
-        value: word,
-        image: card(word),
-        audioUrl: wordAudio(word),
-        correct: true,
-    }))
+function wordStage(id: string, prompt: BilingualText, words: readonly string[] = WORDS): LessonStage {
+    return {
+        id,
+        type: 'flash-cards',
+        prompt,
+        options: words.map((word, index) => ({
+            id: `opt-${index + 1}`,
+            value: word,
+            image: card(word),
+            audioUrl: wordAudio(word),
+            correct: true,
+        })),
+        rowOf: 2,
+        feedback: feedback('Great job!', '太棒了!'),
+    }
 }
 
 /** 游泳池和学过的市场、厨房、卧室放在一起，都是地方 */
@@ -208,14 +217,7 @@ const UNIT1: LessonPlan[] = [
         title: { en: 'Look & Listen', zh: '认一认' },
         description: { en: 'Meet pool and swim', zh: '认识 pool, swim' },
         stages: [
-            {
-                id: 'stage-1',
-                type: 'flash-cards',
-                prompt: { en: 'Tap a card and listen', zh: '点卡片, 听一听' },
-                options: wordCards(),
-                rowOf: 2,
-                feedback: feedback('Great job!', '太棒了!'),
-            },
+            wordStage('stage-1', { en: 'Tap a card and listen', zh: '点卡片, 听一听' }),
         ],
     },
     {
@@ -290,7 +292,96 @@ const UNIT1: LessonPlan[] = [
     },
 ]
 
-const PLANS: LessonPlan[] = [...UNIT1]
+const UNIT3_SCENES = Object.entries(unit3.scenes)
+
+const RAINY_STORY: StoryPage[] = UNIT3_SCENES.map(([word, scene]) => ({
+    id: word,
+    word,
+    card: word,
+    lines: [
+        { who: 'bear', en: scene.cue.en },
+        { who: 'mom', en: scene.answer.en },
+    ],
+    zh: scene.cue.zh + scene.answer.zh,
+}))
+
+const UNIT3: LessonPlan[] = [
+    {
+        title: { en: 'A Rainy Day', zh: '看故事 · 雨天玩水' },
+        description: { en: 'Little Bear, a yellow umbrella, and a muddy dog', zh: '小熊、黄雨伞和沾了泥巴的小狗' },
+        stages: [storyStage('stage-1', { en: 'Playing in the Water · Unit 3', zh: '玩水 · 第 3 单元' }, RAINY_STORY)],
+    },
+    {
+        title: { en: 'Look & Listen', zh: '认一认' },
+        description: { en: 'Meet dirty and umbrella', zh: '点读 dirty 和 umbrella' },
+        stages: [
+            wordStage('stage-1', { en: 'Tap a card. Listen and say the word.', zh: '点卡片，听一听，再说一遍。' }, unit3.words),
+        ],
+    },
+    {
+        title: { en: 'Listen & Find', zh: '听一听' },
+        description: { en: 'Find the weather, the umbrella, and the dog', zh: '听录音，选出对应的天气、雨伞和小狗' },
+        stages: UNIT3_SCENES.map(([word, scene], index) => ({
+            id: `stage-${index + 1}`,
+            type: 'listen-tap',
+            prompt: { en: 'Listen and tap the matching picture.', zh: '听录音，点出对应的图片。' },
+            promptAudio: `${AUDIO}/story-${word}.mp3`,
+            options: [
+                { id: 'opt-1', value: word, image: card(word), audioUrl: `${AUDIO}/answer-${word}.mp3`, correct: true },
+                { id: 'opt-2', value: scene.other.image.replace(/-/g, ' '), image: card(scene.other.image), correct: false },
+            ],
+            labels: 'hide',
+            feedback: feedback(scene.answer.en, scene.answer.zh),
+            hints: { after: 2, type: 'highlight' },
+        })),
+    },
+    {
+        title: { en: 'Say It & Choose', zh: '说一说' },
+        description: { en: 'Say what you see, then choose the sentence', zh: '看图先开口，再选句子' },
+        stages: UNIT3_SCENES.map(([word, scene], index) => ({
+            id: `stage-${index + 1}`,
+            type: 'animal-identification',
+            prompt: scene.cue,
+            promptAudio: `${AUDIO}/cue-${word}.mp3`,
+            promptImage: card(word),
+            options: [
+                { id: 'opt-1', value: word, text: scene.answer.en, audioUrl: `${AUDIO}/answer-${word}.mp3`, correct: true },
+                { id: 'opt-2', value: scene.other.image, text: scene.other.en, audioUrl: `${AUDIO}/other-${word}.mp3`, correct: false },
+            ],
+            feedback: feedback(scene.answer.en, scene.answer.zh),
+            hints: { after: 2, type: 'highlight' },
+        })),
+    },
+    {
+        title: { en: 'Home Fun', zh: '家庭趣味活动' },
+        description: { en: 'Watch and read the story again, then say the new words', zh: '重看并读一遍故事，再朗读新单词' },
+        stages: [
+            storyStage('stage-1', { en: 'Watch and read the story again together.', zh: '和家人一起重看故事，读一读台词。' }, RAINY_STORY),
+            wordStage('stage-2', { en: 'Read each word aloud, then tap to listen.', zh: '先大声读单词，再点卡片听读音。' }, unit3.words),
+            {
+                id: 'stage-3',
+                type: 'flash-cards',
+                prompt: { en: 'Tap a card. Listen, then say your answer during the pause.', zh: '点卡片听题，在停顿时自己说出答案。' },
+                options: UNIT3_SCENES.map(([word, scene], index) => ({
+                    id: `opt-${index + 1}`,
+                    value: scene.answer.en,
+                    image: card(word),
+                    audioUrl: `${AUDIO}/home-${word}.mp3`,
+                    correct: true,
+                })),
+                rowOf: 3,
+                feedback: feedback('Great job!', '太棒了!'),
+            },
+        ],
+    },
+]
+
+const UNITS = [
+    { unit: 1, words: WORDS, plans: UNIT1 },
+    { unit: 3, words: unit3.words, plans: UNIT3 },
+]
+
+const PLANS = UNITS.flatMap(({ unit, words, plans }) => plans.map((plan) => ({ ...plan, unit, words })))
 
 export const waterLessons: LessonConfig[] = PLANS.map((plan, index) => ({
     id: `s1-water-${index + 1}`,
@@ -298,7 +389,8 @@ export const waterLessons: LessonConfig[] = PLANS.map((plan, index) => ({
     theme: 'Water',
     title: plan.title,
     description: plan.description,
-    targetWords: [...WORDS],
+    targetWords: [...plan.words],
+    unit: plan.unit,
     order: index + 1,
     stages: plan.stages,
     reward: {

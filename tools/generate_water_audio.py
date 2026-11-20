@@ -3,14 +3,14 @@
 S1 Water Theme Audio Generator
 ==============================
 
-Generates the audio of the Water theme (textbook unit "Playing in the Water", Unit 1)
+Generates the audio of the Water theme ("Playing in the Water", Units 1 and 3)
 with edge-tts, using the same voices as the Market theme: the teacher voice
 en-US-EmmaNeural reads words and questions, Little Bear is the child voice
 en-US-AnaNeural and Mama Bear is en-US-JennyNeural.
 Requires `pip install -U edge-tts` and ffmpeg on PATH.
 
 Files:
-  word-{w}.mp3          the bare word: pool, swim - flash cards and memory match
+  word-{w}.mp3          the bare word for flash cards and memory match
   where-pool.mp3        "Where is the pool?" - listen and pick the picture
   it-is-pool.mp3        "It is a pool." - key sentence, said by Little Bear
   i-can-swim.mp3        "I can swim." - key sentence, said by Little Bear
@@ -20,7 +20,9 @@ Files:
   {animal}-can.mp3      "A duck can swim." - answer option, said by Little Bear
   {animal}-cant.mp3     "A duck can't swim." - answer option, said by Little Bear
   ask-{animal}.mp3      "Can a lion swim?", a pause to answer, then "Yes! A lion can swim." - home question game
-  story-{page}.mp3      one page of the story: fish, pool, swim, too
+  story-{page}.mp3      one page of either unit's story
+  cue-{page}.mp3 / answer-{page}.mp3 / other-{page}.mp3  Unit 3 prompts and answer choices
+  home-{page}.mp3      Unit 3 cue, pause to speak, and model answer
 
 Each story page is a short dialogue. The second line starts at a fixed time (SLOTS),
 so the animation in src/components/story/playingInTheWaterScenes.tsx can act it out
@@ -30,14 +32,17 @@ be moved together.
 """
 
 import asyncio
+import json
 import subprocess
 import tempfile
 from pathlib import Path
 
 import edge_tts
 
-OUTPUT_DIR = Path(__file__).parent.parent / "public" / "audio" / "s1" / "water"
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT_DIR = ROOT / "public" / "audio" / "s1" / "water"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+UNIT3 = json.loads((ROOT / "src" / "data" / "waterUnit3.json").read_text(encoding="utf-8"))
 
 TEACHER = ("en-US-EmmaNeural", "-10%")
 VOICES = {
@@ -47,7 +52,7 @@ VOICES = {
 WORD_RATE = "-20%"
 SAMPLE_RATE = 24000
 
-WORDS = ["pool", "swim"]
+WORDS = ["pool", "swim", *UNIT3["words"]]
 
 # Must match SWIMMERS in src/components/story/waterThings.ts
 SWIMMERS = {
@@ -68,7 +73,7 @@ SLOTS = {
     "too": 1.6,
 }
 MIN_GAP = 0.15
-# Time to answer before the model answer in ask-*.mp3
+# Time to answer before the model answer in ask-*.mp3 and home-*.mp3
 ANSWER_GAP = 2.5
 
 # Must match STORY in src/components/story/waterThings.ts
@@ -147,6 +152,10 @@ def build_audio_files():
     }
     for word in WORDS:
         files[f"word-{word}.mp3"] = (f"{word.capitalize()}.", TEACHER[0], WORD_RATE)
+    for name, scene in UNIT3["scenes"].items():
+        files[f"cue-{name}.mp3"] = (scene["cue"]["en"], *bear)
+        files[f"answer-{name}.mp3"] = (scene["answer"]["en"], *VOICES["mom"])
+        files[f"other-{name}.mp3"] = (scene["other"]["en"], *VOICES["mom"])
     for animal in SWIMMERS:
         files[f"can-{animal}.mp3"] = (f"Can {article(animal)} {animal} swim?", *TEACHER)
         files[f"{animal}-can.mp3"] = (can_line(animal, True), *bear)
@@ -160,6 +169,11 @@ def build_dialogues():
     for name, lines in STORY.items():
         first, second = [(text, *VOICES[who]) for who, text in lines]
         dialogues[f"story-{name}.mp3"] = (first, second, SLOTS[name])
+    for name, scene in UNIT3["scenes"].items():
+        cue = (scene["cue"]["en"], *VOICES["bear"])
+        answer = (scene["answer"]["en"], *VOICES["mom"])
+        dialogues[f"story-{name}.mp3"] = (cue, answer, scene["answerAt"])
+        dialogues[f"home-{name}.mp3"] = (cue, answer, None)
     for animal, can in SWIMMERS.items():
         question = (f"Can {article(animal)} {animal} swim?", *TEACHER)
         answer = (f"{'Yes' if can else 'No'}! {can_line(animal, can)}", *VOICES["bear"])

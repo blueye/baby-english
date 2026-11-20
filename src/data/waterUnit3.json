@@ -1,0 +1,23 @@
+{
+    "words": ["dirty", "umbrella"],
+    "scenes": {
+        "rainy": {
+            "cue": { "en": "How is the weather?", "zh": "天气怎么样？" },
+            "answer": { "en": "It's rainy.", "zh": "下雨了。" },
+            "other": { "image": "sunny", "en": "It's sunny." },
+            "answerAt": 2.2
+        },
+        "umbrella": {
+            "cue": { "en": "What color is the umbrella?", "zh": "雨伞是什么颜色的？" },
+            "answer": { "en": "It's yellow.", "zh": "它是黄色的。" },
+            "other": { "image": "blue-umbrella", "en": "It's blue." },
+            "answerAt": 2.7
+        },
+        "dirty": {
+            "cue": { "en": "Look at the dog!", "zh": "快看小狗！" },
+            "answer": { "en": "The dog is dirty.", "zh": "小狗脏了。" },
+            "other": { "image": "clean-dog", "en": "The dog is clean." },
+            "answerAt": 1.8
+        }
+    }
+}
