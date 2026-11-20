@@ -332,6 +332,10 @@ python3 -m http.server 8080
 # 访问 http://localhost:8080
 ```
 
+### 5. 打包与部署
+
+`python3 tools/package_source.py` 把代码和资源打成 zip（不含 `.git`、`node_modules`），在别的机器上解压、安装依赖和运行的步骤见 [docs/deployment.md](docs/deployment.md)。
+
 ---
 
 ## 🎨 设计规范（核心）

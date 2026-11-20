@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# tools/package_source.py 打出的部署包
+release
 *.local
 
 # Editor directories and files
