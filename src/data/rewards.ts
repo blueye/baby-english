@@ -366,6 +366,13 @@ export const STICKERS: Record<string, StickerConfig> = {
     theme: 'Seasons',
     rarity: 'common',
   },
+  'sticker-seasons-sun': {
+    id: 'sticker-seasons-sun',
+    name: '夏天的太阳',
+    image: '/images/seasons/song-sun.svg',
+    theme: 'Seasons',
+    rarity: 'common',
+  },
 
   // Family theme stickers
   'sticker-family-love': {

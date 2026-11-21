@@ -24,7 +24,7 @@ export const S1_THEMES: ThemeInfo[] = [
     { id: 'things', nameKey: 'theme.things', icon: '🎾', lessons: 7 },
     { id: 'pet', nameKey: 'theme.pet', icon: '🐶', lessons: 6 },
     { id: 'habit', nameKey: 'theme.habit', icon: '🚽', lessons: 4 },
-    { id: 'seasons', nameKey: 'theme.seasons', icon: '⛄', lessons: 5 },
+    { id: 'seasons', nameKey: 'theme.seasons', icon: '⛄', lessons: 11 },
     { id: 'bingo', nameKey: 'theme.bingo', icon: '👏', lessons: 6 },
     { id: 'marriage', nameKey: 'theme.marriage', icon: '💍', lessons: 5 },
     { id: 'house', nameKey: 'theme.house', icon: '🏠', lessons: 7 },

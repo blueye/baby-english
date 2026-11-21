@@ -51,7 +51,7 @@
 - [x] S1-Letters 8课数据 (字母歌 + A-Z 分组 5 课 + 找一找 + 综合复习；分组课以单词卡开场、大小写翻牌配对收尾)
 - [x] S1-Pet 6课数据 (课堂儿歌 I Have a Pet: dog, cat, bird, fish, lion, mouse, pet；句型 I have a pet. / It is a ...；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 我的宠物)
 - [x] S1-Habit 4课数据 (课本 Go to the Toilet 单元: playing, poo, toilet, drawing, slippers, driving, mirror, reading, potty, smiling；看故事 / 认一认 / 听一听 / 翻一翻)
-- [x] S1-Seasons 5课数据 (课本 It's Fun 单元: spring, flowers, summer, stream, fish, fall, leaves, winter, snow, crying；Unit 4 句型 It's winter. It's snowing. / I like colorful snow. / Oh, my! I am crying.；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
+- [x] S1-Seasons 11课数据 (课本 It's Fun 单元: spring, flowers, summer, stream, fish, fall, leaves, winter, snow, crying；Unit 4 句型 It's winter. It's snowing. / I like colorful snow. / Oh, my! I am crying.；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻；儿歌 The Seasons Song: spring, summer, fall, winter, flowers, sun, leaves, snow，句型 Winter and spring, summer and fall. / In the summer I love the sun.，每季配一句特点：花开、天热、树叶变黄落下、下雪；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 家庭活动)
 - [x] S1-Bingo 6课数据 (课堂儿歌 Bingo，唱到被换掉的字母改做动作: clap, jump, pat your head, pat your legs, pat your tummy；句型 Clap your hands. / Jump up and down. / Pat your head. / Pat your legs. / Pat your tummy.；唱一唱 / 认一认 / 听一听 / 说一说 / 翻一翻 / 跟着做)
 - [x] S1-Marriage 5课数据 (课本 Marry Me 单元 Unit 1-4 复习: love, marry, teddy bear, shout, voice, throw, talk, milk, ring, veil；看故事 / 认一认 / 听一听 / 说一说 / 翻一翻)
 - [x] S1-House 7课数据 (课堂儿歌 Can You Find a Cat?: cat, dog, bird, fish, bathroom, kitchen, bedroom；句型 Can you find a cat? / Where is the bird? / The fish is in the kitchen.；唱一唱 / 认一认 / 听一听 / 房子里找动物 / 说一说 / 翻一翻 / 捉迷藏)
@@ -93,7 +93,7 @@
 - **组件数量**: 17 个
 - **页面数量**: 6 个
 - **状态Store**: 2 个
-- **课程数据**: **158 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 12 + Things 7 + Pet 6 + Habit 4 + Seasons 5 + Bingo 6 + Marriage 5 + House 7 + Market 13 + AnimalBand 7 + Hear 7 + Water 7 + PlayColors 8 + Phonics 1 7)
+- **课程数据**: **164 课** (Numbers 7 + Letters 8 + Colors 7 + Animals 7 + Farm 7 + Fruits 7 + Social 7 + Body 7 + Family 12 + Things 7 + Pet 6 + Habit 4 + Seasons 11 + Bingo 6 + Marriage 5 + House 7 + Market 13 + AnimalBand 7 + Hear 7 + Water 7 + PlayColors 8 + Phonics 1 7)
 - **交互类型**: **16 种** (全部完成，含拼读用的 blend、build-word 和购物清单 shopping-list)
   - Listen-Tap (听音选图)
   - Multiple-Choice (多选题)

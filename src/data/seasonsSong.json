@@ -1,0 +1,41 @@
+{
+    "words": ["spring", "summer", "fall", "winter", "flowers", "sun", "leaves", "snow"],
+    "chorus": { "en": "Winter and spring, summer and fall. Winter and spring, summer and fall.", "zh": "冬天和春天, 夏天和秋天。冬天和春天, 夏天和秋天。" },
+    "ending": { "en": "Winter and spring, summer and fall. I love them all!", "zh": "冬天和春天, 夏天和秋天。我全都喜欢!" },
+    "chorusAt": [0.05, 0.8, 1.6, 2.45, 3.8, 4.6, 5.4, 6.25],
+    "featureAt": 2.8,
+    "seasons": {
+        "spring": {
+            "zh": "春天",
+            "thing": "flowers",
+            "thingZh": "花",
+            "love": { "en": "In the spring I love the flowers.", "zh": "春天, 我爱花儿。" },
+            "feature": { "en": "In spring, the flowers bloom.", "zh": "春天, 花儿开了。" },
+            "action": { "en": "Spring! Let's smell the flowers. Mmm!", "zh": "春天! 闻一闻花香" }
+        },
+        "summer": {
+            "zh": "夏天",
+            "thing": "sun",
+            "thingZh": "太阳",
+            "love": { "en": "In the summer I love the sun.", "zh": "夏天, 我爱太阳。" },
+            "feature": { "en": "In summer, it's hot.", "zh": "夏天, 天气很热。" },
+            "action": { "en": "Summer! It's hot. Let's fan ourselves.", "zh": "夏天! 好热, 扇扇风" }
+        },
+        "fall": {
+            "zh": "秋天",
+            "thing": "leaves",
+            "thingZh": "树叶",
+            "love": { "en": "In the fall I love the leaves.", "zh": "秋天, 我爱树叶。" },
+            "feature": { "en": "In fall, the leaves turn yellow and fall down.", "zh": "秋天, 树叶变黄, 落下来。" },
+            "action": { "en": "Fall! Let's watch the leaves fall down.", "zh": "秋天! 看树叶飘下来" }
+        },
+        "winter": {
+            "zh": "冬天",
+            "thing": "snow",
+            "thingZh": "雪",
+            "love": { "en": "In the winter I love the snow.", "zh": "冬天, 我爱雪。" },
+            "feature": { "en": "In winter, it snows.", "zh": "冬天, 下雪了。" },
+            "action": { "en": "Winter! It's cold. Let's shiver. Brrr!", "zh": "冬天! 好冷, 打个哆嗦" }
+        }
+    }
+}

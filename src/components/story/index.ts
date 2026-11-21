@@ -11,6 +11,7 @@ import * as GoToTheMarket from './goToTheMarketScenes'
 import * as GoToTheToilet from './goToTheToiletScenes'
 import * as IHaveAPet from './iHaveAPetScenes'
 import * as ItsFun from './itsFunScenes'
+import * as SeasonsSong from './seasonsSongScenes'
 import * as MyFamily from './myFamilyScenes'
 import * as Paint from './paintScenes'
 import * as PeopleInMyFamily from './peopleInMyFamilyScenes'
@@ -23,7 +24,7 @@ import * as LetsPlayWithColors from './letsPlayWithColorsScenes'
 import * as WhatDoYouHear from './whatDoYouHearScenes'
 import * as Zoo from './zooScenes'
 
-/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY、bingo.ts、house.ts 和 hear.ts 的 songStage、family.ts 的 storyStage 和 songStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts、marriage.ts、market.ts、water.ts 和 playcolors.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
+/** 所有故事场景动画，key 与关卡数据里的 scene.id 对应（见 src/data/lessons/habit.ts 的 STORY、pet.ts 和 fruits.ts 的 SONG、seasons.ts 的 STORY 和 songStage、bingo.ts、house.ts 和 hear.ts 的 songStage、family.ts 的 storyStage 和 songStage、numbers.ts 的 storyStage、letters.ts 的 abcSongStage、colors.ts 和 social.ts 的 storyStage、body.ts 的 songStage、animals.ts、farm.ts、things.ts、marriage.ts、market.ts、water.ts 和 playcolors.ts 的 storyStage、phonics1.ts 的 soundStory 和 storyStage） */
 export const STORY_SCENES: Record<string, React.FC> = {
     'animalband-elephant': TheAnimalBand.ElephantScene,
     'animalband-gray': TheAnimalBand.GrayScene,
@@ -90,6 +91,12 @@ export const STORY_SCENES: Record<string, React.FC> = {
     'fun-winter': ItsFun.WinterScene,
     'fun-snow': ItsFun.SnowScene,
     'fun-crying': ItsFun.CryingScene,
+    'seasons-song-chorus': SeasonsSong.ChorusScene,
+    'seasons-song-spring': SeasonsSong.SpringScene,
+    'seasons-song-summer': SeasonsSong.SummerScene,
+    'seasons-song-fall': SeasonsSong.FallScene,
+    'seasons-song-winter': SeasonsSong.WinterScene,
+    'seasons-song-end': SeasonsSong.EndScene,
     'ayh-hungry': AreYouHungry.HungryScene,
     'ayh-apple': AreYouHungry.AppleScene,
     'ayh-banana': AreYouHungry.BananaScene,
