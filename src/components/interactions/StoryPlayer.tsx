@@ -11,6 +11,12 @@ interface StoryPlayerProps {
     onComplete: (mistakes: number) => void
 }
 
+interface Playback {
+    index: number
+    single: boolean
+    reading: boolean
+}
+
 /** 每幕至少停留的时长，给动画留出演完的时间 */
 const MIN_SCENE_MS = 4200
 /** 旁白读完后再停留的时长 */
@@ -34,21 +40,19 @@ function highlightWord(sentence: string, word: string): React.ReactNode {
  * StoryPlayer Component（看故事）
  *
  * - 一幕一句台词，把本单元的目标词串成小故事；每幕是一段 SVG 动画（src/components/story）
- * - 自动连播：旁白读完再停留片刻进入下一幕；底部单词按钮可跳到任意一幕继续播
+ * - “播放故事”从头连播；底部单词按钮只播放所选的一幕
  * - 每幕在左上角弹出该词的课本单词卡，把故事和卡片对应起来
  * - 浏览器要求先有一次点击才能出声，所以开始前盖一层"播放故事"按钮
- * - 本关不计对错，看完一遍后出现"下一步"
+ * - 本关不计对错，最后一幕播完后可以进入下一步
  */
 const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
     const [index, setIndex] = useState(0)
     // 每进入一幕加一，作为动画的 key，重播同一幕时 SMIL 动画也能从头开始
     const [sceneRun, setSceneRun] = useState(0)
     const [started, setStarted] = useState(false)
-    const [finished, setFinished] = useState(false)
-    // 每次跳转或离开都递增，正在进行的连播循环看到变化就退出
-    const runRef = useRef(0)
-    // 正在读台词的那一幕；这时再点它的按钮多半是连点，重播会让动画从头开始而声音接着往下读
-    const readingRef = useRef<number | null>(null)
+    const [playbackEnded, setPlaybackEnded] = useState(false)
+    const [reachedEnd, setReachedEnd] = useState(false)
+    const playbackRef = useRef<Playback | null>(null)
     const { play, stop } = useClipPlayer()
     const { t, language } = useTranslation()
 
@@ -60,35 +64,50 @@ const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
     useEffect(() => {
         setIndex(0)
         setStarted(false)
-        setFinished(false)
-        readingRef.current = null
+        setPlaybackEnded(false)
+        setReachedEnd(false)
         return () => {
-            runRef.current++
+            playbackRef.current = null
+            stop()
         }
-    }, [stage.id])
+    }, [stage.id, stop])
 
-    const playFrom = async (start: number) => {
-        const run = ++runRef.current
+    const playFrom = async (start: number, single = false) => {
+        const playback: Playback = { index: start, single, reading: false }
+        playbackRef.current = playback
         setStarted(true)
-        setFinished(false)
+        setPlaybackEnded(false)
         for (let i = start; i < scenes.length; i++) {
-            if (runRef.current !== run) return
+            playback.index = i
             setIndex(i)
             setSceneRun((n) => n + 1)
             const startedAt = Date.now()
-            readingRef.current = i
+            playback.reading = true
             // 音频失败时 play 也会返回，照常按最短时长往下播
             await play(scenes[i].audioUrl)
-            if (runRef.current !== run) return
-            readingRef.current = null
+            if (playbackRef.current !== playback) return
+            playback.reading = false
             const elapsed = Date.now() - startedAt
             await sleep(Math.max(AFTER_LINE_MS, MIN_SCENE_MS - elapsed))
+            if (playbackRef.current !== playback) return
+            if (playback.single) break
         }
-        if (runRef.current === run) setFinished(true)
+        playbackRef.current = null
+        setPlaybackEnded(true)
+        if (playback.index === scenes.length - 1) setReachedEnd(true)
+    }
+
+    const handleWordClick = (i: number) => {
+        const playback = playbackRef.current
+        if (playback?.reading && playback.index === i) {
+            playback.single = true
+            return
+        }
+        void playFrom(i, true)
     }
 
     const handleNext = () => {
-        runRef.current++
+        playbackRef.current = null
         stop()
         onComplete(0)
     }
@@ -158,7 +177,8 @@ const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
                 {scenes.map((item, i) => (
                     <button
                         key={item.id}
-                        onClick={() => readingRef.current !== i && playFrom(i)}
+                        onClick={() => handleWordClick(i)}
+                        aria-pressed={started && i === index}
                         className={`
               min-h-[56px] px-5 rounded-2xl border-4 text-xl font-bold touch-manipulation transition-colors duration-300
               ${started && i === index ? 'bg-info border-info text-white' : 'bg-white border-gray-200 text-gray-700'}
@@ -169,18 +189,20 @@ const StoryPlayer: React.FC<StoryPlayerProps> = ({ stage, onComplete }) => {
                 ))}
             </div>
 
-            {finished && (
+            {playbackEnded && (
                 <motion.div
                     className="flex flex-wrap justify-center gap-4 mt-8"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                 >
                     <Button onClick={() => playFrom(0)} variant="outline" size="large">
-                        {t('watchAgain')}
+                        {t(reachedEnd ? 'watchAgain' : 'playStory')}
                     </Button>
-                    <Button onClick={handleNext} variant="success" size="large">
-                        {t('nextStep')}
-                    </Button>
+                    {reachedEnd && (
+                        <Button onClick={handleNext} variant="success" size="large">
+                            {t('nextStep')}
+                        </Button>
+                    )}
                 </motion.div>
             )}
         </div>
