@@ -1,0 +1,64 @@
+{
+  "colors": ["pink", "purple", "blue", "green"],
+  "scenes": [
+    {
+      "word": "grass",
+      "noun": "grass",
+      "card": "grass",
+      "cue": { "en": "Let's have a picnic here.", "zh": "我们在这里野餐吧。" },
+      "answer": { "en": "The grass is green.", "zh": "草是绿色的。" },
+      "answerAt": 2.8
+    },
+    {
+      "word": "pink",
+      "noun": "dress",
+      "card": "dress-pink",
+      "cue": { "en": "What color is the dress?", "zh": "连衣裙是什么颜色？" },
+      "answer": { "en": "It is pink.", "zh": "它是粉色的。" },
+      "answerAt": 2.8
+    },
+    {
+      "word": "purple",
+      "noun": "star",
+      "card": "star-purple",
+      "cue": { "en": "Look at my picnic card!", "zh": "看看我的野餐卡片！" },
+      "answer": { "en": "It is a purple star.", "zh": "它是一颗紫色的星星。" },
+      "answerAt": 2.8
+    }
+  ],
+  "dressSentence": "The dress is pink.",
+  "dressAlternatives": [
+    "It is purple.",
+    "It is blue."
+  ],
+  "starQuestion": { "en": "What do you see?", "zh": "你看到了什么？" },
+  "starAlternatives": [
+    "It is a pink star.",
+    "It is a yellow star."
+  ],
+  "homePause": 3,
+  "home": [
+    {
+      "id": "sky",
+      "image": "/images/playcolors/sky.svg",
+      "cue": { "en": "What color is the sky?", "zh": "天空是什么颜色？" },
+      "answer": { "en": "The sky is blue.", "zh": "天空是蓝色的。" },
+      "alternatives": ["The sky is pink.", "The sky is purple."]
+    },
+    {
+      "id": "book",
+      "image": "/images/things/book.svg",
+      "wordAudio": "/audio/s1/things/word-book.mp3",
+      "cue": { "en": "What color is this book?", "zh": "这本书是什么颜色？" },
+      "answer": { "en": "This book is blue.", "zh": "这本书是蓝色的。" },
+      "alternatives": ["This book is pink.", "This book is green."]
+    },
+    {
+      "id": "grapes",
+      "image": "/images/fruits/grape.svg",
+      "cue": { "en": "What color are the grapes?", "zh": "葡萄是什么颜色？" },
+      "answer": { "en": "Grapes are purple.", "zh": "葡萄是紫色的。" },
+      "alternatives": ["Grapes are blue.", "Grapes are green."]
+    }
+  ]
+}

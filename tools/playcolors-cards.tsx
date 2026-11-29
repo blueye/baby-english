@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { ColorName } from '../src/components/story/colorThings'
 import { Dino, DinoProps } from '../src/components/story/dinoArt'
 import { BLANK_DINO, DINO_IN_CARD, DinoColors, PartWord, STORY_DINO } from '../src/components/story/playColorsThings'
+import { BlueSky, Dress, Grass, Star } from '../src/components/story/playColorsUnit4Art'
 
 /**
  * 玩颜色主题的图片，由 tools/generate_playcolors_images.cjs 渲染到 public/images/playcolors/：
@@ -55,6 +56,16 @@ function DinoCard(props: DinoProps) {
     )
 }
 
+function PicnicCard({ children }: { children: React.ReactNode }) {
+    return (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width={400} height={300}>
+            <rect width={400} height={300} fill="white" />
+            <ellipse cx={200} cy={150} rx={171} ry={127} fill="#FFF3DC" />
+            <g transform="translate(200 150) scale(1.43)">{children}</g>
+        </svg>
+    )
+}
+
 export function renderCards(): Record<string, string> {
     const cards: Record<string, React.ReactElement> = {
         dino: <DinoCard colors={STORY_DINO} />,
@@ -63,6 +74,19 @@ export function renderCards(): Record<string, string> {
         back: <DinoCard colors={STORY_DINO} focus="back" />,
         'dino-blue': <DinoCard colors={STORY_DINO} focus="body" />,
         blank: <DinoCard colors={BLANK_DINO} />,
+        grass: <PicnicCard><g transform="translate(0 -31)"><Grass /></g></PicnicCard>,
+        'dress-pink': <PicnicCard><Dress color="pink" /></PicnicCard>,
+        'dress-purple': <PicnicCard><Dress color="purple" /></PicnicCard>,
+        'dress-blue': <PicnicCard><Dress color="blue" /></PicnicCard>,
+        'star-purple': <PicnicCard><Star color="purple" /></PicnicCard>,
+        'star-pink': <PicnicCard><Star color="pink" /></PicnicCard>,
+        'star-yellow': <PicnicCard><Star color="yellow" /></PicnicCard>,
+        sky: (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width={400} height={300}>
+                <g transform="scale(0.5 0.67)"><BlueSky /></g>
+                <path d="M0 249Q103 194 204 247Q313 191 400 237V300H0Z" fill="#ABE299" />
+            </svg>
+        ),
     }
     PAINT_ORDER.forEach((steps, n) => {
         let colors = BLANK_DINO

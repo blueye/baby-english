@@ -29,13 +29,15 @@ moved together.
 """
 
 import asyncio
+import json
 import subprocess
 import tempfile
 from pathlib import Path
 
 import edge_tts
 
-OUTPUT_DIR = Path(__file__).parent.parent / "public" / "audio" / "s1" / "playcolors"
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = ROOT / "public" / "audio" / "s1" / "playcolors"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # (voice, rate, pitch)
@@ -180,8 +182,64 @@ async def generate_audio():
             except Exception as e:
                 print(f"  ✗ Error generating {filepath.name}: {e}")
 
+    await generate_unit4()
+
     print("\nDone! Audio files saved to:")
     print(str(OUTPUT_DIR))
+
+
+async def generate_unit4():
+    unit = json.loads((ROOT / "src" / "data" / "playColorsUnit4.json").read_text(encoding="utf-8"))
+    grass, dress, star = unit["scenes"]
+    bear = VOICES["bear"]
+    files = {
+        "sentence-grass": (grass["answer"]["en"], TEACHER),
+        "sentence-dress": (unit["dressSentence"], TEACHER),
+    }
+    words = [scene["noun"] for scene in unit["scenes"]]
+    words.extend(entry["id"] for entry in unit["home"] if "wordAudio" not in entry)
+    for word in words:
+        files[f"word-{word}"] = (word.capitalize() + ".", TEACHER_WORD)
+
+    questions = [
+        dict(id=dress["word"], cue=dress["cue"], answer=dress["answer"], alternatives=unit["dressAlternatives"]),
+        dict(id=star["word"], cue=unit["starQuestion"], answer=star["answer"], alternatives=unit["starAlternatives"]),
+        *unit["home"],
+    ]
+    for question in questions:
+        key = question["id"]
+        files[f"question-{key}"] = (question["cue"]["en"], TEACHER)
+        sentences = [question["answer"]["en"], *question["alternatives"]]
+        for index, sentence in enumerate(sentences, 1):
+            files[f"answer-{key}-{index}"] = (sentence, TEACHER)
+
+    def output(name):
+        return OUTPUT_DIR / f"unit4-{name}.mp3"
+
+    for name, (text, voice) in files.items():
+        dest = output(name)
+        if not dest.exists():
+            await synthesize(text, voice, dest, MP3)
+            print(f"  ✓ Generated {dest.name}")
+
+    dialogues = [
+        (f"story-{scene['word']}", scene["cue"]["en"], scene["answer"]["en"], scene["answerAt"])
+        for scene in unit["scenes"]
+    ] + [
+        (f"home-{entry['id']}", entry["cue"]["en"], entry["answer"]["en"], None)
+        for entry in unit["home"]
+    ]
+    with tempfile.TemporaryDirectory() as tmp:
+        first = Path(tmp) / "cue.wav"
+        second = Path(tmp) / "answer.wav"
+        for name, cue, answer, slot in dialogues:
+            dest = output(name)
+            if not dest.exists():
+                await synthesize(cue, TEACHER, first, WAV)
+                await synthesize(answer, bear, second, WAV)
+                reply_at = duration(first) + unit["homePause"] if slot is None else slot
+                compose(dest.name, first, second, reply_at, dest)
+                print(f"  ✓ Generated {dest.name} (total {duration(dest):.2f}s)")
 
 
 if __name__ == "__main__":

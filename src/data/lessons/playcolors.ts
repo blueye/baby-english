@@ -15,6 +15,7 @@ import {
     WINGS_LINE,
     colorLine,
 } from '@/components/story/playColorsThings'
+import unit4 from '../playColorsUnit4.json'
 
 /**
  * S1-PlayColors Theme Lessons
@@ -402,15 +403,172 @@ const UNIT1_2: LessonPlan[] = [
     },
 ]
 
-const PLANS: LessonPlan[] = [...UNIT1_2]
+const unit4Audio = (name: string) => `${AUDIO}/unit4-${name}.mp3`
+const [grass, dress, star] = unit4.scenes
 
-export const playColorsLessons: LessonConfig[] = PLANS.map((plan, index) => ({
+function unit4Story(id: string, prompt: BilingualText): LessonStage {
+    return {
+        id,
+        type: 'story',
+        prompt,
+        scenes: unit4.scenes.map(({ word, card: picture, cue, answer }) => ({
+            id: `playcolors-unit4-${word}`,
+            word,
+            image: card(picture),
+            text: { en: `${cue.en} ${answer.en}`, zh: cue.zh + answer.zh },
+            audioUrl: unit4Audio(`story-${word}`),
+        })),
+        feedback: feedback('Great job!', '太棒了！'),
+    }
+}
+
+const UNIT4_WORD_GROUPS = [
+    {
+        prompt: { en: 'Tap a color and say its name.', zh: '点颜色，听一听，再说出颜色。' },
+        cards: unit4.colors.map((color) => ({
+            value: color,
+            image: `${COLORS_IMAGE}/${color}.svg`,
+            audioUrl: `${COLORS_AUDIO}/word-${color}.mp3`,
+        })),
+    },
+    {
+        prompt: { en: 'What did you see in the picnic story?', zh: '野餐故事里看到了什么？点图跟读。' },
+        cards: unit4.scenes.map(({ noun, card: picture }) => ({
+            value: noun,
+            image: card(picture),
+            audioUrl: unit4Audio(`word-${noun}`),
+        })),
+    },
+    {
+        prompt: { en: 'Tap a picture and say the word.', zh: '点图片，听一听，再跟读单词。' },
+        cards: unit4.home.map(({ id, image, wordAudio }) => ({
+            value: id,
+            image,
+            audioUrl: wordAudio ?? unit4Audio(`word-${id}`),
+        })),
+    },
+]
+
+const UNIT4_WORD_CARDS = UNIT4_WORD_GROUPS.flatMap(({ cards }) => cards)
+const UNIT4_WORDS = UNIT4_WORD_CARDS.map(({ value }) => value)
+
+function unit4Flash(id: string, prompt: BilingualText, cards: Pick<LessonOption, 'value' | 'image' | 'audioUrl'>[]): LessonStage {
+    return flashStage(id, prompt, cards.map((option, index) => ({ ...option, id: `opt-${index + 1}`, correct: true })), Math.min(cards.length, 5))
+}
+
+function unit4Find(id: string, scene: (typeof unit4.scenes)[number], promptAudio: string, otherCards: string[]): LessonStage {
+    return {
+        id,
+        type: 'listen-tap',
+        prompt: { en: 'Listen and tap the matching picture.', zh: '听录音，点出对应的图片。' },
+        promptAudio,
+        options: [scene.card, ...otherCards].map((picture, index) => ({
+            id: `opt-${index + 1}`,
+            value: picture.replace('-', ' '),
+            image: card(picture),
+            correct: picture === scene.card,
+        })),
+        labels: 'hide',
+        feedback: feedback(scene.answer.en, scene.answer.zh),
+        hints: { after: 2, type: 'highlight' },
+    }
+}
+
+const UNIT4_QUESTIONS = [
+    { id: dress.word, image: card(dress.card), cue: dress.cue, answer: dress.answer, alternatives: unit4.dressAlternatives },
+    { id: star.word, image: card(star.card), cue: unit4.starQuestion, answer: star.answer, alternatives: unit4.starAlternatives },
+    ...unit4.home,
+]
+
+function unit4Say(id: string, question: (typeof UNIT4_QUESTIONS)[number]): LessonStage {
+    const { id: key, image, cue, answer, alternatives } = question
+    return {
+        id,
+        type: 'animal-identification',
+        prompt: cue,
+        promptAudio: unit4Audio(`question-${key}`),
+        promptImage: image,
+        options: [answer.en, ...alternatives].map((sentence, index) => ({
+            id: `opt-${index + 1}`,
+            value: sentence,
+            text: sentence,
+            audioUrl: unit4Audio(`answer-${key}-${index + 1}`),
+            correct: sentence === answer.en,
+        })),
+        feedback: feedback(answer.en, answer.zh),
+        hints: { after: 2, type: 'highlight' },
+    }
+}
+
+const UNIT4: LessonPlan[] = [
+    {
+        title: { en: 'A Picnic of Colors', zh: '看故事 · 彩色野餐' },
+        description: { en: 'Listen to the words, then watch the picnic story.', zh: '先点读单词，再看彩色野餐故事。' },
+        stages: [
+            unit4Flash('stage-1', { en: 'Tap each picture and say the word.', zh: '点图片，听一听并跟读单词。' }, UNIT4_WORD_CARDS),
+            unit4Story('stage-2', { en: 'Playing with Colors · Unit 4', zh: '一起玩颜色 · 第 4 单元' }),
+        ],
+    },
+    {
+        title: { en: 'Words & Sentences', zh: '词汇与句子' },
+        description: { en: 'Read colors and object words, then say what color things are.', zh: '点读颜色词和物品词，再跟读颜色句子。' },
+        stages: [
+            ...UNIT4_WORD_GROUPS.map(({ prompt, cards }, index) => unit4Flash(`stage-${index + 1}`, prompt, cards)),
+            unit4Flash('stage-4', { en: 'Tap a picture and repeat the whole sentence.', zh: '点图听一听，跟读完整的句子。' }, [
+                { value: grass.answer.en, image: card(grass.card), audioUrl: unit4Audio('sentence-grass') },
+                { value: unit4.dressSentence, image: card(dress.card), audioUrl: unit4Audio('sentence-dress') },
+                { value: star.answer.en, image: card(star.card), audioUrl: unit4Audio('answer-purple-1') },
+            ]),
+        ],
+    },
+    {
+        title: { en: 'Listen & Find', zh: '听一听' },
+        description: { en: 'Find the grass, the dress, and the star', zh: '听录音找草地、连衣裙和星星' },
+        stages: [
+            unit4Find('stage-1', grass, unit4Audio('word-grass'), [dress.card, star.card]),
+            unit4Find('stage-2', dress, unit4Audio('story-pink'), ['dress-purple', 'dress-blue']),
+            unit4Find('stage-3', star, unit4Audio('answer-purple-1'), ['star-pink', 'star-yellow']),
+        ],
+    },
+    {
+        title: { en: 'Say It & Choose', zh: '说一说' },
+        description: { en: 'Say the answer aloud, then choose the sentence', zh: '看图先开口，再选句子' },
+        stages: UNIT4_QUESTIONS.map((question, index) => unit4Say(`stage-${index + 1}`, question)),
+    },
+    {
+        title: { en: 'Home Fun: Color Hunt', zh: '家庭活动 · 找颜色' },
+        description: { en: 'Watch the whole story again, then find colors around you.', zh: '一起重看完整故事，再找找身边的颜色。' },
+        stages: [
+            unit4Story('stage-1', { en: 'Watch the whole story again together.', zh: '和孩子一起再看一遍完整故事。' }),
+            unit4Flash(
+                'stage-2',
+                {
+                    en: 'Tap a picture and say a sentence during the pause. Then take turns pointing to things nearby and making up new color sentences.',
+                    zh: '点图听问题，停顿时说出一个句子。再和孩子轮流指一指身边的物品，用它的颜色造一句新句子。',
+                },
+                unit4.home.map(({ id, image, answer }) => ({
+                    value: answer.en,
+                    image,
+                    audioUrl: unit4Audio(`home-${id}`),
+                })),
+            ),
+        ],
+    },
+]
+
+const PLANS = [
+    ...UNIT1_2.map((plan) => ({ ...plan, words: [...COLOR_WORDS, ...PART_WORDS] })),
+    ...UNIT4.map((plan) => ({ ...plan, words: UNIT4_WORDS, unit: 4 })),
+]
+
+export const playColorsLessons: LessonConfig[] = PLANS.map(({ words, ...plan }, index) => ({
     id: `s1-playcolors-${index + 1}`,
     level: 'S1',
     theme: 'PlayColors',
     title: plan.title,
     description: plan.description,
-    targetWords: [...COLOR_WORDS, ...PART_WORDS],
+    targetWords: words,
+    ...('unit' in plan ? { unit: plan.unit } : {}),
     order: index + 1,
     stages: plan.stages,
     reward: {

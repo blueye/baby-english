@@ -32,7 +32,7 @@ export const S1_THEMES: ThemeInfo[] = [
     { id: 'animalband', nameKey: 'theme.animalband', icon: '🥁', lessons: 7 },
     { id: 'hear', nameKey: 'theme.hear', icon: '👂', lessons: 7 },
     { id: 'water', nameKey: 'theme.water', icon: '🏊', lessons: 12 },
-    { id: 'playcolors', nameKey: 'theme.playcolors', icon: '🦕', lessons: 8 },
+    { id: 'playcolors', nameKey: 'theme.playcolors', icon: '🦕', lessons: 13 },
     { id: 'picnic', nameKey: 'theme.picnic', icon: '🧺', lessons: 6 },
     { id: 'pudding', nameKey: 'theme.pudding', icon: '🍮', lessons: 6 },
     { id: 'delivery', nameKey: 'theme.delivery', icon: '🚌', lessons: 12 },
