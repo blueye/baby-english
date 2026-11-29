@@ -5,6 +5,7 @@ S1 Letters Theme Image Generator
 
 Generates SVG assets for the S1 Letters theme:
 - 52 letter cards (upper-a.svg .. upper-z.svg, lower-a.svg .. lower-z.svg)
+- 26 paired letter cards (pair-a.svg .. pair-z.svg) for tap-to-listen
 - 7 example-word images for letters with no reusable asset in other themes
 
 Design notes:
@@ -45,13 +46,13 @@ PALETTE = [
 LOWER_COLOR_OFFSET = 3
 
 
-def glyph_svg(char: str, cx: float, cy: float, size: float, color: str) -> str:
-    """One letter outline, its ink box centered on (cx, cy)."""
+def glyph_svg(char: str, cx: float, cy: float, size: float, color: str, *, baseline: bool = False) -> str:
+    """Center the outline at (cx, cy), or place it on the baseline at cy."""
     glyph = GLYPHS["glyphs"][char]
     scale = size / GLYPHS["unitsPerEm"]
     x_min, y_min, x_max, y_max = glyph["box"]
     x = cx - (x_min + x_max) / 2 * scale
-    y = cy - (y_min + y_max) / 2 * scale
+    y = cy if baseline else cy - (y_min + y_max) / 2 * scale
     return f'<path transform="translate({x:.1f} {y:.1f}) scale({scale:.4f})" d="{glyph["d"]}" fill="{color}"/>'
 
 
@@ -64,6 +65,32 @@ def letter_card_svg(letter: str, upper: bool) -> str:
     return f"""<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
   <rect x="8" y="8" width="184" height="184" rx="36" fill="{fill}" stroke="{stroke}" stroke-width="6"/>
   {glyph_svg(glyph, 100, 100, FONT_SIZE, GLYPH_COLOR)}
+</svg>"""
+
+
+def paired_letter_card_svg(letter: str) -> str:
+    fill, stroke = PALETTE[string.ascii_lowercase.index(letter) % len(PALETTE)]
+    chars = (letter.upper(), letter)
+    boxes = [GLYPHS["glyphs"][char]["box"] for char in chars]
+    widths = [x_max - x_min for x_min, _, x_max, _ in boxes]
+    canvas_width = 320
+    side_margin = 24
+    gap = 24
+    available_width = canvas_width - 2 * side_margin - gap
+    # Fit wide pairs such as W/w while preserving both glyphs' relative size.
+    scale = min(184 / GLYPHS["unitsPerEm"], available_width / sum(widths))
+    font_size = scale * GLYPHS["unitsPerEm"]
+    left = (canvas_width - sum(widths) * scale - gap) / 2
+    outlines = []
+    for char, width in zip(chars, widths):
+        ink_width = width * scale
+        outlines.append(glyph_svg(char, left + ink_width / 2, 166, font_size, GLYPH_COLOR, baseline=True))
+        left += ink_width + gap
+    letters = "\n  ".join(outlines)
+
+    return f"""<svg width="320" height="240" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="8" width="304" height="224" rx="36" fill="{fill}" stroke="{stroke}" stroke-width="6"/>
+  {letters}
 </svg>"""
 
 
@@ -195,6 +222,8 @@ def main():
             name = f"{'upper' if upper else 'lower'}-{letter}.svg"
             (OUTPUT_DIR / name).write_text(letter_card_svg(letter, upper), encoding="utf-8")
             written += 1
+        (OUTPUT_DIR / f"pair-{letter}.svg").write_text(paired_letter_card_svg(letter), encoding="utf-8")
+        written += 1
 
     for name, builder in WORD_IMAGES.items():
         (OUTPUT_DIR / name).write_text(builder(), encoding="utf-8")

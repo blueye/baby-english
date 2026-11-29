@@ -313,7 +313,7 @@ function startsWithStage(
     }
 }
 
-/** 认一认：本课字母的大写卡，下面写着大小写，点卡片听 "A is for apple" */
+/** 认一认：并排展示大小写，点卡片听 "A is for apple" */
 function flashCardsStage(id: string, letters: string): LessonStage {
     return {
         id,
@@ -322,7 +322,7 @@ function flashCardsStage(id: string, letters: string): LessonStage {
         options: letters.split('').map((letter, index) => ({
             id: `opt-${index + 1}`,
             value: `${letter.toUpperCase()} ${letter}`,
-            image: card(letter, true),
+            image: `${IMAGE}/pair-${letter}.svg`,
             audioUrl: `${AUDIO}/isfor-${letter}.mp3`,
             correct: true,
         })),
