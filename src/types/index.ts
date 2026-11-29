@@ -26,6 +26,9 @@ export type ThemeType =
   | 'Hear'
   | 'Water'
   | 'PlayColors'
+  | 'Picnic'
+  | 'Pudding'
+  | 'Delivery'
   | 'Phonics1'
   | 'Vehicles'
 

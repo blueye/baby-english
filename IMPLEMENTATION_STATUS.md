@@ -62,6 +62,9 @@
 - [x] S1-Water Unit 3 共 5 课。雨天故事、dirty 和 umbrella 点读、天气与雨伞颜色及小狗沾泥的听辨和问答、家庭复读和跟读。
 - [x] 取消顺序解锁：学习地图的主题和拼读地图的单元都能直接进，主题里的课本来就不锁
 - [x] S1-PlayColors 8课数据 (课本 Let's Play With Colors 单元 Unit 1-2: red, yellow, white, blue, tail, wings, back；句型 The dinosaur has a tail. / My back is white. / The wings are yellow.；给恐龙涂色的故事 / 认一认 / 听一听（在恐龙身上点部位）/ 说一说 / 哪只恐龙 / 涂一涂 / 翻一翻 / 家庭活动：重看故事、跟着说重点句、复习单词)
+- [x] S1-Picnic 6课数据 (课本 Picnic 单元 Unit 1: morning, wake；句型 How's the weather in the morning? - It is sunny. / I wake up in the morning.；故事：起床、问天气、洗脸、喝牛奶、出门野餐 / 认一认 / 听一听 / 说一说 / 翻一翻 / 家庭活动：重看故事、听 What do you do in the morning? 说说自己早上做什么)
+- [x] S1-Pudding 6课数据 (课堂儿歌 Do You Like Pickle Pudding?: pickles, pudding, mushrooms, popsicles, sushi, smoothie, cauliflower, cupcakes 及四种组合；句型 Do you like pudding? / Yes, I do. / No, I don't. Yucky!；歌词不照搬，编成熊妈妈端菜的问答故事 / 认一认 / 听一听（组合和拆开的两样听辨）/ 看小熊表情替它回答 / 翻一翻 / 家庭活动：拿歌里的食物问家人 Do you like ...?)
+- [x] S1-Delivery 6课数据 (交通主题，故事书 Happy Delivery Unit 1-2: deliver, bus, train, rocket, motorcycle, comb；句型 I am going on a delivery. / I am taking a bus. / I am taking a train.；故事：小熊坐公交、火车、摩托车和火箭给狮子送梳子 / 认一认 / 听一听 / 说一说 / 翻一翻 / 复习单词和句子)。这三个主题的图片用 `node tools/generate_cards.cjs <theme>` 渲染，音频用 `python3 tools/generate_theme_audio.py <theme>` 生成，内容都在 `src/data/<theme>.json`
 - [x] 自然拼读第 1 单元 7课数据 (s a t p i n，课程设计见 `docs/phonics-curriculum.md`；每课按复习、新内容、认词、合音（跟我练/自己试）、拆音或拼词循环：认识 s a t p / 认识 i n / a 还是 i / 拼一拼 / 自己拼 / 故事 Nat and Pip / 单元小测)
 - [x] 小熊生活岛另有 62 节课程、522 个活动环节、523 段英文提示音；保留装篮、分类、排序、涂色、寻物、记忆、穿戴、配餐和动作编排，新增位置搬家、合照、形状小屋及派对图画工坊；表达沿用实际穿搭、动作、餐点、位置与作品，个人心情及自由选择不设标准答案，节奏模仿与车声不视作独立英语听懂证据；复习最多穿插一个独立动手任务，原课程完成记录兼容；玩法与维护说明见 `docs/life-island.md`，运行 `npm run test:adventure` 验证内容资源、操作判定和复习记录边界
 - [x] 勋章系统数据配置 (14个勋章)

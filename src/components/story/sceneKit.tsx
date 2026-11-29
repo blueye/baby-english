@@ -99,13 +99,14 @@ export function Bob({
 }
 
 /** 左右抖动 */
-export function Shake({ dx, dur, repeat, children }: { dx: number; dur: number; repeat?: number; children: React.ReactNode }) {
+export function Shake({ dx, dur, begin = 0, repeat, children }: { dx: number; dur: number; begin?: number; repeat?: number; children: React.ReactNode }) {
     return (
         <g>
             <animateTransform
                 attributeName="transform"
                 type="translate"
                 values={`${-dx} 0;${dx} 0;${-dx} 0`}
+                begin={`${begin}s`}
                 dur={`${dur}s`}
                 repeatCount={repeat ?? 'indefinite'}
             />

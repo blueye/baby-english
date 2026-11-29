@@ -1,0 +1,65 @@
+{
+    "words": ["morning", "wake"],
+    "wordZh": { "morning": "早上", "wake": "醒来" },
+    "scenes": [
+        {
+            "id": "wake",
+            "word": "wake",
+            "card": "wake",
+            "cue": { "who": "mom", "en": "Good morning! Wake up, Little Bear!", "zh": "早上好！小熊，起床啦！" },
+            "answer": { "who": "bear", "en": "I wake up in the morning.", "zh": "我早上起床。" },
+            "answerAt": 3.6,
+            "others": ["sleep", "milk"]
+        },
+        {
+            "id": "sunny",
+            "word": "sunny",
+            "card": "sunny",
+            "cue": { "who": "bear", "en": "How's the weather in the morning?", "zh": "早上天气怎么样？" },
+            "answer": { "who": "mom", "en": "It is sunny.", "zh": "是晴天。" },
+            "answerAt": 2.6,
+            "others": ["rainy"]
+        },
+        {
+            "id": "face",
+            "word": "face",
+            "card": "face",
+            "cue": { "who": "mom", "en": "What do you do in the morning?", "zh": "你早上做什么？" },
+            "answer": { "who": "bear", "en": "I wash my face in the morning.", "zh": "我早上洗脸。" },
+            "answerAt": 2.4,
+            "others": ["milk", "wake"]
+        },
+        {
+            "id": "milk",
+            "word": "milk",
+            "card": "milk",
+            "cue": { "who": "mom", "en": "Here is your milk.", "zh": "这是你的牛奶。" },
+            "answer": { "who": "bear", "en": "I drink milk in the morning.", "zh": "我早上喝牛奶。" },
+            "answerAt": 1.8,
+            "others": ["face", "sunny"]
+        },
+        {
+            "id": "picnic",
+            "word": "picnic",
+            "card": "picnic",
+            "cue": { "who": "mom", "en": "It is sunny. Let's have a picnic!", "zh": "天气晴朗，我们去野餐吧！" },
+            "answer": { "who": "bear", "en": "Yay! A picnic!", "zh": "耶！去野餐！" },
+            "answerAt": 3.4
+        }
+    ],
+    "weather": {
+        "question": { "en": "How's the weather in the morning?", "zh": "早上天气怎么样？" },
+        "options": [
+            { "card": "sunny", "en": "It is sunny.", "zh": "是晴天。" },
+            { "card": "rainy", "en": "It is rainy.", "zh": "下雨了。" }
+        ]
+    },
+    "doQuestion": { "en": "What do you do in the morning?", "zh": "你早上做什么？" },
+    "homePause": 3,
+    "home": [
+        { "id": "face", "en": "I wash my face in the morning.", "zh": "我早上洗脸。" },
+        { "id": "milk", "en": "I drink milk in the morning.", "zh": "我早上喝牛奶。" },
+        { "id": "teeth", "en": "I brush my teeth in the morning.", "zh": "我早上刷牙。" },
+        { "id": "breakfast", "en": "I eat breakfast in the morning.", "zh": "我早上吃早饭。" }
+    ]
+}

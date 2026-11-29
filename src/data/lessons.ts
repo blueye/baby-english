@@ -3,6 +3,7 @@ import { animalBandLessons } from './lessons/animalband'
 import { bingoLessons } from './lessons/bingo'
 import { bodyLessons } from './lessons/body'
 import { colorsLessons } from './lessons/colors'
+import { deliveryLessons } from './lessons/delivery'
 import { familyLessons } from './lessons/family'
 import { farmLessons } from './lessons/farm'
 import { fruitsLessons } from './lessons/fruits'
@@ -15,6 +16,8 @@ import { marriageLessons } from './lessons/marriage'
 import { numbersLessons } from './lessons/numbers'
 import { petLessons } from './lessons/pet'
 import { phonics1Lessons } from './lessons/phonics1'
+import { picnicLessons } from './lessons/picnic'
+import { puddingLessons } from './lessons/pudding'
 import { playColorsLessons } from './lessons/playcolors'
 import { seasonsLessons } from './lessons/seasons'
 import { socialLessons } from './lessons/social'
@@ -44,6 +47,9 @@ const LESSON_LIST: LessonConfig[] = [
   ...hearLessons,
   ...waterLessons,
   ...playColorsLessons,
+  ...picnicLessons,
+  ...puddingLessons,
+  ...deliveryLessons,
   ...phonics1Lessons,
 ]
 

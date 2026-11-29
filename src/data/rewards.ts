@@ -458,6 +458,33 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // Picnic theme stickers
+  'sticker-picnic-morning': {
+    id: 'sticker-picnic-morning',
+    name: '晴朗的早上',
+    image: '/images/picnic/morning.svg',
+    theme: 'Picnic',
+    rarity: 'common',
+  },
+
+  // Pudding theme stickers
+  'sticker-pudding-cupcake': {
+    id: 'sticker-pudding-cupcake',
+    name: '小熊爱吃的纸杯蛋糕',
+    image: '/images/pudding/cupcakes.svg',
+    theme: 'Pudding',
+    rarity: 'common',
+  },
+
+  // Delivery theme stickers
+  'sticker-delivery-bear': {
+    id: 'sticker-delivery-bear',
+    name: '送货小熊',
+    image: '/images/delivery/deliver.svg',
+    theme: 'Delivery',
+    rarity: 'common',
+  },
+
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',
     name: '章鱼小乐手',

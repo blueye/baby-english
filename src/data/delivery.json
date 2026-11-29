@@ -1,0 +1,43 @@
+{
+    "words": ["deliver", "bus", "train", "rocket", "motorcycle", "comb"],
+    "zh": { "deliver": "送货", "bus": "公交车", "train": "火车", "rocket": "火箭", "motorcycle": "摩托车", "comb": "梳子" },
+    "scenes": [
+        {
+            "id": "deliver",
+            "cue": { "who": "mom", "en": "Here is a comb for Lion.", "zh": "这把梳子是给狮子的。" },
+            "answer": { "who": "bear", "en": "I am going on a delivery.", "zh": "我要去送货啦。" },
+            "answerAt": 2.4
+        },
+        {
+            "id": "bus",
+            "cue": { "who": "teacher", "en": "Here comes the bus!", "zh": "公交车来了！" },
+            "answer": { "who": "bear", "en": "I am taking a bus.", "zh": "我坐公交车。" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "train",
+            "cue": { "who": "teacher", "en": "Choo, choo! Here comes the train!", "zh": "呜呜！火车来了！" },
+            "answer": { "who": "bear", "en": "I am taking a train.", "zh": "我坐火车。" },
+            "answerAt": 3.0
+        },
+        {
+            "id": "motorcycle",
+            "cue": { "who": "teacher", "en": "Vroom! A motorcycle!", "zh": "呜——一辆摩托车！" },
+            "answer": { "who": "bear", "en": "I am taking a motorcycle.", "zh": "我骑摩托车。" },
+            "answerAt": 2.4
+        },
+        {
+            "id": "rocket",
+            "cue": { "who": "teacher", "en": "Look! A big rocket!", "zh": "看！一个大火箭！" },
+            "answer": { "who": "bear", "en": "I am taking a rocket!", "zh": "我坐火箭！" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "comb",
+            "cue": { "who": "bear", "en": "Here is your comb, Lion!", "zh": "狮子，这是你的梳子！" },
+            "answer": { "who": "lion", "en": "Thank you, Little Bear!", "zh": "谢谢你，小熊！" },
+            "answerAt": 2.4
+        }
+    ],
+    "sayQuestion": { "en": "What does Little Bear say?", "zh": "小熊说什么？" }
+}

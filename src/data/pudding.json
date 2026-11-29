@@ -1,0 +1,25 @@
+{
+    "pairs": [
+        { "foods": ["pickles", "pudding"], "combo": "pickle pudding" },
+        { "foods": ["mushrooms", "popsicles"], "combo": "mushroom popsicles" },
+        { "foods": ["sushi", "smoothie"], "combo": "sushi smoothie" },
+        { "foods": ["cauliflower", "cupcakes"], "combo": "cauliflower cupcakes" }
+    ],
+    "zh": {
+        "pickles": "腌黄瓜",
+        "pudding": "布丁",
+        "pickle pudding": "腌黄瓜布丁",
+        "mushrooms": "蘑菇",
+        "popsicles": "冰棍",
+        "mushroom popsicles": "蘑菇冰棍",
+        "sushi": "寿司",
+        "smoothie": "奶昔",
+        "sushi smoothie": "寿司奶昔",
+        "cauliflower": "菜花",
+        "cupcakes": "纸杯蛋糕",
+        "cauliflower cupcakes": "菜花纸杯蛋糕"
+    },
+    "yes": { "en": "Yes, I do.", "zh": "是的，我喜欢。" },
+    "no": { "en": "No, I don't. Yucky!", "zh": "不，我不喜欢。好难吃！" },
+    "answerAt": { "food": 2.2, "combo": 2.8 }
+}
