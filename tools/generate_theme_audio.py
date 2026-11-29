@@ -98,10 +98,11 @@ def pudding(data):
 
 def delivery(data):
     """Names must match src/data/lessons/delivery.ts."""
-    files = {f"word-{word}": (word_text(word), "word") for word in data["words"]}
+    units = [data, data["unit3"]]
+    files = {f"word-{word}": (word_text(word), "word") for unit in units for word in unit["words"]}
     files["question-say"] = (data["sayQuestion"]["en"], "teacher")
     dialogues = {}
-    for scene in data["scenes"]:
+    for scene in [scene for unit in units for scene in unit["scenes"]]:
         files[f"line-{scene['id']}"] = line(scene["answer"])
         dialogues[f"story-{scene['id']}"] = (line(scene["cue"]), line(scene["answer"]), scene["answerAt"])
     return files, dialogues

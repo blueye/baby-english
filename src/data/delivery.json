@@ -39,5 +39,29 @@
             "answerAt": 2.4
         }
     ],
-    "sayQuestion": { "en": "What does Little Bear say?", "zh": "小熊说什么？" }
+    "sayQuestion": { "en": "What does Little Bear say?", "zh": "小熊说什么？" },
+    "unit3": {
+        "words": ["scarf", "truck", "ship"],
+        "zh": { "scarf": "围巾", "truck": "卡车", "ship": "轮船" },
+        "scenes": [
+            {
+                "id": "scarf",
+                "cue": { "who": "mom", "en": "It is cold. Here is a scarf.", "zh": "天冷了。给你一条围巾。" },
+                "answer": { "who": "bear", "en": "This scarf keeps me warm.", "zh": "这条围巾让我很暖和。" },
+                "answerAt": 3.4
+            },
+            {
+                "id": "truck",
+                "cue": { "who": "teacher", "en": "Beep, beep! Here comes a truck!", "zh": "嘀嘀！卡车来了！" },
+                "answer": { "who": "bear", "en": "I am taking a truck.", "zh": "我坐卡车。" },
+                "answerAt": 2.8
+            },
+            {
+                "id": "ship",
+                "cue": { "who": "teacher", "en": "Toot, toot! Look at the sea!", "zh": "呜呜！快看大海！" },
+                "answer": { "who": "bear", "en": "What a nice ship!", "zh": "多漂亮的轮船啊！" },
+                "answerAt": 2.6
+            }
+        ]
+    }
 }

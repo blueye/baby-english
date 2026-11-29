@@ -2,26 +2,27 @@ import type { ReactNode } from 'react'
 import delivery from '@/data/delivery.json'
 import Bear from './Bear'
 import { After, At, Before } from './cueKit'
-import { Bus, BusStop, Comb, DeliveryBear, DeliveryCap, Motorcycle, Parcel, Rocket, Smoke, Street, Train } from './deliveryArt'
+import { Bus, BusStop, Comb, DeliveryBear, DeliveryCap, Motorcycle, Parcel, Rocket, Scarf, Seaside, Ship, Smoke, Street, Train, Truck, WornScarf } from './deliveryArt'
 import { Lion } from './Pets'
-import { Bob, Living, PopIn, Scene, SlideIn, Sparkle } from './sceneKit'
-import { Outdoor } from './seasonsArt'
+import { Bob, Living, PopIn, Scene, Shake, SlideIn, Sparkle } from './sceneKit'
+import { Outdoor, Snowfall } from './seasonsArt'
 import { MamaBear } from './socialScenes'
 
 /**
  * 故事 "Happy Delivery"（交通主题 Unit 1-2）的 6 幕动画：妈妈让小熊把梳子送给狮子，小熊出发送货，
  * 依次坐公交车、火车、摩托车和火箭，最后把梳子交给狮子。每幕两句台词，第二句从 delivery.json 的 answerAt 开始，
  * 小熊在这时上车、出发。
+ * 第 3 单元接着 3 幕：天冷了妈妈给小熊围上围巾，小熊坐卡车，到海边看见一艘大轮船。
  */
 
-const answerAt = Object.fromEntries(delivery.scenes.map((scene) => [scene.id, scene.answerAt]))
+const answerAt = Object.fromEntries([...delivery.scenes, ...delivery.unit3.scenes].map((scene) => [scene.id, scene.answerAt]))
 
 /** 抱着包裹等车的小熊，到 at 时上车消失 */
-function Waiting({ x, y, s, at }: { x: number; y: number; s: number; at: number }) {
+function Waiting({ x, y, s, at, scarf = false }: { x: number; y: number; s: number; at: number; scarf?: boolean }) {
     return (
         <Before at={at}>
             <At x={x} y={y} s={s}>
-                <DeliveryBear eyes="open" mouth="smile" />
+                <DeliveryBear eyes="open" mouth="smile" scarf={scarf} />
             </At>
         </Before>
     )
@@ -194,6 +195,90 @@ export function CombScene() {
             </PopIn>
             <Sparkle x={640} y={120} begin={at} color="#FFE27A" />
             <Sparkle x={520} y={240} size={0.8} begin={at + 0.3} color="#FFE27A" />
+        </Scene>
+    )
+}
+
+export function ScarfScene() {
+    const at = answerAt.scarf
+    return (
+        <Scene>
+            <Outdoor season="winter" />
+            <Snowfall count={24} />
+            <At x={260} s={0.9}>
+                <Before at={at}>
+                    <MamaBear eyes="happy" mouth="open" pawL={[-36, -90]} pawR={[36, -90]} />
+                    <g transform="translate(0 -96) scale(0.55)">
+                        <Scarf />
+                    </g>
+                </Before>
+                <After at={at}>
+                    <MamaBear eyes="happy" mouth="smile" />
+                </After>
+            </At>
+            <At x={540} s={0.9}>
+                <Before at={at}>
+                    <Shake dx={3} dur={0.2}>
+                        <DeliveryBear eyes="squeeze" mouth="o" />
+                    </Shake>
+                </Before>
+                <After at={at}>
+                    <DeliveryBear eyes="happy" mouth="big" scarf />
+                </After>
+            </At>
+            <Sparkle x={600} y={250} begin={at} color="#FFE27A" />
+            <Sparkle x={470} y={200} size={0.8} begin={at + 0.3} color="#FFE27A" />
+        </Scene>
+    )
+}
+
+export function TruckScene() {
+    const at = answerAt.truck
+    return (
+        <Scene>
+            <Street />
+            <Waiting x={650} y={366} s={0.62} at={at} scarf />
+            <SlideIn dx={-760} begin={0.2} dur={2}>
+                <At x={330} y={418}>
+                    <Boarding at={at} empty={<Truck />} full={<Truck passenger />} />
+                </At>
+            </SlideIn>
+            <Sparkle x={420} y={260} begin={at} color="#FFE27A" />
+        </Scene>
+    )
+}
+
+export function ShipScene() {
+    const at = answerAt.ship
+    return (
+        <Scene>
+            <Seaside />
+            <SlideIn dx={420} begin={0.2} dur={2.2}>
+                <At x={560} y={300} s={0.95}>
+                    <Bob dy={4} dur={1.6}>
+                        <Ship />
+                    </Bob>
+                </At>
+            </SlideIn>
+            <At x={150} y={340} s={0.62}>
+                <Before at={at}>
+                    <Bear eyes="open" mouth="o" armR={60} />
+                    <WornScarf />
+                    <DeliveryCap />
+                </Before>
+                <After at={at}>
+                    <Bob dy={24} dur={0.5} begin={at} repeat={2} bounce>
+                        <Bear eyes="happy" mouth="big" armL={150} armR={150} />
+                        <WornScarf />
+                        <DeliveryCap />
+                    </Bob>
+                </After>
+            </At>
+            <At x={230} y={340} s={0.5}>
+                <Parcel />
+            </At>
+            <Sparkle x={620} y={120} begin={at} color="#FFFFFF" />
+            <Sparkle x={460} y={170} size={0.8} begin={at + 0.3} color="#FFFFFF" />
         </Scene>
     )
 }

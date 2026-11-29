@@ -484,6 +484,13 @@ export const STICKERS: Record<string, StickerConfig> = {
     theme: 'Delivery',
     rarity: 'common',
   },
+  'sticker-delivery-ship': {
+    id: 'sticker-delivery-ship',
+    name: '多漂亮的轮船',
+    image: '/images/delivery/ship.svg',
+    theme: 'Delivery',
+    rarity: 'common',
+  },
 
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',

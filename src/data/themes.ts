@@ -35,7 +35,7 @@ export const S1_THEMES: ThemeInfo[] = [
     { id: 'playcolors', nameKey: 'theme.playcolors', icon: '🦕', lessons: 8 },
     { id: 'picnic', nameKey: 'theme.picnic', icon: '🧺', lessons: 6 },
     { id: 'pudding', nameKey: 'theme.pudding', icon: '🍮', lessons: 6 },
-    { id: 'delivery', nameKey: 'theme.delivery', icon: '🚌', lessons: 6 },
+    { id: 'delivery', nameKey: 'theme.delivery', icon: '🚌', lessons: 12 },
 ]
 
 /** 自然拼读是单独的一条线（/phonics 页面）；课程设计见 docs/phonics-curriculum.md */

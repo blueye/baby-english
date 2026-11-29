@@ -2,7 +2,8 @@ import React from 'react'
 import Bear from './Bear'
 
 /**
- * 故事 Happy Delivery（交通主题）的道具和布景：送货帽、包裹、梳子、公交车、火车、摩托车、火箭、马路和铁轨。
+ * 故事 Happy Delivery（交通主题）的道具和布景：送货帽、包裹、梳子、公交车、火车、摩托车、火箭、马路和铁轨，
+ * 第 3 单元的围巾、卡车、轮船和海边。
  * 故事动画（deliveryScenes.tsx）和单词卡（tools/delivery-cards.tsx）共用。
  * 车辆都是侧面朝右，原点在车底中间的地面上；passenger 为 true 时车窗里露出小熊的头。
  */
@@ -39,8 +40,8 @@ export function DeliveryCap() {
     )
 }
 
-/** 送货的小熊：戴着送货帽，双手抱着包裹 */
-export function DeliveryBear({ eyes = 'happy', mouth = 'big' }: Pick<React.ComponentProps<typeof Bear>, 'eyes' | 'mouth'>) {
+/** 送货的小熊：戴着送货帽，双手抱着包裹；scarf 时围着围巾 */
+export function DeliveryBear({ eyes = 'happy', mouth = 'big', scarf = false }: Pick<React.ComponentProps<typeof Bear>, 'eyes' | 'mouth'> & { scarf?: boolean }) {
     return (
         <g>
             <Bear eyes={eyes} mouth={mouth} pawL={[-30, -84]} pawR={[30, -84]} />
@@ -48,6 +49,7 @@ export function DeliveryBear({ eyes = 'happy', mouth = 'big' }: Pick<React.Compo
             <g transform="translate(0 -52)">
                 <Parcel />
             </g>
+            {scarf && <WornScarf />}
         </g>
     )
 }
@@ -214,6 +216,102 @@ export function Street({ rails = false }: { rails?: boolean }) {
                     <path d="M0 395 H800" stroke="#FFFFFF" strokeWidth={5} strokeDasharray="40 30" />
                 </g>
             )}
+        </g>
+    )
+}
+
+const SCARF = { fill: '#26A69A', stripe: '#FFD54F', edge: '#00796B' }
+
+/** 围在小熊脖子上的围巾，坐标同小熊；画在小熊之上，会盖住一点下巴 */
+export function WornScarf() {
+    return (
+        <g strokeLinejoin="round">
+            <rect x={-46} y={-124} width={92} height={24} rx={12} fill={SCARF.fill} stroke={SCARF.edge} strokeWidth={3} />
+            <rect x={14} y={-110} width={22} height={52} rx={6} fill={SCARF.fill} stroke={SCARF.edge} strokeWidth={3} />
+            <path d="M-26 -123 V-101 M0 -124 V-100 M26 -123 V-101 M15 -92 H35 M15 -76 H35" stroke={SCARF.stripe} strokeWidth={5} />
+            <path d="M17 -58 V-48 M25 -58 V-46 M33 -58 V-48" stroke={SCARF.edge} strokeWidth={3} strokeLinecap="round" />
+        </g>
+    )
+}
+
+/** 一条摊开的围巾，原点在中间，宽约 200 */
+export function Scarf() {
+    const band = (x: number) => -24 * (1 - (x / 100) ** 2)
+    return (
+        <g strokeLinejoin="round" strokeLinecap="round">
+            <path d="M-100 -14 Q0 -62 100 -14 V14 Q0 -34 -100 14 Z" fill={SCARF.fill} stroke={SCARF.edge} strokeWidth={4} />
+            {[-70, -35, 0, 35, 70].map((x) => (
+                <path key={x} d={`M${x} ${band(x) - 13} V${band(x) + 13}`} stroke={SCARF.stripe} strokeWidth={8} />
+            ))}
+            {[-1, 1].map((side) => (
+                <path key={side} d={`M${side * 100} -12 h${side * 14} M${side * 100} 0 h${side * 16} M${side * 100} 12 h${side * 14}`} stroke={SCARF.edge} strokeWidth={4} />
+            ))}
+        </g>
+    )
+}
+
+/** 送货卡车，车厢在后、驾驶室在前 */
+export function Truck({ passenger = false, spin = false }: { passenger?: boolean; spin?: boolean }) {
+    return (
+        <g strokeLinejoin="round">
+            <rect x={-176} y={-176} width={200} height={140} rx={10} fill="#FAFAFA" stroke="#90A4AE" strokeWidth={4} />
+            <rect x={-176} y={-84} width={200} height={14} fill="#FB8C00" />
+            <g transform="translate(-76 -98) scale(0.6)">
+                <Parcel />
+            </g>
+            <path d="M30 -36 V-124 Q30 -134 40 -134 H104 Q116 -134 124 -120 L150 -80 Q156 -72 156 -60 V-36 Z" fill="#FB8C00" stroke="#E65100" strokeWidth={4} />
+            <path d="M48 -120 H100 Q106 -120 110 -114 L132 -84 H48 Z" fill="#BFE6FF" stroke="#E65100" strokeWidth={3} />
+            {passenger && <Passenger x={78} y={-98} s={0.3} />}
+            <rect x={148} y={-56} width={14} height={10} rx={3} fill="#FFF59D" stroke="#E65100" strokeWidth={2} />
+            <Wheel x={-130} y={-26} r={26} spin={spin} />
+            <Wheel x={-56} y={-26} r={26} spin={spin} />
+            <Wheel x={104} y={-26} r={26} spin={spin} />
+        </g>
+    )
+}
+
+/** 轮船，原点在吃水线中间，船头朝右 */
+export function Ship() {
+    return (
+        <g strokeLinejoin="round">
+            <rect x={-30} y={-188} width={44} height={70} rx={6} fill="#E53935" stroke="#B71C1C" strokeWidth={4} />
+            <rect x={-30} y={-188} width={44} height={16} rx={6} fill="#37474F" />
+            <path d="M-6 -188 V-232" stroke="#78909C" strokeWidth={4} />
+            <path d="M-6 -232 L30 -222 L-6 -212 Z" fill="#FFD54F" />
+            <rect x={-120} y={-124} width={190} height={64} rx={10} fill="#FFFFFF" stroke="#90A4AE" strokeWidth={4} />
+            {[-92, -52, -12, 28].map((x) => (
+                <circle key={x} cx={x} cy={-92} r={11} fill="#BFE6FF" stroke="#90A4AE" strokeWidth={3} />
+            ))}
+            <path d="M-190 -62 H200 L160 22 H-160 Z" fill="#1E5AA8" stroke="#123E78" strokeWidth={4} />
+            <path d="M-184 -48 H194" stroke="#FFFFFF" strokeWidth={8} />
+        </g>
+    )
+}
+
+function Waves({ y, color, offset = 0 }: { y: number; color: string; offset?: number }) {
+    const d = Array(11).fill('q20 -12 40 0 q20 12 40 0').join(' ')
+    return (
+        <path d={`M${-80 + offset} ${y} ${d}`} stroke={color} strokeWidth={5} fill="none" strokeLinecap="round">
+            <animateTransform attributeName="transform" type="translate" values="0 0;80 0" dur="3s" repeatCount="indefinite" />
+        </path>
+    )
+}
+
+/** 海边：天空、大海，左边一段木码头，码头面高 y = 340 */
+export function Seaside() {
+    return (
+        <g>
+            <rect width={800} height={450} fill="#CDEBFA" />
+            <ellipse cx={560} cy={80} rx={50} ry={18} fill="#FFFFFF" />
+            <rect y={250} width={800} height={200} fill="#4FC3F7" />
+            <Waves y={290} color="#B3E5FC" />
+            <Waves y={360} color="#81D4FA" offset={40} />
+            <Waves y={420} color="#B3E5FC" />
+            <rect x={0} y={330} width={280} height={22} fill="#A1887F" stroke="#6D4C41" strokeWidth={3} />
+            <path d="M60 330 V352 M130 330 V352 M200 330 V352" stroke="#6D4C41" strokeWidth={3} />
+            {[40, 160, 260].map((x) => (
+                <rect key={x} x={x - 9} y={340} width={18} height={110} fill="#8D6E63" />
+            ))}
         </g>
     )
 }
