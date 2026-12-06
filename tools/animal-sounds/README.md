@@ -1,6 +1,6 @@
 # Animal call sources
 
-Recordings that tools/animal_calls.py cuts the animal calls from (segments in its CALLS), used by the Farm theme (tools/generate_farm_audio.py), the "What Do You Hear?" theme (tools/generate_hear_audio.py) and the picture book Night Time (tools/generate_book_audio.py). The cut calls in public/audio/s1/farm/, public/audio/s1/hear/ and public/audio/books/, and the story, song, prompt and game clips that contain them, are derived from these files and carry the same licenses.
+Recordings that tools/animal_calls.py cuts the animal calls from (segments in its CALLS), used by the Farm theme (tools/generate_farm_audio.py), the "What Do You Hear?" theme (tools/generate_hear_audio.py) and the picture books (tools/generate_book_audio.py). The cut calls in public/audio/s1/farm/, public/audio/s1/hear/ and public/audio/books/, and the story, song, prompt and game clips that contain them, are derived from these files and carry the same licenses.
 
 | File | Used for | Source | License |
 |---|---|---|---|
@@ -20,3 +20,8 @@ Recordings that tools/animal_calls.py cuts the animal calls from (segments in it
 | rana-temporaria-croaking-3-7s.flac | frogs | 3–7 s of [Rana temporaria croaking at Muhalnitsa, Botevgrad, Bulgaria.ogg](https://commons.wikimedia.org/wiki/File:Rana_temporaria_croaking_at_Muhalnitsa,_Botevgrad,_Bulgaria.ogg), by Dimitǎr Boevski, mixed down to mono | CC BY-SA 4.0 |
 | house-sparrows-chirping.ogg | birds | [House Sparrows chirping.ogg](https://commons.wikimedia.org/wiki/File:House_Sparrows_chirping.ogg), by QWerk | CC BY-SA 3.0 |
 | rustling-leaves-5-9s.flac | leaves | 5–9 s of [Rustling leaves (Gravity Sound).wav](https://commons.wikimedia.org/wiki/File:Rustling_leaves_(Gravity_Sound).wav), by Gravity Sound, mixed down to mono | CC BY 4.0 |
+| panda-eating-bamboo-13.5-16.1s.flac | munch | 13.5–16.1 s of the soundtrack of [Giant panda eating bamboo.ogv](https://commons.wikimedia.org/wiki/File:Giant_panda_eating_bamboo.ogv), by Pauloleong2002, mixed down to mono | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| water-splash-24.7-26.3s.flac | splash | 24.7–26.3 s of [Bathtub water splashes.ogg](https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg), by gradha (PDSounds), converted to mono FLAC | Public domain |
+| woolly-monkey-0.7-2.0s.flac | monkey | 0.7–2.0 s of [Brown woolly monkey alarm call.wav](https://commons.wikimedia.org/wiki/File:Brown_woolly_monkey_alarm_call.wav), by Kai Medina (Mk170101), mixed down to mono | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| scarlet-macaw-6.8-12.2s.flac | parrot, parrot pair | 6.8–12.2 s of [Scarlet macaw 01.wav](https://commons.wikimedia.org/wiki/File:Scarlet_macaw_01.wav), by Ganesh Mohan T, mixed down to mono | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| cracking-peanuts-2.6-3.5s.flac | nut crack | 2.6–3.5 s of [Cracking peanuts.ogg](https://commons.wikimedia.org/wiki/File:Cracking_peanuts.ogg), by stephan (PDSounds), mixed down to mono | Public domain |

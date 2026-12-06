@@ -31,7 +31,11 @@ const BookshelfPage: React.FC = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {series.books.map((id, i) => {
                                 const { book } = BOOKS[id]
-                                const Cover = BOOK_ART[id][book.pages[0].id].Base
+                                const cover = book.pages[0]
+                                const Cover = BOOK_ART[id][cover.id].Base
+                                const titleLine = cover.lines.find((line) => line.en === book.title.en)
+                                const [titleX, titleY, titleWidth] = titleLine?.at ?? [0, 168, 800]
+                                const titleSize = titleLine?.size ?? 76
                                 const state = progress?.[id]
                                 const flaps = book.pages.reduce((sum, page) => sum + page.flaps.length, 0)
                                 const status = state?.finished ? `✓ ${t('bookFinished')}` : state && state.page > 0 ? t('bookContinue').replace('{n}', String(state.page + 1)) : t('bookFlaps').replace('{n}', String(flaps))
@@ -47,7 +51,7 @@ const BookshelfPage: React.FC = () => {
                                         <div className="relative aspect-[16/9]">
                                             <svg viewBox="0 0 800 450" className="absolute inset-0 w-full h-full">
                                                 <Cover />
-                                                <text x={400} y={240} textAnchor="middle" fontFamily="Nunito, Arial, sans-serif" fontWeight={800} fontSize={76} fill="#FFD84D">
+                                                <text x={titleX + titleWidth / 2} y={titleY + titleSize * 0.95} textAnchor="middle" fontFamily="Nunito, Arial, sans-serif" fontWeight={800} fontSize={titleSize} fill={titleLine?.color ?? cover.ink}>
                                                     {book.title.en}
                                                 </text>
                                             </svg>

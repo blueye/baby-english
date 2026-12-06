@@ -1,0 +1,94 @@
+{
+    "id": "where-is-my-candy",
+    "series": "honey-english",
+    "title": { "en": "Where Is My Candy?", "zh": "我的糖果在哪里？" },
+    "pages": [
+        {
+            "id": "cover",
+            "ink": "#85274D",
+            "lines": [
+                { "id": "cover", "en": "Where Is My Candy?", "zh": "我的糖果在哪里？", "at": [90, 48, 620], "size": 55, "align": "center" }
+            ],
+            "flaps": []
+        },
+        {
+            "id": "looking",
+            "ink": "#3F343D",
+            "lines": [
+                { "id": "looking-1", "en": "Momo is looking for his candy.", "zh": "莫莫正在找他的糖果。", "at": [32, 39, 335], "size": 27 },
+                { "id": "looking-2", "en": "Where is my candy?", "zh": "我的糖果在哪里？", "at": [432, 39, 336], "size": 29, "align": "center" }
+            ],
+            "flaps": []
+        },
+        {
+            "id": "puppy",
+            "ink": "#314450",
+            "lines": [
+                { "id": "puppy-request", "en": "Puppy, please lift your ears.", "zh": "小狗，请抬起你的耳朵。", "at": [48, 211, 303], "size": 31, "align": "center" }
+            ],
+            "flaps": [
+                {
+                    "id": "puppy-ear",
+                    "lines": [
+                        { "id": "puppy-reveal", "en": "No candy behind Puppy’s ear.", "zh": "小狗的耳朵后面没有糖果。", "at": [423, 391, 354], "size": 21, "align": "center", "bubble": true, "tint": "#F6EDD0", "added": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "crocodile",
+            "ink": "#2E5D50",
+            "lines": [
+                { "id": "crocodile-request", "en": "Crocodile, please open your mouth.", "zh": "鳄鱼，请张开你的嘴巴。", "at": [32, 38, 337], "size": 29, "align": "center" }
+            ],
+            "flaps": [
+                {
+                    "id": "crocodile-mouth",
+                    "lines": [
+                        { "id": "crocodile-reveal", "en": "No candy in Crocodile’s mouth.", "zh": "鳄鱼的嘴巴里没有糖果。", "at": [425, 390, 350], "size": 21, "align": "center", "bubble": true, "tint": "#E6F0E2", "added": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "duck",
+            "ink": "#894334",
+            "lines": [
+                { "id": "duck-request", "en": "Duck, please spread your wings.", "zh": "鸭子，请展开你的翅膀。", "at": [39, 35, 323], "size": 29, "align": "center" }
+            ],
+            "flaps": [
+                {
+                    "id": "duck-wing",
+                    "lines": [
+                        { "id": "duck-reveal", "en": "No candy under Duck’s wing.", "zh": "鸭子的翅膀下面没有糖果。", "at": [424, 390, 352], "size": 21, "align": "center", "bubble": true, "tint": "#FFF1CD", "added": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "baby",
+            "ink": "#3F343D",
+            "lines": [
+                { "id": "baby-guess", "en": "Maybe it is under Baby’s bib!", "zh": "也许糖果在宝宝的围兜下面！", "at": [36, 40, 328], "size": 28, "align": "center" }
+            ],
+            "flaps": [
+                {
+                    "id": "baby-bib",
+                    "lines": [
+                        { "id": "baby-reveal", "en": "No candy under Baby’s bib.", "zh": "宝宝的围兜下面没有糖果。", "at": [422, 394, 356], "size": 21, "align": "center", "bubble": true, "tint": "#FFF0CD", "added": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "found",
+            "ink": "#3F343D",
+            "lines": [
+                { "id": "found-question", "en": "Where is my candy?", "zh": "我的糖果在哪里？", "at": [26, 389, 348], "size": 29, "align": "center", "color": "#85274D" },
+                { "id": "found-aha", "en": "Aha!", "zh": "啊哈！", "at": [540, 33, 223], "size": 35, "align": "center" },
+                { "id": "found-answer", "en": "It is in my pocket.", "zh": "原来在我的口袋里。", "at": [502, 83, 280], "size": 26, "align": "center" }
+            ],
+            "flaps": []
+        }
+    ]
+}

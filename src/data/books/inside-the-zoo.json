@@ -1,0 +1,172 @@
+{
+    "id": "inside-the-zoo",
+    "series": "peep-inside",
+    "title": { "en": "The Zoo", "zh": "动物园" },
+    "pages": [
+        {
+            "id": "cover",
+            "ink": "#24584D",
+            "lines": [
+                { "id": "cover", "en": "The Zoo", "zh": "动物园", "at": [224, 127, 352], "size": 67, "align": "center" }
+            ],
+            "flaps": []
+        },
+        {
+            "id": "visit",
+            "ink": "#263F49",
+            "lines": [
+                { "id": "visit-1", "en": "Peep inside the zoo to see what all the animals are up to.", "zh": "偷偷看看动物园里的动物都在做什么。", "at": [25, 27, 168], "size": 18 },
+                { "id": "seals", "en": "The seals are swimming and splashing around.", "zh": "海豹们游来游去，溅起一朵朵水花。", "at": [24, 151, 156], "size": 16, "bubble": true, "tint": "#E9F8FA" },
+                { "id": "lion-1", "en": "The lion is snoozing…", "zh": "狮子正在打盹……", "at": [433, 239, 147], "size": 19 }
+            ],
+            "flaps": [
+                {
+                    "id": "panda",
+                    "lines": [
+                        { "id": "panda-munch", "en": "Munch! Munch! Munch!", "zh": "咔嚓！咔嚓！咔嚓！", "at": [208, 127, 166], "size": 14, "align": "center", "sound": "munch" },
+                        { "id": "panda-bamboo", "en": "This panda is busy eating. He chews through hundreds of bamboo stems a day.", "zh": "这只熊猫正忙着吃东西。它一天要嚼掉几百根竹茎。", "at": [209, 204, 164], "size": 14, "bubble": true, "tint": "#F9F6D9" }
+                    ]
+                },
+                {
+                    "id": "lion-gate",
+                    "lines": [
+                        { "id": "lion-2", "en": "…and another lion is behind the door.", "zh": "……门后还有一只狮子。", "at": [613, 333, 149], "size": 16, "bubble": true, "tint": "#FFF0C3", "added": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "tall-and-big",
+            "ink": "#263F49",
+            "lines": [
+                { "id": "giraffes-1", "en": "Can you guess who lives in here?", "zh": "你能猜出这里住着谁吗？", "at": [28, 43, 340], "size": 20 },
+                { "id": "elephants-1", "en": "Elephants love water. At the zoo, they have a shower every day.", "zh": "大象喜欢水。在动物园里，它们每天都要冲澡。", "at": [426, 26, 335], "size": 17 },
+                { "id": "elephants-2", "en": "An elephant’s nose is called a trunk. It can use it to suck up water…", "zh": "大象的鼻子叫作象鼻。它可以用象鼻把水吸上来……", "at": [426, 82, 335], "size": 17 }
+            ],
+            "flaps": [
+                {
+                    "id": "giraffe-doors",
+                    "lines": [
+                        { "id": "giraffes-2", "en": "Giraffes. They’re the tallest animals. Even a baby’s much taller than you.", "zh": "是长颈鹿。它们是最高的动物，连长颈鹿宝宝都比你高得多。", "at": [54, 113, 257], "size": 16, "bubble": true, "tint": "#FFEDBF" },
+                        { "id": "giraffes-3", "en": "One has spotted a juicy leaf. She’ll use her long tongue to pull it from the tree.", "zh": "一只长颈鹿发现了嫩叶。它会用长舌头把叶子从树上卷下来。", "at": [64, 336, 239], "size": 15, "bubble": true, "tint": "#FFEDBF" }
+                    ]
+                },
+                {
+                    "id": "elephant-water",
+                    "lines": [
+                        { "id": "elephants-3", "en": "…and spray it back out!", "zh": "……再把水喷出来！", "at": [645, 167, 119], "size": 15, "bubble": true, "tint": "#E9F8FA", "sound": "splash", "added": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "butterflies",
+            "ink": "#294945",
+            "lines": [
+                { "id": "leaves-1", "en": "Who’s been munching on these leaves?", "zh": "谁在啃这些叶子？", "at": [25, 34, 165], "size": 20 },
+                { "id": "chrysalis-1", "en": "A caterpillar makes a little case called a chrysalis. It curls inside…", "zh": "毛毛虫做了一个叫作蛹的小壳。它蜷缩在里面……", "at": [203, 34, 177], "size": 17 },
+                { "id": "butterflies-1", "en": "This butterfly folds its pretty wings to rest in the shade. Open them to see how it looks when it flutters away.", "zh": "这只蝴蝶合起漂亮的翅膀，在阴凉处歇息。打开翅膀，看看它翩翩飞走时的样子。", "at": [423, 31, 350], "size": 17 }
+            ],
+            "flaps": [
+                {
+                    "id": "nibbled-leaf",
+                    "lines": [
+                        { "id": "leaves-2", "en": "A caterpillar is nibbling a leaf.", "zh": "一只毛毛虫正在啃叶子。", "at": [41, 247, 130], "size": 16, "bubble": true, "tint": "#F1F6D6", "added": true }
+                    ]
+                },
+                {
+                    "id": "chrysalis",
+                    "lines": [
+                        { "id": "chrysalis-2", "en": "and turns into a butterfly.", "zh": "然后变成一只蝴蝶。", "at": [227, 268, 132], "size": 16, "bubble": true, "tint": "#FFF0CE" }
+                    ]
+                },
+                { "id": "wings", "lines": [] }
+            ]
+        },
+        {
+            "id": "penguins",
+            "ink": "#263F49",
+            "lines": [
+                { "id": "penguins-1", "en": "Penguins shuffle when they walk. They’re birds that cannot fly.", "zh": "企鹅走路时摇摇摆摆。它们是不会飞的鸟。", "at": [26, 44, 337], "size": 20 },
+                { "id": "penguins-kick", "en": "Kick!", "zh": "踢！", "at": [238, 295, 92], "size": 23 },
+                { "id": "penguins-2", "en": "But when they dive into the water", "zh": "可是当它们一头扎进水里", "at": [448, 182, 281], "size": 19, "color": "#193850", "align": "center", "onFlap": "pool" }
+            ],
+            "flaps": [
+                {
+                    "id": "pool",
+                    "lines": [
+                        { "id": "penguins-splash", "en": "SPLASH!", "zh": "扑通！", "at": [445, 148, 191], "size": 32, "color": "#174B68", "sound": "splash" },
+                        { "id": "penguins-3", "en": "and flap their wings like flippers…", "zh": "把翅膀当成脚蹼一样拍动……", "at": [450, 197, 285], "size": 17, "color": "#193850" },
+                        { "id": "penguins-4", "en": "they’re super-speedy swimmers!", "zh": "它们在水里游得飞快！", "at": [446, 357, 302], "size": 19, "color": "#193850", "align": "center" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "primates",
+            "ink": "#3B3542",
+            "lines": [
+                { "id": "monkeys-1", "en": "Who’s swinging around behind this tyre?", "zh": "谁在轮胎后面荡来荡去？", "at": [106, 268, 177], "size": 16, "color": "#FFF4DC", "align": "center", "onFlap": "tyre" },
+                { "id": "gorilla-1", "en": "Gorillas have very long, strong arms. What’s this one hiding in hers?", "zh": "大猩猩的手臂又长又有力。这只大猩猩的怀里藏着什么？", "at": [423, 30, 353], "size": 19 },
+                { "id": "gorilla-2", "en": "A gorilla’s foot is like a hand, with a big toe that works just like a thumb.", "zh": "大猩猩的脚像一只手，大脚趾就像大拇指一样灵活。", "at": [482, 379, 291], "size": 17 }
+            ],
+            "flaps": [
+                {
+                    "id": "tyre",
+                    "lines": [
+                        { "id": "monkeys-2", "en": "Monkeys. Their tails help them balance as they swing and climb.", "zh": "是猴子。它们荡来荡去、爬上爬下时，尾巴能帮它们保持平衡。", "at": [68, 104, 250], "size": 16, "bubble": true, "tint": "#FFF3D8" },
+                        { "id": "monkeys-call", "en": "Oo-oo!", "zh": "哦哦！", "at": [125, 304, 133], "size": 23, "color": "#55363D", "sound": "monkey" }
+                    ]
+                },
+                {
+                    "id": "gorilla-arms",
+                    "lines": [
+                        { "id": "gorilla-baby", "en": "She’s holding her baby close.", "zh": "她把宝宝紧紧抱在怀里。", "at": [625, 239, 120], "size": 15, "bubble": true, "tint": "#FFF4DC", "added": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "parrots",
+            "ink": "#304341",
+            "lines": [
+                { "id": "parrots-1", "en": "Parrots live in a group called a flock. They call to each other to make sure their flock stays together.", "zh": "鹦鹉成群生活。它们互相呼唤，好让大家待在一起。", "at": [91, 199, 216], "size": 17 },
+                { "id": "parrots-call-1", "en": "Squawk!", "zh": "嘎！", "at": [105, 36, 98], "size": 20, "color": "#793B3C", "sound": "parrot" },
+                { "id": "parrots-call-2", "en": "Squawk! Squawk!", "zh": "嘎！嘎！", "at": [44, 166, 155], "size": 16, "color": "#793B3C", "sound": "parrot-pair" },
+                { "id": "parrots-call-3", "en": "Squawk! Squawk!", "zh": "嘎！嘎！", "at": [216, 132, 153], "size": 16, "color": "#793B3C", "sound": "parrot-pair" },
+                { "id": "parrots-call-4", "en": "Squawk! Squawk!", "zh": "嘎！嘎！", "at": [586, 35, 155], "size": 16, "color": "#793B3C", "sound": "parrot-pair" },
+                { "id": "parrots-crack", "en": "CRACK!", "zh": "咔嚓！", "at": [529, 215, 157], "size": 34, "align": "center", "color": "#F7F6D2", "sound": "nut-crack", "onFlap": "parrot-leaf" },
+                { "id": "parrots-2", "en": "Who’s making that noise?", "zh": "是谁发出的声音？", "at": [483, 355, 246], "size": 17, "align": "center", "color": "#F7F6D2", "onFlap": "parrot-leaf" }
+            ],
+            "flaps": [
+                {
+                    "id": "parrot-leaf",
+                    "lines": [
+                        { "id": "parrots-3", "en": "A hungry parrot.", "zh": "是一只饿了的鹦鹉。", "at": [620, 230, 138], "size": 18 },
+                        { "id": "parrots-4", "en": "It’s using its strong beak to crack open a tasty nut.", "zh": "它正用结实的喙啄开一颗好吃的坚果。", "at": [622, 282, 126], "size": 16 }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "night",
+            "ink": "#F7F4DD",
+            "lines": [
+                { "id": "night-1", "en": "At night, when the visitors are gone, most of the animals go to sleep. But one of them is still awake…", "zh": "夜里，游客们离开后，大多数动物都睡着了。可是还有一只醒着……", "at": [29, 39, 346], "size": 19 },
+                { "id": "night-2", "en": "Open the door quietly to see who’s sleeping in here.", "zh": "轻轻打开门，看看谁在里面睡觉。", "at": [425, 39, 285], "size": 19 }
+            ],
+            "flaps": [
+                {
+                    "id": "torchlight",
+                    "lines": [
+                        { "id": "night-tiger", "en": "Tigers doze in the day and go prowling after dark.", "zh": "老虎白天打盹，天黑后就出来四处巡游。", "at": [52, 191, 239], "size": 17, "bubble": true, "tint": "#FEEDC2" }
+                    ]
+                },
+                {
+                    "id": "stable-door",
+                    "lines": []
+                }
+            ]
+        }
+    ]
+}

@@ -33,6 +33,8 @@
 - [x] 自然拼读地图页 (PhonicsMapPage, `/phonics`) - 按阶段列出 14 个拼读单元，未实现的显示即将推出，首页单独入口；上方是给家长的学习记录（字母音、合音、拆音、拼词四项的独立正确率、提示次数、隔天保持和复习建议）
 - [x] 小熊生活岛 (`/play`) - 首页独立入口，17 个主题：水果 3 课、颜色 3 课、天气 3 课、心情 4 课、家庭相册 3 课、厨房 4 课、玩具整理 4 课、动物伙伴 4 课、身体 4 课、穿衣 3 课、位置捉迷藏 4 课、公园 3 课、交通 3 课、生日 3 课、形状 4 课、生活日程 4 课、朋友 5 课；地图展示三个难度阶段并可筛选，穿插故事、听做、图画搭建、位置搬家、节奏、表达和亲子活动，包含独立记录的动手理解及家长观察
 - [x] 绘本 (`/books`) - 首页独立入口，书架按系列列出绘本，先有 Peep Inside 系列的 Night Time（封面加 7 个跨页、18 个折页）。阅读页一屏一个跨页，进页自动朗读并逐词高亮，点句子重读；折页没翻时抖动提示，点开后读出盖片下的话，hoot、croak、tweet、rustle 用真实录音；记下读到第几页，没读完的下次接着读。顶栏可以关掉自动读（进页、翻折页都不出声，点哪句读哪句），朗读速度在 1、0.9、0.75 倍之间切换（播放时变速，不用重新生成读音），两项设置记在本机。文字按原书录入，照片里看不到的 5 句按书意补写，在 `src/data/books/night-time.json` 里标了 `added`；画在 `src/components/book/nightTimeArt.tsx`，读音和逐词时间由 `python3 tools/generate_book_audio.py night-time` 生成
+- [x] Peep Inside 系列《The Zoo》 (`/books/inside-the-zoo`) - 根据 11 张照片制作封面、7 个跨页和 13 个折页，提供 42 段英文朗读、逐词高亮和动物及环境录音。照片未拍清的 4 句在 `src/data/books/inside-the-zoo.json` 中标记为 `added`。插画在 `src/components/book/insideTheZooArt.tsx`，录音出处在 `tools/animal-sounds/README.md`
+- [x] Honey English Picture Books 系列《Where Is My Candy?》 (`/books/where-is-my-candy`) - 根据 7 张照片重绘封面和 6 个跨页，实现小狗耳朵、鳄鱼嘴巴、鸭子翅膀和宝宝围兜 4 处折页，配有 14 段英文朗读和逐词高亮。照片未拍到的 4 句折页文字在 `src/data/books/where-is-my-candy.json` 中标记为 `added`
 - [x] 课程列表页 (ThemePage) - 点主题后自选课程，标出下一课和已得星星
 - [x] 课程页面 (LessonPage) - 支持16种交互类型，完成后可直接进入同主题下一课；星级按每关错误次数计算（`src/utils/scoring.ts`），重玩保留最好成绩
 - [x] 奖励屋页面 (RewardPage) - 显示勋章和贴纸

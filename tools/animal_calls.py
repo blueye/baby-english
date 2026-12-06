@@ -34,6 +34,13 @@ CALLS = {
     "frogs": [("rana-temporaria-croaking-3-7s.flac", 0.0, 4.0)],
     "birds": [("house-sparrows-chirping.ogg", 1.55, 3.6), ("house-sparrows-chirping.ogg", 5.75, 7.0)],
     "leaves": [("rustling-leaves-5-9s.flac", 0.5, 3.0)],
+    # The Zoo
+    "munch": [("panda-eating-bamboo-13.5-16.1s.flac", 0.0, 2.6)],
+    "splash": [("water-splash-24.7-26.3s.flac", 0.0, 1.6)],
+    "monkey": [("woolly-monkey-0.7-2.0s.flac", 0.0, 1.3)],
+    "parrot": [("scarlet-macaw-6.8-12.2s.flac", 4.3, 5.4)],
+    "parrot-pair": [("scarlet-macaw-6.8-12.2s.flac", 0.0, 0.61), ("scarlet-macaw-6.8-12.2s.flac", 1.04, 1.6)],
+    "nut-crack": [("cracking-peanuts-2.6-3.5s.flac", 0.0, 0.75)],
 }
 CALL_GAP = 0.2
 # Loudness of the calls, about that of the speech clips: RMS of the sounding part, and a peak limit (dBFS)
