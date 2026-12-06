@@ -164,6 +164,12 @@ export interface UserProgress {
   completedAt?: string // Store as ISO string
 }
 
+/** 一本绘本读到哪里 */
+export interface BookProgress {
+  page: number // Last page opened, 0 is the cover
+  finished: boolean // Read to the end at least once
+}
+
 export interface UserProfile {
   id: string
   name: string
@@ -177,6 +183,7 @@ export interface UserProfile {
   practice?: PracticeRecord[] // Phonics practice per finished lesson, oldest first
   adventures?: AdventureRecord[]
   adventureCompleted?: string[]
+  books?: Record<string, BookProgress> // bookId -> reading progress
   consecutiveDays: number
   lastActiveDate?: string // Store as ISO string for persistence
 }

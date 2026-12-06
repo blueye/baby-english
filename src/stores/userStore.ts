@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { PracticeRecord, UserProfile, UserProgress } from '@/types'
+import { BookProgress, PracticeRecord, UserProfile, UserProgress } from '@/types'
 import { getNewlyEarnedBadges } from '@/data/rewards'
 import { AdventureRecord } from '@/types/adventure'
 
@@ -10,6 +10,7 @@ interface UserStore {
   updateProgress: (progress: UserProgress) => void
   recordPractice: (record: PracticeRecord) => void
   recordAdventure: (record: AdventureRecord) => void
+  recordBook: (bookId: string, page: number, finished: boolean) => void
   addCoins: (amount: number) => void
   addStars: (amount: number) => void
   addBadge: (badgeId: string) => void
@@ -88,6 +89,22 @@ export const useUserStore = create<UserStore>()(
               ...state.profile,
               adventures: [...(state.profile.adventures ?? []), record].slice(-160),
               adventureCompleted: [...new Set([...(state.profile.adventureCompleted ?? []), ...(state.profile.adventures ?? []).filter(item => item.mode === 'lesson').map(item => item.lessonId), ...(record.mode === 'lesson' ? [record.lessonId] : [])])],
+            },
+          }
+        })
+      },
+
+      recordBook: (bookId: string, page: number, finished: boolean) => {
+        set((state) => {
+          if (!state.profile) return state
+          const previous: BookProgress | undefined = state.profile.books?.[bookId]
+          return {
+            profile: {
+              ...state.profile,
+              books: {
+                ...state.profile.books,
+                [bookId]: { page, finished: finished || (previous?.finished ?? false) },
+              },
             },
           }
         })
@@ -226,6 +243,7 @@ export const useUserStore = create<UserStore>()(
               practice: [],
               adventures: [],
               adventureCompleted: [],
+              books: {},
               consecutiveDays: 1,
               lastActiveDate: new Date().toISOString(),
             },

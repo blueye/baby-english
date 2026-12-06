@@ -1,6 +1,6 @@
 # Animal call sources
 
-Recordings that tools/animal_calls.py cuts the animal calls from (segments in its CALLS), used by the Farm theme (tools/generate_farm_audio.py) and the "What Do You Hear?" theme (tools/generate_hear_audio.py). The cut calls in public/audio/s1/farm/ and public/audio/s1/hear/, and the story, song, prompt and game clips that contain them, are derived from these files and carry the same licenses.
+Recordings that tools/animal_calls.py cuts the animal calls from (segments in its CALLS), used by the Farm theme (tools/generate_farm_audio.py), the "What Do You Hear?" theme (tools/generate_hear_audio.py) and the picture book Night Time (tools/generate_book_audio.py). The cut calls in public/audio/s1/farm/, public/audio/s1/hear/ and public/audio/books/, and the story, song, prompt and game clips that contain them, are derived from these files and carry the same licenses.
 
 | File | Used for | Source | License |
 |---|---|---|---|
@@ -15,3 +15,8 @@ Recordings that tools/animal_calls.py cuts the animal calls from (segments in it
 | stallion-whinny-pone-0118468-s001.oga | horse | [Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga](https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga), by Lemasson A, Remeuf K, Trabalon M, Cuir F, Hausberger M (PLOS ONE) | CC BY 4.0 |
 | hen-announcing-egg.ogg | chicken | [Hen announcing shes lain an egg.ogg](https://commons.wikimedia.org/wiki/File:Hen_announcing_shes_lain_an_egg.ogg), by alys (PDSounds) | Public domain |
 | herd-of-goats-bleating-2.5-5.5s.flac | goat | 2.5–5.5 s of [Herd of goats bleating.ogg](https://commons.wikimedia.org/wiki/File:Herd_of_goats_bleating.ogg), by stephan (PDSounds), mixed down to mono | Public domain |
+| strix-aluco-male.oga | owl | [Strix aluco male.oga](https://commons.wikimedia.org/wiki/File:Strix_aluco_male.oga), by Vianney Bajart | CC BY-SA 4.0 |
+| single-frog-croak.oga | frog | [Single Frog Croak.oga](https://commons.wikimedia.org/wiki/File:Single_Frog_Croak.oga), by MichaeltheFox8621 | CC BY-SA 4.0 |
+| rana-temporaria-croaking-3-7s.flac | frogs | 3–7 s of [Rana temporaria croaking at Muhalnitsa, Botevgrad, Bulgaria.ogg](https://commons.wikimedia.org/wiki/File:Rana_temporaria_croaking_at_Muhalnitsa,_Botevgrad,_Bulgaria.ogg), by Dimitǎr Boevski, mixed down to mono | CC BY-SA 4.0 |
+| house-sparrows-chirping.ogg | birds | [House Sparrows chirping.ogg](https://commons.wikimedia.org/wiki/File:House_Sparrows_chirping.ogg), by QWerk | CC BY-SA 3.0 |
+| rustling-leaves-5-9s.flac | leaves | 5–9 s of [Rustling leaves (Gravity Sound).wav](https://commons.wikimedia.org/wiki/File:Rustling_leaves_(Gravity_Sound).wav), by Gravity Sound, mixed down to mono | CC BY 4.0 |

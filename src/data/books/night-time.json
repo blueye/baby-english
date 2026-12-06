@@ -1,0 +1,220 @@
+{
+    "id": "night-time",
+    "series": "peep-inside",
+    "title": { "en": "Night Time", "zh": "夜晚" },
+    "pages": [
+        {
+            "id": "cover",
+            "ink": "#FFD84D",
+            "lines": [
+                { "id": "cover", "en": "Night Time", "zh": "夜晚", "at": [150, 168, 500], "size": 76, "align": "center" }
+            ],
+            "flaps": []
+        },
+        {
+            "id": "town",
+            "ink": "#FFFFFF",
+            "lines": [
+                { "id": "town-1", "en": "At night, when the moon is up and the stars are twinkling, all the streets are quiet.", "zh": "夜里，月亮升起来，星星一闪一闪，街上静悄悄的。", "at": [26,  22,  330] },
+                { "id": "town-2", "en": "Is everybody fast asleep?", "zh": "大家都睡熟了吗？", "at": [26,  100,  330], "size": 20 },
+                { "id": "town-3", "en": "But the lights are on in this building. What's happening inside?", "zh": "可是这栋房子里还亮着灯。里面在做什么呢？", "at": [430,  22,  290] }
+            ],
+            "flaps": [
+                {
+                    "id": "window",
+                    "lines": [
+                        { "id": "town-window", "en": "A little girl is fast asleep.", "zh": "一个小女孩睡得正香。", "at": [100,  140,  150], "size": 15, "bubble": true, "added": true }
+                    ]
+                },
+                {
+                    "id": "door",
+                    "lines": [
+                        { "id": "town-door", "en": "The puppy is fast asleep too. Zzz…", "zh": "小狗也睡熟了。呼呼……", "at": [258,  140,  136], "size": 15, "bubble": true, "added": true }
+                    ]
+                },
+                {
+                    "id": "bakery",
+                    "lines": [
+                        { "id": "bakery-1", "en": "Bakers are busy working – they're…", "zh": "面包师们正忙着干活，他们在……", "at": [486, 194, 270], "size": 14, "bubble": true },
+                        { "id": "bakery-2", "en": "mixing, kneading, shaping, baking.", "zh": "搅拌、揉面、做形状、烤面包。", "at": [486, 334, 270], "size": 14, "bubble": true },
+                        { "id": "bakery-3", "en": "They're making bread for the morning.", "zh": "他们在做早上吃的面包。", "at": [486, 370, 270], "size": 14, "bubble": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "lights",
+            "ink": "#FFFFFF",
+            "lines": [
+                { "id": "lights-1", "en": "When it gets dark, the streetlights flicker on.", "zh": "天黑了，路灯一闪一闪地亮了。", "at": [24, 22, 340] },
+                { "id": "lights-2", "en": "A glow-worm lights up…", "zh": "一只萤火虫亮起来了……", "at": [16, 300, 140], "size": 15, "color": "#3A3A10", "bubble": true, "tint": "#F4F07A" },
+                { "id": "lights-3", "en": "…hoping other glow-worms will find her.", "zh": "……希望别的萤火虫能找到她。", "at": [258, 362, 130], "size": 15, "color": "#3A3A10", "bubble": true, "tint": "#F4F07A" },
+                { "id": "bats-1", "en": "Who's hanging upside down?", "zh": "谁倒挂在那里？", "at": [428, 30, 170], "size": 20, "color": "#1F2A4D" }
+            ],
+            "flaps": [
+                {
+                    "id": "glow",
+                    "lines": [
+                        { "id": "lights-moths-1", "en": "Moths flitter-flutter around them.", "zh": "飞蛾围着路灯扑扑地飞。", "at": [118, 100, 164], "size": 14, "color": "#3A3A10", "align": "center" },
+                        { "id": "lights-moths-2", "en": "They gather around any bright light they find.", "zh": "它们一找到亮光，就聚到那里。", "at": [112, 262, 180], "size": 15, "color": "#3A3A10", "align": "center" }
+                    ]
+                },
+                {
+                    "id": "bat",
+                    "lines": [
+                        { "id": "bats-2", "en": "Bats!", "zh": "是蝙蝠！", "at": [680,  140,  110], "size": 34, "color": "#1F2A4D" },
+                        { "id": "bats-3", "en": "They flit about, snatching bugs from the sky.", "zh": "它们飞来飞去，在空中抓虫子吃。", "at": [680,  186,  110], "size": 15, "color": "#1F2A4D" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "owl",
+            "ink": "#1E2E50",
+            "lines": [
+                { "id": "owl-1", "en": "Most birds go to sleep at night. But owls are awake…", "zh": "大多数鸟儿晚上都睡觉了。可是猫头鹰醒着……", "at": [22, 22, 150], "size": 15 },
+                { "id": "owl-2", "en": "Hoot!", "zh": "呼！", "at": [22, 150, 120], "size": 38, "sound": "owl" },
+                { "id": "owl-3", "en": "Their big eyes help them see in the dark.", "zh": "大眼睛让它们在黑暗里也看得见。", "at": [22, 222, 140], "size": 15 },
+                { "id": "owl-4", "en": "They swoop about listening out for rustling mice to catch.", "zh": "它们飞来飞去，仔细听哪里有老鼠沙沙响，好去抓。", "at": [22, 316, 140], "size": 15 },
+                { "id": "mice-1", "en": "Who's hiding under this leaf?", "zh": "谁藏在这片叶子下面？", "at": [430, 24, 340], "size": 20, "color": "#FFFFFF" },
+                { "id": "mice-2", "en": "rustle rustle", "zh": "沙沙，沙沙", "at": [560, 80, 200], "size": 30, "color": "#FFFFFF", "sound": "leaves" }
+            ],
+            "flaps": [
+                {
+                    "id": "leaf",
+                    "lines": [
+                        { "id": "mice-3", "en": "Mice!", "zh": "是老鼠！", "at": [500, 176, 100], "size": 34, "color": "#FFFFFF" },
+                        { "id": "mice-4", "en": "They scurry to find food at night, but hurry away from owls!", "zh": "它们夜里急急忙忙地找吃的，看见猫头鹰就赶快跑开！", "at": [610, 300, 150], "size": 15, "color": "#FFFFFF" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "fox",
+            "ink": "#2A2A3A",
+            "lines": [
+                { "id": "fox-1", "en": "Foxes come out to explore at night.", "zh": "狐狸夜里出来四处看看。", "at": [24, 24, 200] },
+                { "id": "fox-2", "en": "They sniff things that people have left outside…", "zh": "它们闻一闻人们放在外面的东西……", "at": [24, 100, 180] },
+                { "id": "frogs-1", "en": "All is quiet in the long grass.", "zh": "长长的草丛里静悄悄的。", "at": [428, 22, 340], "color": "#FFFFFF" },
+                { "id": "frogs-2", "en": "But then comes a…", "zh": "可是忽然传来一声……", "at": [428, 52, 340], "color": "#FFFFFF" },
+                { "id": "frogs-3", "en": "CROAK!", "zh": "呱！", "at": [600, 92, 170], "size": 40, "color": "#C8F07A", "sound": "frog" }
+            ],
+            "flaps": [
+                {
+                    "id": "fox",
+                    "lines": [
+                        { "id": "fox-3", "en": "…to see whether they're good to eat.", "zh": "……看看能不能吃。", "at": [236, 150, 150], "size": 16 }
+                    ]
+                },
+                {
+                    "id": "grass-left",
+                    "lines": [
+                        { "id": "frogs-4", "en": "The frogs are singing a croaky song.", "zh": "青蛙们在唱呱呱歌。", "at": [436, 176, 160], "size": 15, "color": "#FFFFFF" },
+                        { "id": "frogs-5", "en": "CROAK!", "zh": "呱！", "at": [436, 236, 120], "size": 26, "color": "#C8F07A", "sound": "frog" }
+                    ]
+                },
+                {
+                    "id": "grass-right",
+                    "lines": [
+                        { "id": "frogs-6", "en": "Others come to join them.", "zh": "别的青蛙也来一起唱。", "at": [622, 176, 160], "size": 15, "color": "#FFFFFF", "sound": "frogs" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "trains",
+            "ink": "#FFFFFF",
+            "lines": [
+                { "id": "trains-1", "en": "At night, a few trains glide quietly along the tracks.", "zh": "夜里，几列火车沿着铁轨静静地开过。", "at": [24, 20, 340] },
+                { "id": "trains-2", "en": "This train is carrying…", "zh": "这列火车运的是……", "at": [96, 166, 280], "size": 18, "onFlap": "carriage" },
+                { "id": "trains-3", "en": "What's in this one?", "zh": "这节车厢里装的是什么？", "at": [596, 186, 120], "size": 15, "color": "#1E2E50", "onFlap": "wagon", "align": "center" },
+                { "id": "trains-4", "en": "Workers fix the tracks by night.", "zh": "工人们趁夜里修铁轨。", "at": [430, 384, 190], "size": 16, "color": "#3A3A10", "bubble": true, "tint": "#F4E27A" }
+            ],
+            "flaps": [
+                {
+                    "id": "carriage",
+                    "lines": [
+                        { "id": "trains-people-1", "en": "…people! It's a sleeper train.", "zh": "……是人！这是一列卧铺火车。", "at": [86, 150, 310], "size": 17 },
+                        { "id": "trains-people-2", "en": "The passengers sleep…", "zh": "乘客们睡着了……", "at": [86, 268, 300], "size": 14 },
+                        { "id": "trains-people-3", "en": "…as the train rolls through the night.", "zh": "……火车在夜色里一路向前开。", "at": [86, 288, 300], "size": 14, "added": true }
+                    ]
+                },
+                {
+                    "id": "wagon",
+                    "lines": [
+                        { "id": "trains-oranges-1", "en": "Oranges!", "zh": "是橙子！", "at": [598,  178,  116], "size": 26 },
+                        { "id": "trains-oranges-2", "en": "The train is bringing them to be sold at a market.", "zh": "火车把它们运到市场上去卖。", "at": [596, 212, 120], "size": 12 }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "market",
+            "ink": "#2A2A3A",
+            "lines": [
+                { "id": "market-1", "en": "Before the sun rises, this market is bustling.", "zh": "太阳还没出来，这个市场就热闹起来了。", "at": [30, 18, 290], "color": "#FFFFFF" },
+                { "id": "market-2", "en": "Shopkeepers buy things to sell in their shops.", "zh": "店主们来这里买东西，拿回自己的店里卖。", "at": [30, 70, 290], "color": "#FFFFFF" },
+                { "id": "cafe-1", "en": "A delivery arrives at the early-morning breakfast café.", "zh": "送货的来到了一大早开门的早餐咖啡馆。", "at": [428, 18, 344] },
+                { "id": "cafe-2", "en": "What's being delivered?", "zh": "送来的是什么呢？", "at": [428, 68, 344], "size": 20 }
+            ],
+            "flaps": [
+                {
+                    "id": "door-left",
+                    "lines": [
+                        { "id": "market-pineapples", "en": "Pineapples a-plenty!", "zh": "菠萝多多！", "at": [56,  176,  128], "size": 14, "bubble": true, "who": "man" },
+                        { "id": "market-strawberries", "en": "Hand-picked strawberries!", "zh": "手摘的草莓！", "at": [56,  392,  140], "size": 14, "bubble": true, "who": "girl" }
+                    ]
+                },
+                {
+                    "id": "door-right",
+                    "lines": [
+                        { "id": "market-flowers", "en": "Get your fresh flowers here!", "zh": "新鲜的花，快来买！", "at": [200,  176,  124], "size": 14, "bubble": true, "who": "woman" }
+                    ]
+                },
+                {
+                    "id": "crate-1",
+                    "lines": [
+                        { "id": "cafe-lettuces", "en": "Lettuces and tomatoes…", "zh": "生菜和番茄……", "at": [482,  314,  92], "size": 13, "bubble": true }
+                    ]
+                },
+                {
+                    "id": "crate-2",
+                    "lines": [
+                        { "id": "cafe-figs", "en": "…fresh figs…", "zh": "……新鲜的无花果……", "at": [590,  314,  92], "size": 13, "bubble": true }
+                    ]
+                },
+                {
+                    "id": "crate-3",
+                    "lines": [
+                        { "id": "cafe-bread", "en": "…and warm bread from the bakery!", "zh": "……还有面包房刚烤好的面包！", "at": [698,  314,  92], "size": 13, "bubble": true, "added": true }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "morning",
+            "ink": "#1E2E50",
+            "lines": [
+                { "id": "morning-1", "en": "As the sun comes up and brightens the sky, the stars fade from sight.", "zh": "太阳升起来，天空亮了，星星看不见了。", "at": [26, 20, 340] },
+                { "id": "morning-2", "en": "People wake up and the streets are full of noisy, busy, daily life.", "zh": "人们醒来，街上又变得热热闹闹、忙忙碌碌。", "at": [26, 92, 340] },
+                { "id": "birds-1", "en": "Birds sing from treetops to welcome the day…", "zh": "鸟儿在树梢上唱歌，迎接新的一天……", "at": [428, 20, 230] },
+                { "id": "birds-2", "en": "TWEET! TWEET!", "zh": "啾啾！啾啾！", "at": [430, 84, 220], "size": 26, "color": "#E8572A", "sound": "birds" }
+            ],
+            "flaps": [
+                {
+                    "id": "shutters",
+                    "lines": [
+                        { "id": "morning-girl", "en": "Good morning! The little girl is awake.", "zh": "早上好！小女孩醒了。", "at": [26, 160, 150], "size": 15, "bubble": true, "added": true }
+                    ]
+                },
+                {
+                    "id": "hollow",
+                    "lines": [
+                        { "id": "birds-3", "en": "…and the owl goes to sleep.", "zh": "……猫头鹰要去睡觉了。", "at": [440, 300, 130], "size": 16, "bubble": true },
+                        { "id": "birds-4", "en": "Shhh. Sweet dreams, owl!", "zh": "嘘，猫头鹰，做个好梦！", "at": [440, 362, 130], "size": 16, "bubble": true }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 """
-Animal calls cut from real recordings, shared by tools/generate_farm_audio.py and
-tools/generate_hear_audio.py. A TTS voice reading "Woof! Woof!" does not sound like a
+Animal calls cut from real recordings, shared by tools/generate_farm_audio.py,
+tools/generate_hear_audio.py and tools/generate_book_audio.py. A TTS voice reading "Woof! Woof!" does not sound like a
 dog, so the calls come from the recordings in tools/animal-sounds (sources and licenses
 in its README). Requires numpy and ffmpeg on PATH.
 """
@@ -28,6 +28,12 @@ CALLS = {
     "horse": [("stallion-whinny-pone-0118468-s001.oga", 0.22, 1.7)],
     "chicken": [("hen-announcing-egg.ogg", 0.3, 1.15)],
     "goat": [("herd-of-goats-bleating-2.5-5.5s.flac", 0.53, 0.92), ("herd-of-goats-bleating-2.5-5.5s.flac", 1.88, 2.5)],
+    # Sounds of the picture book Night Time (src/data/books/night-time.json)
+    "owl": [("strix-aluco-male.oga", 0.2, 1.7), ("strix-aluco-male.oga", 5.5, 7.7)],
+    "frog": [("single-frog-croak.oga", 0.03, 0.48), ("single-frog-croak.oga", 1.22, 1.72)],
+    "frogs": [("rana-temporaria-croaking-3-7s.flac", 0.0, 4.0)],
+    "birds": [("house-sparrows-chirping.ogg", 1.55, 3.6), ("house-sparrows-chirping.ogg", 5.75, 7.0)],
+    "leaves": [("rustling-leaves-5-9s.flac", 0.5, 3.0)],
 }
 CALL_GAP = 0.2
 # Loudness of the calls, about that of the speech clips: RMS of the sounding part, and a peak limit (dBFS)
