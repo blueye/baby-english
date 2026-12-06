@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Theme Audio Generator (picnic, pudding, delivery)
-=================================================
+Theme Audio Generator (picnic, pudding, delivery, sun, shapes)
+==============================================================
 
 Generates the audio of a theme from its content file src/data/{theme}.json with
 edge-tts, using the same voices as the Water and Market themes: the teacher voice
 en-US-EmmaNeural reads words and questions, Little Bear is the child voice
-en-US-AnaNeural, Mama Bear is en-US-JennyNeural and the lion in Happy Delivery is
-en-US-GuyNeural. Requires `pip install -U edge-tts` and ffmpeg on PATH.
+en-US-AnaNeural, Mama Bear is en-US-JennyNeural, the lion in Happy Delivery is
+en-US-GuyNeural and the sun in Good Morning, Sun is en-US-AriaNeural. Requires
+`pip install -U edge-tts` and ffmpeg on PATH.
 
 Usage (from the project root):
     python3 tools/generate_theme_audio.py picnic
@@ -38,6 +39,7 @@ VOICES = {
     "bear": ("en-US-AnaNeural", "-5%"),
     "mom": ("en-US-JennyNeural", "-10%"),
     "lion": ("en-US-GuyNeural", "-5%"),
+    "sun": ("en-US-AriaNeural", "-10%"),
 }
 SAMPLE_RATE = 24000
 MIN_GAP = 0.15
@@ -108,7 +110,49 @@ def delivery(data):
     return files, dialogues
 
 
-THEMES = {"picnic": picnic, "pudding": pudding, "delivery": delivery}
+def sun(data):
+    """Names must match src/data/lessons/sun.ts; the counting clips come from the Numbers theme."""
+    files = {f"word-{word}": (word_text(word), "word") for word in [*data["words"], "morning", "moon"]}
+    for sentence in data["sentences"]:
+        files[f"line-{sentence['id']}"] = (sentence["en"], "bear")
+    for entry in data["find"]:
+        files[f"question-where-{entry['id']}"] = (entry["en"], "teacher")
+    files["question-count"] = (data["count"]["en"], "teacher")
+    files["question-how-many"] = (data["howMany"]["question"]["en"], "teacher")
+    for option in data["howMany"]["options"]:
+        if option["n"] != 5:
+            files[f"clouds-{option['n']}"] = (option["en"], "bear")
+    files["question-greet"] = (data["greet"]["question"]["en"], "teacher")
+    files["other-night"] = (data["greet"]["night"]["en"], "bear")
+    dialogues = {}
+    for scene in data["scenes"]:
+        dialogues[f"story-{scene['id']}"] = (line(scene["cue"]), line(scene["answer"]), scene["answerAt"])
+    for entry in data["home"]:
+        dialogues[f"home-{entry['id']}"] = ((data["homeQuestion"]["en"], "teacher"), (entry["en"], "bear"), None)
+    return files, dialogues
+
+
+def shapes(data):
+    """Names must match src/data/lessons/shapes.ts."""
+    files = {f"word-{word}": (word_text(word), "word") for word in data["words"]}
+    for word in data["words"]:
+        files[f"question-find-{word}"] = (f"Can you find a {word}?", "teacher")
+        files[f"question-make-{word}"] = (f"Can you make a {word}?", "teacher")
+    for scene in data["scenes"]:
+        files[f"line-{scene['id']}"] = line(scene["cue"])
+    for entry in data["objects"]:
+        files[f"line-{entry['id']}"] = (entry["en"], "bear")
+    dialogues = {}
+    for scene in data["scenes"]:
+        dialogues[f"story-{scene['id']}"] = (line(scene["cue"]), line(scene["answer"]), scene["answerAt"])
+    for entry in data["make"]:
+        dialogues[f"make-{entry['shape']}"] = ((f"Can you make a {entry['shape']}?", "teacher"), (entry["en"], "bear"), None)
+    for entry in data["objects"]:
+        dialogues[f"home-{entry['id']}"] = ((f"Can you find a {entry['shape']}?", "teacher"), (entry["en"], "bear"), None)
+    return files, dialogues
+
+
+THEMES = {"picnic": picnic, "pudding": pudding, "delivery": delivery, "sun": sun, "shapes": shapes}
 
 
 def duration(path):

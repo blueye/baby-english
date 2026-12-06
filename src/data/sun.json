@@ -1,0 +1,67 @@
+{
+    "words": ["sun", "cloud"],
+    "scenes": [
+        {
+            "id": "morning",
+            "word": "morning",
+            "card": "morning",
+            "cue": { "who": "mom", "en": "Good morning, Little Bear!", "zh": "早上好，小熊！" },
+            "answer": { "who": "bear", "en": "Good morning, Mom!", "zh": "早上好，妈妈！" },
+            "answerAt": 2.4
+        },
+        {
+            "id": "sun",
+            "word": "sun",
+            "card": "sun",
+            "cue": { "who": "bear", "en": "Good morning, sun!", "zh": "早上好，太阳！" },
+            "answer": { "who": "sun", "en": "Good morning, Little Bear!", "zh": "早上好，小熊！" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "cloud",
+            "word": "cloud",
+            "card": "cloud",
+            "cue": { "who": "mom", "en": "Look! What is that?", "zh": "看！那是什么？" },
+            "answer": { "who": "bear", "en": "It is a cloud.", "zh": "是一朵云。" },
+            "answerAt": 2.7
+        },
+        {
+            "id": "five",
+            "word": "five",
+            "card": "clouds-5",
+            "cue": { "who": "mom", "en": "How many clouds can you see?", "zh": "你能看见几朵云？" },
+            "answer": { "who": "bear", "en": "I can see five clouds.", "zh": "我能看见五朵云。" },
+            "answerAt": 2.6
+        }
+    ],
+    "sentences": [
+        { "id": "morning", "card": "morning", "en": "Good morning!", "zh": "早上好！" },
+        { "id": "sun", "card": "sun", "en": "Good morning, sun!", "zh": "早上好，太阳！" },
+        { "id": "cloud", "card": "cloud", "en": "It is a cloud.", "zh": "是一朵云。" },
+        { "id": "five", "card": "clouds-5", "en": "I can see five clouds.", "zh": "我能看见五朵云。" }
+    ],
+    "find": [
+        { "id": "sun", "card": "sun", "others": ["cloud", "moon"], "en": "Where is the sun?", "zh": "太阳在哪里？" },
+        { "id": "cloud", "card": "cloud", "others": ["sun", "moon"], "en": "Where is the cloud?", "zh": "云在哪里？" }
+    ],
+    "count": { "en": "Let's count the clouds!", "zh": "一起数一数云！" },
+    "howMany": {
+        "question": { "en": "How many clouds can you see?", "zh": "你能看见几朵云？" },
+        "options": [
+            { "n": 2, "en": "I can see two clouds.", "zh": "我能看见两朵云。" },
+            { "n": 3, "en": "I can see three clouds.", "zh": "我能看见三朵云。" },
+            { "n": 5, "en": "I can see five clouds.", "zh": "我能看见五朵云。" }
+        ]
+    },
+    "greet": {
+        "question": { "en": "What do you say in the morning?", "zh": "早上见面说什么？" },
+        "night": { "en": "Good night!", "zh": "晚安！" }
+    },
+    "homeQuestion": { "en": "What can you see?", "zh": "你能看见什么？" },
+    "homePause": 3,
+    "home": [
+        { "id": "sun", "card": "sun", "en": "I can see the sun.", "zh": "我能看见太阳。" },
+        { "id": "cloud", "card": "cloud", "en": "I can see a cloud.", "zh": "我能看见一朵云。" },
+        { "id": "five", "card": "clouds-5", "en": "I can see five clouds.", "zh": "我能看见五朵云。" }
+    ]
+}

@@ -1,0 +1,51 @@
+{
+    "words": ["circle", "diamond", "heart", "square"],
+    "zh": { "circle": "圆形", "diamond": "菱形", "heart": "心形", "square": "正方形" },
+    "scenes": [
+        {
+            "id": "circle",
+            "word": "circle",
+            "card": "make-circle",
+            "cue": { "who": "mom", "en": "Can you make a circle?", "zh": "你能比一个圆形吗？" },
+            "answer": { "who": "bear", "en": "Yes! A circle, like the clock!", "zh": "能！一个圆形，像挂钟一样！" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "diamond",
+            "word": "diamond",
+            "card": "kite",
+            "cue": { "who": "mom", "en": "Can you find a diamond?", "zh": "你能找到一个菱形吗？" },
+            "answer": { "who": "bear", "en": "Here! My kite is a diamond!", "zh": "在这儿！我的风筝是菱形的！" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "square",
+            "word": "square",
+            "card": "make-square",
+            "cue": { "who": "mom", "en": "Can you make a square?", "zh": "你能比一个正方形吗？" },
+            "answer": { "who": "bear", "en": "Yes! A square, like my sandwich!", "zh": "能！一个正方形，像我的三明治！" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "heart",
+            "word": "heart",
+            "card": "balloon",
+            "cue": { "who": "mom", "en": "Can you find a heart?", "zh": "你能找到一个心形吗？" },
+            "answer": { "who": "bear", "en": "Here is a heart. I love you, Mom!", "zh": "这儿有个心形。妈妈，我爱你！" },
+            "answerAt": 2.2
+        }
+    ],
+    "objects": [
+        { "id": "clock", "shape": "circle", "en": "The clock is a circle!", "zh": "挂钟是圆形的！" },
+        { "id": "kite", "shape": "diamond", "en": "The kite is a diamond!", "zh": "风筝是菱形的！" },
+        { "id": "balloon", "shape": "heart", "en": "The balloon is a heart!", "zh": "气球是心形的！" },
+        { "id": "sandwich", "shape": "square", "en": "The sandwich is a square!", "zh": "三明治是正方形的！" }
+    ],
+    "make": [
+        { "shape": "circle", "en": "Look! A circle!", "zh": "看！一个圆形！" },
+        { "shape": "diamond", "en": "Look! A diamond!", "zh": "看！一个菱形！" },
+        { "shape": "heart", "en": "Look! A heart!", "zh": "看！一个心形！" },
+        { "shape": "square", "en": "Look! A square!", "zh": "看！一个正方形！" }
+    ],
+    "homePause": 3
+}

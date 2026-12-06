@@ -17,6 +17,8 @@ import { numbersLessons } from './lessons/numbers'
 import { petLessons } from './lessons/pet'
 import { phonics1Lessons } from './lessons/phonics1'
 import { picnicLessons } from './lessons/picnic'
+import { sunLessons } from './lessons/sun'
+import { shapesLessons } from './lessons/shapes'
 import { puddingLessons } from './lessons/pudding'
 import { playColorsLessons } from './lessons/playcolors'
 import { seasonsLessons } from './lessons/seasons'
@@ -50,6 +52,8 @@ const LESSON_LIST: LessonConfig[] = [
   ...picnicLessons,
   ...puddingLessons,
   ...deliveryLessons,
+  ...sunLessons,
+  ...shapesLessons,
   ...phonics1Lessons,
 ]
 

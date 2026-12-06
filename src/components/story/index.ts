@@ -24,6 +24,8 @@ import * as LetsPlayWithColors from './letsPlayWithColorsScenes'
 import * as PlayColorsUnit4 from './playColorsUnit4Scenes'
 import * as Delivery from './deliveryScenes'
 import * as Picnic from './picnicScenes'
+import * as Sun from './sunScenes'
+import * as Shapes from './shapesScenes'
 import { PUDDING_SCENES } from './puddingScenes'
 import * as WhatDoYouHear from './whatDoYouHearScenes'
 import * as Zoo from './zooScenes'
@@ -103,6 +105,14 @@ export const STORY_SCENES: Record<string, React.FC> = {
     'delivery-scarf': Delivery.ScarfScene,
     'delivery-truck': Delivery.TruckScene,
     'delivery-ship': Delivery.ShipScene,
+    'sun-morning': Sun.MorningScene,
+    'sun-sun': Sun.SunScene,
+    'sun-cloud': Sun.CloudScene,
+    'sun-five': Sun.FiveScene,
+    'shapes-circle': Shapes.CircleScene,
+    'shapes-diamond': Shapes.DiamondScene,
+    'shapes-square': Shapes.SquareScene,
+    'shapes-heart': Shapes.HeartScene,
     'fun-spring': ItsFun.SpringScene,
     'fun-flowers': ItsFun.FlowersScene,
     'fun-summer': ItsFun.SummerScene,

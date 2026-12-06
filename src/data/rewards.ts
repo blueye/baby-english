@@ -492,6 +492,24 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // Sun theme stickers
+  'sticker-sun-sun': {
+    id: 'sticker-sun-sun',
+    name: '早上好，太阳',
+    image: '/images/sun/sun.svg',
+    theme: 'Sun',
+    rarity: 'common',
+  },
+
+  // Shapes theme stickers
+  'sticker-shapes-heart': {
+    id: 'sticker-shapes-heart',
+    name: '爱心形状',
+    image: '/images/shapes/heart.svg',
+    theme: 'Shapes',
+    rarity: 'common',
+  },
+
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',
     name: '章鱼小乐手',

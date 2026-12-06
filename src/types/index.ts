@@ -29,6 +29,8 @@ export type ThemeType =
   | 'Picnic'
   | 'Pudding'
   | 'Delivery'
+  | 'Sun'
+  | 'Shapes'
   | 'Phonics1'
   | 'Vehicles'
 
