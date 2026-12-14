@@ -2,6 +2,8 @@ import { BilingualText } from '@/types'
 import { Book, BookWordTimes } from '@/types/book'
 import nightTime from './night-time.json'
 import nightTimeWords from './night-time-words.json'
+import nightTime2 from './night-time-2.json'
+import nightTime2Words from './night-time-2-words.json'
 import insideTheZoo from './inside-the-zoo.json'
 import insideTheZooWords from './inside-the-zoo-words.json'
 import whereIsMyCandy from './where-is-my-candy.json'
@@ -19,13 +21,14 @@ export interface BookSeries {
 }
 
 export const BOOK_SERIES: BookSeries[] = [
-    { id: 'peep-inside', name: { en: 'Peep Inside', zh: '偷偷看里面' }, books: ['night-time', 'inside-the-zoo'] },
+    { id: 'peep-inside', name: { en: 'Peep Inside', zh: '偷偷看里面' }, books: ['night-time', 'night-time-2', 'inside-the-zoo'] },
     { id: 'honey-english', name: { en: 'Honey English Picture Books', zh: 'Honey 英语绘本' }, books: ['where-is-my-candy'] },
 ]
 
 // JSON 里的坐标推断成 number[]，与 Book 的元组类型不兼容，所以经 unknown 转换
 export const BOOKS: Record<string, { book: Book; words: BookWordTimes }> = {
     'night-time': { book: nightTime as unknown as Book, words: nightTimeWords as unknown as BookWordTimes },
+    'night-time-2': { book: nightTime2 as unknown as Book, words: nightTime2Words as unknown as BookWordTimes },
     'inside-the-zoo': { book: insideTheZoo as unknown as Book, words: insideTheZooWords as unknown as BookWordTimes },
     'where-is-my-candy': { book: whereIsMyCandy as unknown as Book, words: whereIsMyCandyWords as unknown as BookWordTimes },
 }

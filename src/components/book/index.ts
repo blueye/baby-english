@@ -1,11 +1,13 @@
 import { BookArt } from './bookKit'
 import { NIGHT_TIME_ART } from './nightTimeArt'
+import { NIGHT_TIME_2_ART } from './nightTime2Art'
 import { INSIDE_THE_ZOO_ART } from './insideTheZooArt'
 import { WHERE_IS_MY_CANDY_ART } from './whereIsMyCandyArt'
 
 /** 每本书的画，key 与 src/data/books 里的书 id 对应 */
 export const BOOK_ART: Record<string, BookArt> = {
     'night-time': NIGHT_TIME_ART,
+    'night-time-2': NIGHT_TIME_2_ART,
     'inside-the-zoo': INSIDE_THE_ZOO_ART,
     'where-is-my-candy': WHERE_IS_MY_CANDY_ART,
 }
