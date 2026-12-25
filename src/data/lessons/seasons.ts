@@ -5,12 +5,13 @@ import { CHORUS, ENDING, SONG_SEASONS, SONG_WORDS, Season } from '@/components/s
  * S1-Seasons Theme Lessons
  * ========================
  * 同步课本 Seasons 单元（故事书 It's Fun）单词卡上的 10 个词，
+ * Unit 3 的重点句型 "It is fall." / "I can see red leaves." / "Leaves are falling." 原样用作 fall、leaves 两幕的台词，
  * Unit 4 的重点句型 "It's winter. It's snowing." / "I like colorful snow." / "Oh, my! I am crying."
  * 原样用作故事最后三幕的台词。
  * Lesson 1: 看故事 —— 小熊从春天走到冬天，一幕一个词
  * Lesson 2: 认一认 —— 单词卡点读
  * Lesson 3: 听一听 —— 听问题找图片，每个词一关
- * Lesson 4: 说一说 —— 看单词卡，从三句里选出对的一句
+ * Lesson 4: 说一说 —— 看单词卡，从三句里选出对的一句，含 Unit 3、Unit 4 的重点句型
  * Lesson 5: 翻一翻 —— 翻牌配对，三轮覆盖全部单词
  * 课堂儿歌 The Seasons Song：核心词 spring, summer, fall, winter, flowers, sun, leaves, snow，
  * 重点句型 "Winter and spring, summer and fall." / "In the summer I love the sun."，
@@ -21,6 +22,8 @@ import { CHORUS, ENDING, SONG_SEASONS, SONG_WORDS, Season } from '@/components/s
  * Lesson 9: 说一说 —— 看东西选 "In the spring I love the flowers."，再看季节风景选季节特点
  * Lesson 10: 翻一翻 —— 翻牌配对，前两轮是季节和东西，第三轮把季节和它的东西配成一对
  * Lesson 11: 家庭趣味活动 —— 重看儿歌，跟着表演四季的动作，再看窗外问 "What season is it?"
+ * Unit 3 的家庭趣味活动接在最后：
+ * Lesson 12: 家庭趣味活动 —— 重看故事，先说 fall, leaves 和三句重点句，再点卡片核对
  *
  * 故事书的图片是课本单词卡的裁剪图（tools/generate_seasons_images.py），儿歌的单词卡由
  * tools/generate_seasons_song_images.cjs 渲染；音频由 tools/generate_seasons_audio.py 生成；
@@ -56,6 +59,7 @@ const WORDS: Record<string, SeasonWord> = {
 const WORD_LIST = Object.keys(WORDS)
 
 const imageOf = (word: string) => `${IMAGE}/${word}.jpg`
+const songImage = (word: string) => `${IMAGE}/song-${word}.svg`
 
 /** 另外三个季节各出一张干扰项，按目标词的序号在季节内轮转，让每关拿到不同的组合 */
 function pickDistractors(target: string): string[] {
@@ -103,12 +107,15 @@ function wordOptions(words: string[]): LessonOption[] {
     }))
 }
 
-function flashCardsStage(id: string, words: string[]): LessonStage {
+const TAP_AND_LISTEN = { en: 'Tap a card and listen', zh: '点卡片, 听一听' }
+
+function flashCardsStage(id: string, words: string[], prompt: BilingualText = TAP_AND_LISTEN): LessonStage {
     return {
         id,
         type: 'flash-cards',
-        prompt: { en: 'Tap a card and listen', zh: '点卡片, 听一听' },
+        prompt,
         options: wordOptions(words),
+        rowOf: Math.min(words.length, 5),
         feedback: feedback('Great job!', '太棒了!'),
     }
 }
@@ -142,18 +149,18 @@ const STORY: Array<{ word: string; en: string; zh: string }> = [
     { word: 'summer', en: "It's summer. It's hot!", zh: '夏天到了, 好热呀!' },
     { word: 'stream', en: 'Look! A stream. Splash, splash!', zh: '看! 一条小溪。哗啦哗啦!' },
     { word: 'fish', en: 'Fish! I see fish!', zh: '小鱼! 我看到小鱼了!' },
-    { word: 'fall', en: "It's fall!", zh: '秋天到了!' },
-    { word: 'leaves', en: 'Leaves, leaves, falling down!', zh: '树叶, 树叶, 飘下来!' },
+    { word: 'fall', en: 'It is fall.', zh: '秋天到了。' },
+    { word: 'leaves', en: 'I can see red leaves. Leaves are falling.', zh: '我看到红红的树叶。树叶飘下来了。' },
     { word: 'winter', en: "It's winter. It's snowing.", zh: '冬天到了。下雪啦。' },
     { word: 'snow', en: 'I like colorful snow.', zh: '我喜欢彩色的雪。' },
     { word: 'crying', en: 'Oh, my! I am crying.', zh: '哎呀! 我哭了。' },
 ]
 
-function storyStage(id: string): LessonStage {
+function storyStage(id: string, prompt: BilingualText = { en: "It's Fun", zh: "故事: It's Fun" }): LessonStage {
     return {
         id,
         type: 'story',
-        prompt: { en: "It's Fun", zh: "故事: It's Fun" },
+        prompt,
         scenes: STORY.map(({ word, en, zh }) => ({
             id: `fun-${word}`,
             word,
@@ -165,21 +172,29 @@ function storyStage(id: string): LessonStage {
     }
 }
 
-/** 说一说的句子，英文要与 tools/generate_seasons_audio.py 的 SENTENCES 一致 */
-const SENTENCES: Record<string, { en: string; zh: string }> = {
-    spring: { en: "It's spring.", zh: '春天到了' },
-    summer: { en: "It's summer.", zh: '夏天到了' },
-    fall: { en: "It's fall.", zh: '秋天到了' },
-    winter: { en: "It's winter.", zh: '冬天到了' },
-    snow: { en: "It's snowing.", zh: '下雪了' },
-    crying: { en: 'I am crying.', zh: '我哭了' },
+/** 说一说的句子，英文要与 tools/generate_seasons_audio.py 的 SENTENCES 一致；fall 和两句 leaves 按 Unit 3 原文 */
+const SENTENCES: Record<string, { en: string; zh: string; image: string }> = {
+    spring: { en: "It's spring.", zh: '春天到了', image: imageOf('spring') },
+    summer: { en: "It's summer.", zh: '夏天到了', image: imageOf('summer') },
+    fall: { en: 'It is fall.', zh: '秋天到了', image: imageOf('fall') },
+    'red-leaves': { en: 'I can see red leaves.', zh: '我看到红红的树叶', image: imageOf('leaves') },
+    // 课本的树叶卡是一堆落在地上的叶子，换成儿歌里叶子正往下飘的秋景
+    falling: { en: 'Leaves are falling.', zh: '树叶飘下来了', image: songImage('fall') },
+    winter: { en: "It's winter.", zh: '冬天到了', image: imageOf('winter') },
+    snow: { en: "It's snowing.", zh: '下雪了', image: imageOf('snow') },
+    crying: { en: 'I am crying.', zh: '我哭了', image: imageOf('crying') },
 }
 
-/** 每关的图片和两个错误句子；"It's winter." 和 "It's snowing." 对冬天、雪两张卡都说得通，不放在一起 */
+/**
+ * 每关的句子和两个错误句子。"It's winter." 和 "It's snowing." 对冬天、雪两张卡都说得通，不放在一起；
+ * 秋天的三句对秋景和树叶都说得通，也不互为干扰项。
+ */
 const SAY_ROUNDS: Array<[string, string[]]> = [
     ['spring', ['summer', 'winter']],
     ['summer', ['spring', 'fall']],
     ['fall', ['summer', 'winter']],
+    ['red-leaves', ['spring', 'crying']],
+    ['falling', ['snow', 'summer']],
     ['winter', ['spring', 'fall']],
     ['snow', ['summer', 'crying']],
     ['crying', ['spring', 'snow']],
@@ -191,7 +206,7 @@ function sayStage(id: string, target: string, wrong: string[]): LessonStage {
         type: 'animal-identification',
         prompt: { en: 'Look and say', zh: '看图, 选出对的句子' },
         promptAudio: `${AUDIO}/look-and-say.mp3`,
-        promptImage: imageOf(target),
+        promptImage: SENTENCES[target].image,
         options: [target, ...wrong].map((key, index) => ({
             id: `opt-${index + 1}`,
             value: key,
@@ -246,7 +261,7 @@ const PLANS: LessonPlan[] = [
     },
     {
         title: { en: 'Say It', zh: '说一说' },
-        description: { en: "It's winter. / I am crying.", zh: "看图选句子: It's winter. / I am crying." },
+        description: { en: 'It is fall. / Leaves are falling. / I am crying.', zh: '看图选句子: It is fall. / Leaves are falling. / I am crying.' },
         stages: SAY_ROUNDS.map(([word, wrong], index) => sayStage(`stage-${index + 1}`, word, wrong)),
     },
     {
@@ -259,7 +274,6 @@ const PLANS: LessonPlan[] = [
 
 // ===== 儿歌 The Seasons Song =====
 
-const songImage = (word: string) => `${IMAGE}/song-${word}.svg`
 const wordAudio = (word: string) => `${AUDIO}/word-${word}.mp3`
 const SONG_ZH: Record<string, string> = Object.fromEntries(
     SEASONS.flatMap((season) => [
@@ -483,12 +497,44 @@ const SONG_PLANS: LessonPlan[] = [
     },
 ]
 
+// ===== Unit 3 家庭趣味活动 =====
+
+const FALL_WORDS = ['fall', 'leaves']
+const FALL_SENTENCES = ['fall', 'red-leaves', 'falling']
+
+const FALL_PLANS: LessonPlan[] = [
+    {
+        title: { en: "Home Fun: It's Fall", zh: '家庭活动: 秋天到了' },
+        description: { en: 'Watch the story again, then say fall, leaves and the sentences', zh: '重看故事, 再练 fall, leaves 和三句重点句' },
+        stages: [
+            storyStage('stage-1', { en: 'Home Fun: watch the story again together', zh: '家庭趣味活动: 和孩子一起再看一遍故事' }),
+            flashCardsStage('stage-2', FALL_WORDS, { en: 'Say the word first, then tap to check.', zh: '先让孩子看图说单词, 再点卡片听一听对不对' }),
+            {
+                id: 'stage-3',
+                type: 'flash-cards',
+                prompt: { en: 'Say the sentence first, then tap to check.', zh: '先让孩子看图说句子, 再点卡片听一听对不对' },
+                options: FALL_SENTENCES.map((key, index) => ({
+                    id: `opt-${index + 1}`,
+                    value: SENTENCES[key].en,
+                    image: SENTENCES[key].image,
+                    audioUrl: `${AUDIO}/say-${key}.mp3`,
+                    correct: true,
+                })),
+                rowOf: 3,
+                feedback: feedback('Great job!', '太棒了!'),
+            },
+        ],
+        stickers: ['sticker-seasons-leaves'],
+    },
+]
+
 const UNITS: Array<{ words: readonly string[]; plans: LessonPlan[] }> = [
     { words: WORD_LIST, plans: PLANS },
     { words: SONG_WORDS, plans: SONG_PLANS },
+    { words: FALL_WORDS, plans: FALL_PLANS },
 ]
 
-/** 儿歌的课接在故事书后面，已有课程的 id 不变 */
+/** 后加的课都接在最后，已有课程的 id 不变 */
 export const seasonsLessons: LessonConfig[] = UNITS.flatMap(({ words, plans }) => plans.map((plan) => ({ plan, words }))).map(({ plan, words }, index) => ({
     id: `s1-seasons-${index + 1}`,
     level: 'S1',

@@ -14,7 +14,8 @@ Files:
   where-{w}.mp3     "Which one is spring?" / "Who is crying?" - listen and pick the picture (10)
   story-{w}.mp3     Little Bear's line in the story scene for that word (10)
   look-and-say.mp3  question of the sentence stage
-  say-{k}.mp3       "It's spring." / "I am crying." - answer options of the sentence stage (6)
+  say-{k}.mp3       "It's spring." / "Leaves are falling." - answer options of the sentence stage
+                    and sentence cards of the Unit 3 home activity (8)
 
 The Seasons Song unit (lines from src/data/seasonsSong.json):
   word-sun.mp3, where-sun.mp3   the one new word of the song
@@ -53,8 +54,8 @@ STORY_LINES = {
     "summer": "It's summer. It's hot!",
     "stream": "Look! A stream. Splash, splash!",
     "fish": "Fish! I see fish!",
-    "fall": "It's fall!",
-    "leaves": "Leaves, leaves, falling down!",
+    "fall": "It is fall.",
+    "leaves": "I can see red leaves. Leaves are falling.",
     "winter": "It's winter. It's snowing.",
     "snow": "I like colorful snow.",
     "crying": "Oh, my! I am crying.",
@@ -64,7 +65,9 @@ STORY_LINES = {
 SENTENCES = {
     "spring": "It's spring.",
     "summer": "It's summer.",
-    "fall": "It's fall.",
+    "fall": "It is fall.",
+    "red-leaves": "I can see red leaves.",
+    "falling": "Leaves are falling.",
     "winter": "It's winter.",
     "snow": "It's snowing.",
     "crying": "I am crying.",
