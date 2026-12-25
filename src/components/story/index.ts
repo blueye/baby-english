@@ -26,6 +26,7 @@ import * as Delivery from './deliveryScenes'
 import * as Picnic from './picnicScenes'
 import * as Sun from './sunScenes'
 import * as Shapes from './shapesScenes'
+import * as Bell from './bellScenes'
 import { PUDDING_SCENES } from './puddingScenes'
 import * as WhatDoYouHear from './whatDoYouHearScenes'
 import * as Zoo from './zooScenes'
@@ -113,6 +114,13 @@ export const STORY_SCENES: Record<string, React.FC> = {
     'shapes-diamond': Shapes.DiamondScene,
     'shapes-square': Shapes.SquareScene,
     'shapes-heart': Shapes.HeartScene,
+    'bell-bell': Bell.BellScene,
+    'bell-fast': Bell.FastScene,
+    'bell-slow': Bell.SlowScene,
+    'bell-high': Bell.HighScene,
+    'bell-low': Bell.LowScene,
+    'bell-here': Bell.HereScene,
+    'bell-there': Bell.ThereScene,
     'fun-spring': ItsFun.SpringScene,
     'fun-flowers': ItsFun.FlowersScene,
     'fun-summer': ItsFun.SummerScene,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Theme Audio Generator (picnic, pudding, delivery, sun, shapes)
-==============================================================
+Theme Audio Generator (picnic, pudding, delivery, sun, shapes, bell)
+====================================================================
 
 Generates the audio of a theme from its content file src/data/{theme}.json with
 edge-tts, using the same voices as the Water and Market themes: the teacher voice
@@ -19,6 +19,8 @@ A story page is two lines; the second one starts at the page's answerAt so the
 animation can act it out on time. If the first line runs longer than that, the
 second one is pushed back and a warning is printed: raise answerAt in the JSON.
 home-*.mp3 leave a pause after the question for the child to answer first.
+A line spoken by "bell" is a ring of a real sleigh bell (tools/bell_sounds.py), named
+after its entry in the theme's "rings"; a clip can chain more than two lines.
 """
 
 import asyncio
@@ -26,9 +28,12 @@ import json
 import subprocess
 import sys
 import tempfile
+from collections import namedtuple
 from pathlib import Path
 
 import edge_tts
+
+from bell_sounds import ring
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,6 +56,9 @@ FFMPEG_FILTER = (
     "adelay=30,apad=pad_dur=0.08,loudnorm=I=-16:TP=-1.5"
 )
 MP3 = ["-c:a", "libmp3lame", "-b:a", "48k"]
+
+# Start of a line given as a gap after the previous line ends, instead of a time in the clip
+After = namedtuple("After", "gap")
 # Intermediate clips stay in WAV so the slot timing is not shifted by MP3 encoder delay
 WAV = ["-c:a", "pcm_s16le"]
 
@@ -152,7 +160,34 @@ def shapes(data):
     return files, dialogues
 
 
-THEMES = {"picnic": picnic, "pudding": pudding, "delivery": delivery, "sun": sun, "shapes": shapes}
+def bell(data):
+    """Names must match src/data/lessons/bell.ts."""
+    files = {f"word-{word}": (word_text(word), "word") for word in data["words"]}
+    files["question-say"] = ("Look and say.", "teacher")
+    dialogues = {}
+    for scene in data["scenes"]:
+        steps = [line(scene["cue"]), ((scene["ring"], "bell"), scene["ringAt"])]
+        if "answer" in scene:
+            steps.append((line(scene["answer"]), scene["answerAt"]))
+        else:
+            files[f"line-{scene['id']}"] = (scene["cue"]["en"], "bear")
+        dialogues[f"story-{scene['id']}"] = steps
+    for pair in data["pairs"]:
+        files[f"pair-{pair['words'][0]}"] = (pair["line"]["en"], "bear")
+        for word in pair["words"]:
+            answer = ((data["answers"][word]["en"], "bear"), None)
+            question = (pair["question"]["en"], "teacher")
+            # Fast and slow can only be heard, so the bell rings before the question
+            if word in data["rings"]:
+                dialogues[f"home-{word}"] = [(word, "bell"), (question, After(0.4)), answer]
+            else:
+                dialogues[f"home-{word}"] = [question, answer]
+    for speed in ("fast", "slow"):
+        dialogues[f"listen-{speed}"] = [(data["listen"]["en"], "teacher"), ((speed, "bell"), After(0.4))]
+    return files, dialogues
+
+
+THEMES = {"picnic": picnic, "pudding": pudding, "delivery": delivery, "sun": sun, "shapes": shapes, "bell": bell}
 
 
 def duration(path):
@@ -163,28 +198,42 @@ def duration(path):
     return float(out.stdout.strip())
 
 
-async def synthesize(text, who, filepath, codec_args):
-    voice, rate = VOICES[who]
+async def synthesize(text, who, filepath, codec_args, rings):
     with tempfile.TemporaryDirectory() as tmp:
-        raw = Path(tmp) / "raw.mp3"
-        await edge_tts.Communicate(text, voice, rate=rate).save(str(raw))
+        if who == "bell":
+            raw = Path(tmp) / "raw.wav"
+            ring(**rings[text], wav_path=raw, sample_rate=SAMPLE_RATE)
+            audio_filter = []
+        else:
+            voice, rate = VOICES[who]
+            raw = Path(tmp) / "raw.mp3"
+            await edge_tts.Communicate(text, voice, rate=rate).save(str(raw))
+            audio_filter = ["-af", FFMPEG_FILTER]
         subprocess.run(
             ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(raw),
-             "-af", FFMPEG_FILTER, "-ar", str(SAMPLE_RATE), "-ac", "1", *codec_args, str(filepath)],
+             *audio_filter, "-ar", str(SAMPLE_RATE), "-ac", "1", *codec_args, str(filepath)],
             check=True,
         )
 
 
-def compose(name, first, second, slot, filepath):
-    """Joins the two lines with silence so that the second one starts at its slot."""
-    start = max(slot, duration(first) + MIN_GAP)
-    if start > slot + 1e-6:
-        print(f"  ! {name}: line 2 starts at {start:.2f}s instead of {slot:.2f}s")
-    pad = round((start - duration(first)) * SAMPLE_RATE)
-    end = start + duration(second)
-    graph = f"[0:a]apad=pad_len={pad}[a0];[a0][1:a]concat=n=2:v=0:a=1"
+def compose(name, clips, slots, filepath):
+    """Joins the lines with silence so that each line after the first starts at its slot: a time or After(gap)."""
+    starts, end = [0.0], duration(clips[0])
+    for i, (clip, slot) in enumerate(zip(clips[1:], slots), start=2):
+        if isinstance(slot, After):
+            start = end + slot.gap
+        else:
+            start = max(slot, end + MIN_GAP)
+            if start > slot + 1e-6:
+                print(f"  ! {name}: line {i} starts at {start:.2f}s instead of {slot:.2f}s")
+        starts.append(start)
+        end = start + duration(clip)
+    pads = [round((starts[i + 1] - starts[i] - duration(clip)) * SAMPLE_RATE) for i, clip in enumerate(clips[:-1])]
+    graph = ";".join(f"[{i}:a]apad=pad_len={pad}[a{i}]" for i, pad in enumerate(pads))
+    inputs = "".join(f"[a{i}]" for i in range(len(pads))) + f"[{len(pads)}:a]"
+    graph += f";{inputs}concat=n={len(clips)}:v=0:a=1"
     subprocess.run(
-        ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(first), "-i", str(second),
+        ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", *(arg for clip in clips for arg in ("-i", str(clip))),
          "-filter_complex", graph, "-t", f"{end + 0.5:.2f}", "-ar", str(SAMPLE_RATE), "-ac", "1", *MP3, str(filepath)],
         check=True,
     )
@@ -195,26 +244,33 @@ async def generate(theme):
     output_dir = ROOT / "public" / "audio" / "s1" / theme
     output_dir.mkdir(parents=True, exist_ok=True)
     files, dialogues = THEMES[theme](data)
+    rings = data.get("rings", {})
 
     for name, (text, who) in files.items():
         filepath = output_dir / f"{name}.mp3"
         if not filepath.exists():
-            await synthesize(text, who, filepath, MP3)
+            await synthesize(text, who, filepath, MP3, rings)
             print(f"  ✓ {filepath.name}")
 
     home_pause = data.get("homePause", 3)
     with tempfile.TemporaryDirectory() as tmp:
-        for name, (first, second, slot) in dialogues.items():
+        for name, dialogue in dialogues.items():
             filepath = output_dir / f"{name}.mp3"
             if filepath.exists():
                 continue
+            # (first line, second line, start of the second), or a list of the first line and (line, start) pairs;
+            # a start of None leaves the pause to answer in after the previous line
+            if isinstance(dialogue, tuple):
+                first, second, slot = dialogue
+                dialogue = [first, (second, slot)]
+            lines = [dialogue[0], *(entry for entry, _ in dialogue[1:])]
+            slots = [After(home_pause) if slot is None else slot for _, slot in dialogue[1:]]
             clips = []
-            for i, (text, who) in enumerate([first, second]):
+            for i, (text, who) in enumerate(lines):
                 clip = Path(tmp) / f"{name}-{i}.wav"
-                await synthesize(text, who, clip, WAV)
+                await synthesize(text, who, clip, WAV, rings)
                 clips.append(clip)
-            start = slot if slot is not None else duration(clips[0]) + home_pause
-            compose(name, *clips, start, filepath)
+            compose(name, clips, slots, filepath)
             print(f"  ✓ {filepath.name} ({duration(filepath):.2f}s)")
 
     print(f"\nDone! {len(files) + len(dialogues)} files in {output_dir}")

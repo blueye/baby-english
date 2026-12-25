@@ -517,6 +517,15 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // Bell theme stickers
+  'sticker-bell-bell': {
+    id: 'sticker-bell-bell',
+    name: '叮铃小铃铛',
+    image: '/images/bell/bell.svg',
+    theme: 'Bell',
+    rarity: 'common',
+  },
+
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',
     name: '章鱼小乐手',

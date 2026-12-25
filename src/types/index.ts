@@ -31,6 +31,7 @@ export type ThemeType =
   | 'Delivery'
   | 'Sun'
   | 'Shapes'
+  | 'Bell'
   | 'Phonics1'
   | 'Vehicles'
 

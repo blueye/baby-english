@@ -1,0 +1,53 @@
+{
+    "words": ["bell", "fast", "slow", "high", "low", "here", "there"],
+    "zh": { "bell": "铃铛", "fast": "快", "slow": "慢", "high": "高", "low": "低", "here": "这边", "there": "那边" },
+    "rings": {
+        "ring": { "count": 4, "every": 0.3 },
+        "fast": { "count": 10, "every": 0.14 },
+        "slow": { "count": 3, "every": 0.85 }
+    },
+    "scenes": [
+        {
+            "id": "bell",
+            "word": "bell",
+            "ring": "ring",
+            "cue": { "who": "mom", "en": "Look! A little bell.", "zh": "看！一个小铃铛。" },
+            "ringAt": 2.6,
+            "answer": { "who": "bear", "en": "Jingle, jingle, little bell!", "zh": "叮铃叮铃，小铃铛！" },
+            "answerAt": 4.2
+        },
+        { "id": "fast", "word": "fast", "ring": "fast", "cue": { "who": "mom", "en": "Ring it fast.", "zh": "快快地摇。" }, "ringAt": 1.5 },
+        { "id": "slow", "word": "slow", "ring": "slow", "cue": { "who": "mom", "en": "Ring it slow.", "zh": "慢慢地摇。" }, "ringAt": 1.5 },
+        { "id": "high", "word": "high", "ring": "ring", "cue": { "who": "mom", "en": "Ring it high.", "zh": "举得高高地摇。" }, "ringAt": 1.5 },
+        { "id": "low", "word": "low", "ring": "ring", "cue": { "who": "mom", "en": "Ring it low.", "zh": "放得低低地摇。" }, "ringAt": 1.5 },
+        { "id": "here", "word": "here", "ring": "ring", "cue": { "who": "mom", "en": "Ring it over here.", "zh": "在这边摇一摇。" }, "ringAt": 1.8 },
+        { "id": "there", "word": "there", "ring": "ring", "cue": { "who": "mom", "en": "Ring it over there.", "zh": "到那边摇一摇。" }, "ringAt": 1.8 }
+    ],
+    "pairs": [
+        {
+            "words": ["fast", "slow"],
+            "line": { "en": "Ring it fast. Ring it slow.", "zh": "快快地摇，慢慢地摇。" },
+            "question": { "en": "Ring it fast or slow?", "zh": "摇得快还是慢？" }
+        },
+        {
+            "words": ["high", "low"],
+            "line": { "en": "Ring it high. Ring it low.", "zh": "举高摇一摇，放低摇一摇。" },
+            "question": { "en": "Ring it high or low?", "zh": "举得高还是低？" }
+        },
+        {
+            "words": ["here", "there"],
+            "line": { "en": "Ring it over here. Ring it over there.", "zh": "在这边摇一摇，到那边摇一摇。" },
+            "question": { "en": "Ring it over here or over there?", "zh": "在这边还是那边？" }
+        }
+    ],
+    "answers": {
+        "fast": { "en": "Fast!", "zh": "快！" },
+        "slow": { "en": "Slow!", "zh": "慢！" },
+        "high": { "en": "High!", "zh": "高！" },
+        "low": { "en": "Low!", "zh": "低！" },
+        "here": { "en": "Over here!", "zh": "这边！" },
+        "there": { "en": "Over there!", "zh": "那边！" }
+    },
+    "listen": { "en": "Listen. Fast or slow?", "zh": "听一听，是快还是慢？" },
+    "homePause": 3
+}
