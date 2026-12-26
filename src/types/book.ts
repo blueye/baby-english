@@ -14,6 +14,7 @@ export interface BookLine {
     who?: string // 谁在说，默认旁白；对应 tools/generate_book_audio.py 的 VOICES
     sound?: string // 读完后接一段真实录音，见 tools/animal_calls.py 的 CALLS
     onFlap?: string // 印在这个折页正面，随折页翻开一起转走
+    count?: string // 印在页上，进页时不读，这一组东西数完了再读
     added?: boolean // 照片里看不到原文，按书意补写
 }
 
@@ -22,11 +23,19 @@ export interface BookFlap {
     lines: BookLine[] // 翻开后露出的文字
 }
 
+/** 点着数的一组东西：点一下数一个并读出数到几，数完读 count 指向这一组的句子，再读 lines */
+export interface BookCount {
+    id: string // 与画里的 counters 对应
+    lines: BookLine[] // 数完才出现的话
+    found?: boolean // 数完后把这一组圈出来，用于"哪一组有 8 个球"这类题的答案
+}
+
 export interface BookPage {
     id: string
     ink: string // 本页文字的默认颜色
     lines: BookLine[]
     flaps: BookFlap[]
+    counts?: BookCount[]
 }
 
 export interface Book {
@@ -34,6 +43,7 @@ export interface Book {
     series: string
     title: BilingualText
     pages: BookPage[]
+    numbers?: number // 点着数时最多数到几，读音是 /audio/books/{id}/number-{n}.mp3
 }
 
 /** 每句话里按空格切出的词在音频里的起止秒数，标点和破折号这类没有读音的为 null */

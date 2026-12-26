@@ -1,0 +1,218 @@
+{
+    "id": "i-count-the-toys",
+    "series": "counting",
+    "title": {
+        "en": "I Count the Toys",
+        "zh": "我来数玩具"
+    },
+    "numbers": 20,
+    "pages": [
+        {
+            "id": "cover",
+            "ink": "#7B2D8E",
+            "lines": [
+                {"id": "cover", "en": "I Count the Toys", "zh": "我来数玩具", "at": [150, 40, 500], "size": 54, "align": "center", "added": true}
+            ],
+            "flaps": []
+        },
+        {
+            "id": "one-two",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "one", "en": "one", "zh": "一", "at": [202, 46, 190], "size": 32},
+                {"id": "count-toys", "en": "I count the toys!", "zh": "我来数玩具！", "at": [40, 346, 320], "size": 25, "align": "center", "count": "n1"},
+                {"id": "count-1", "en": "I count 1 toy truck.", "zh": "我数出 1 辆玩具卡车。", "at": [40, 384, 320], "size": 25, "align": "center", "count": "n1"},
+                {"id": "two", "en": "two", "zh": "二", "at": [602, 46, 190], "size": 32},
+                {"id": "count-2", "en": "I count 2 balls.", "zh": "我数出 2 个球。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n2"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n1", "lines": []},
+                {"id": "n2", "lines": []}
+            ]
+        },
+        {
+            "id": "three-four",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "three", "en": "three", "zh": "三", "at": [202, 46, 190], "size": 32},
+                {"id": "count-3", "en": "I count 3 bears.", "zh": "我数出 3 只小熊。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n3"},
+                {"id": "four", "en": "four", "zh": "四", "at": [602, 46, 190], "size": 32},
+                {"id": "count-4", "en": "I count 4 wagons.", "zh": "我数出 4 辆小拖车。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n4"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n3", "lines": []},
+                {"id": "n4", "lines": []}
+            ]
+        },
+        {
+            "id": "five-six",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "five", "en": "five", "zh": "五", "at": [202, 46, 190], "size": 32},
+                {"id": "count-5", "en": "I count 5 robots.", "zh": "我数出 5 个机器人。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n5"},
+                {"id": "six", "en": "six", "zh": "六", "at": [602, 46, 190], "size": 32},
+                {"id": "count-6", "en": "I count 6 ducks.", "zh": "我数出 6 只小鸭子。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n6"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n5", "lines": []},
+                {"id": "n6", "lines": []}
+            ]
+        },
+        {
+            "id": "seven-eight",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "seven", "en": "seven", "zh": "七", "at": [202, 46, 190], "size": 32},
+                {"id": "count-7", "en": "I count 7 crayons.", "zh": "我数出 7 支蜡笔。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n7"},
+                {"id": "eight", "en": "eight", "zh": "八", "at": [602, 46, 190], "size": 32},
+                {"id": "count-8", "en": "I count 8 kites.", "zh": "我数出 8 只风筝。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n8"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n7", "lines": []},
+                {"id": "n8", "lines": []}
+            ]
+        },
+        {
+            "id": "nine-ten",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "nine", "en": "nine", "zh": "九", "at": [202, 46, 190], "size": 32},
+                {"id": "count-9", "en": "I count 9 horses.", "zh": "我数出 9 匹马。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n9"},
+                {"id": "ten", "en": "ten", "zh": "十", "at": [602, 46, 190], "size": 32},
+                {"id": "count-10", "en": "I count 10 dinosaurs.", "zh": "我数出 10 只恐龙。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n10"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n9", "lines": []},
+                {"id": "n10", "lines": []}
+            ]
+        },
+        {
+            "id": "eleven-twelve",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "eleven", "en": "eleven", "zh": "十一", "at": [202, 46, 190], "size": 32},
+                {"id": "count-11", "en": "I count 11 pails.", "zh": "我数出 11 个小桶。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n11"},
+                {"id": "twelve", "en": "twelve", "zh": "十二", "at": [602, 46, 190], "size": 32},
+                {"id": "count-12", "en": "I count 12 planes.", "zh": "我数出 12 架飞机。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n12"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n11", "lines": []},
+                {"id": "n12", "lines": []}
+            ]
+        },
+        {
+            "id": "thirteen-fourteen",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "thirteen", "en": "thirteen", "zh": "十三", "at": [202, 46, 190], "size": 32},
+                {"id": "count-13", "en": "I count 13 bikes.", "zh": "我数出 13 辆自行车。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n13"},
+                {"id": "fourteen", "en": "fourteen", "zh": "十四", "at": [602, 46, 190], "size": 32},
+                {"id": "count-14", "en": "I count 14 cars.", "zh": "我数出 14 辆小汽车。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n14"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n13", "lines": []},
+                {"id": "n14", "lines": []}
+            ]
+        },
+        {
+            "id": "fifteen-sixteen",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "fifteen", "en": "fifteen", "zh": "十五", "at": [202, 46, 190], "size": 32},
+                {"id": "count-15", "en": "I count 15 drums.", "zh": "我数出 15 个鼓。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n15"},
+                {"id": "sixteen", "en": "sixteen", "zh": "十六", "at": [602, 46, 190], "size": 32},
+                {"id": "count-16", "en": "I count 16 trains.", "zh": "我数出 16 列火车。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n16"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n15", "lines": []},
+                {"id": "n16", "lines": []}
+            ]
+        },
+        {
+            "id": "seventeen-eighteen",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "seventeen", "en": "seventeen", "zh": "十七", "at": [202, 46, 190], "size": 32},
+                {"id": "count-17", "en": "I count 17 boats.", "zh": "我数出 17 艘小船。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n17"},
+                {"id": "eighteen", "en": "eighteen", "zh": "十八", "at": [602, 46, 190], "size": 32},
+                {"id": "count-18", "en": "I count 18 bugs.", "zh": "我数出 18 只虫子。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n18"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n17", "lines": []},
+                {"id": "n18", "lines": []}
+            ]
+        },
+        {
+            "id": "nineteen-twenty",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "nineteen", "en": "nineteen", "zh": "十九", "at": [202, 46, 190], "size": 32},
+                {"id": "count-19", "en": "I count 19 marbles.", "zh": "我数出 19 颗弹珠。", "at": [40, 373, 320], "size": 25, "align": "center", "count": "n19"},
+                {"id": "twenty", "en": "twenty", "zh": "二十", "at": [602, 46, 190], "size": 32},
+                {"id": "count-20", "en": "I count 20 blocks.", "zh": "我数出 20 块积木。", "at": [440, 373, 320], "size": 25, "align": "center", "count": "n20"}
+            ],
+            "flaps": [],
+            "counts": [
+                {"id": "n19", "lines": []},
+                {"id": "n20", "lines": []}
+            ]
+        },
+        {
+            "id": "try-balls",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "try-balls-try", "en": "YOU TRY IT!", "zh": "你来试试！", "at": [34, 16, 200], "size": 22, "color": "#FFFFFF"},
+                {"id": "try-balls-question", "en": "Count the balls. Which group has 8 balls?", "zh": "数一数球。哪一组有 8 个球？", "at": [28, 64, 350], "size": 23}
+            ],
+            "flaps": [],
+            "counts": [
+                {
+                    "id": "balls-8",
+                    "lines": [
+                        {"id": "try-balls-balls-8", "en": "This group has 8 balls!", "zh": "这一组有 8 个球！", "at": [46, 386, 300], "size": 21, "align": "center", "bubble": true, "tint": "#E3F4D9", "added": true}
+                    ],
+                    "found": true
+                },
+                {
+                    "id": "balls-6",
+                    "lines": [
+                        {"id": "try-balls-balls-6", "en": "This group has 6 balls.", "zh": "这一组有 6 个球。", "at": [446, 386, 300], "size": 21, "align": "center", "bubble": true, "tint": "#FFF3D6", "added": true}
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "try-toys",
+            "ink": "#231F35",
+            "lines": [
+                {"id": "try-toys-try", "en": "YOU TRY IT!", "zh": "你来试试！", "at": [34, 16, 200], "size": 22, "color": "#FFFFFF"},
+                {"id": "try-toys-question", "en": "Count the toys. Which group has 12 toys?", "zh": "数一数玩具。哪一组有 12 件玩具？", "at": [28, 64, 350], "size": 23}
+            ],
+            "flaps": [],
+            "counts": [
+                {
+                    "id": "blocks-9",
+                    "lines": [
+                        {"id": "try-toys-blocks-9", "en": "This group has 9 toys.", "zh": "这一组有 9 件玩具。", "at": [46, 386, 300], "size": 21, "align": "center", "bubble": true, "tint": "#FFF3D6", "added": true}
+                    ]
+                },
+                {
+                    "id": "trucks-12",
+                    "lines": [
+                        {"id": "try-toys-trucks-12", "en": "This group has 12 toys!", "zh": "这一组有 12 件玩具！", "at": [446, 386, 300], "size": 21, "align": "center", "bubble": true, "tint": "#E3F4D9", "added": true}
+                    ],
+                    "found": true
+                }
+            ]
+        }
+    ]
+}

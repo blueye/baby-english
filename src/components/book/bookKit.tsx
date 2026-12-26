@@ -43,10 +43,21 @@ export interface PullPanel {
 
 export type Panel = FlapPanel | PullPanel
 
+/** 点着数的一样东西：Art 用画布坐标画在 (x, y, w, h) 里，阅读器把它做成按钮，点了跳一下并标上数到几 */
+export interface CountItem {
+    x: number
+    y: number
+    w: number
+    h: number
+    Art: React.FC
+}
+
 export interface PageArt {
     Base: React.FC
     /** 折页 id 对应书数据里的 flaps[].id */
     flaps: Record<string, Panel[]>
+    /** 一组组点着数的东西，id 对应书数据里的 counts[].id */
+    counters?: Record<string, CountItem[]>
 }
 
 export type BookArt = Record<string, PageArt>

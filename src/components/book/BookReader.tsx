@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Book, BookFlap, BookLine, BookWordTimes } from '@/types/book'
+import { Book, BookCount, BookFlap, BookLine, BookPage, BookWordTimes } from '@/types/book'
 import { useClipPlayer } from '@/hooks/useClipPlayer'
 import { useTranslation } from '@/stores/languageStore'
 import { READING_RATES, useBookSettings } from '@/stores/bookSettingsStore'
-import { BookArt, FlapPanel, Panel, PullPanel, landedRect, mirrorAtHinge } from './bookKit'
+import { BookArt, CountItem, FlapPanel, Panel, PullPanel, landedRect, mirrorAtHinge } from './bookKit'
 
 const W = 800
 const H = 450
@@ -154,6 +154,62 @@ function PullView({ panel, open, hint, onTap }: { panel: PullPanel; open: boolea
     )
 }
 
+/** 点着数的一样东西：点一下跳一下，数过的在右上角标上数到几 */
+function CountItemView({ item, number, onTap }: { item: CountItem; number: number | null; onTap: () => void }) {
+    const { x, y, w, h, Art } = item
+    const [taps, setTaps] = useState(0)
+    return (
+        <div
+            role="button"
+            aria-pressed={number !== null}
+            onClick={() => {
+                setTaps((n) => n + 1)
+                onTap()
+            }}
+            className="cursor-pointer touch-manipulation"
+            style={{ ...boxStyle(item), ...NO_MIN_SIZE, zIndex: 20 }}
+        >
+            <motion.div key={taps} className="absolute inset-0" initial={{ y: '0%', scale: 1 }} animate={taps ? { y: ['0%', '-14%', '0%'], scale: [1, 1.12, 1] } : undefined} transition={{ duration: 0.35 }}>
+                <svg viewBox={`${x} ${y} ${w} ${h}`} className="absolute inset-0 w-full h-full overflow-visible">
+                    <Art />
+                </svg>
+            </motion.div>
+            {number !== null && (
+                <motion.div
+                    className="absolute flex items-center justify-center rounded-full bg-[#7B2D8E] text-white font-bold shadow-md pointer-events-none"
+                    style={{ right: '-1.2cqw', top: '-1.2cqw', width: '3.6cqw', height: '3.6cqw', fontSize: '2.1cqw', border: '0.3cqw solid #FFFFFF' }}
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+                >
+                    {number}
+                </motion.div>
+            )}
+        </div>
+    )
+}
+
+/** 数完的一组是题目要找的那组时，把它圈出来 */
+function FoundRing({ items }: { items: CountItem[] }) {
+    const pad = 10
+    const left = Math.min(...items.map((item) => item.x)) - pad
+    const top = Math.min(...items.map((item) => item.y)) - pad
+    const right = Math.max(...items.map((item) => item.x + item.w)) + pad
+    const bottom = Math.max(...items.map((item) => item.y + item.h)) + pad
+    return (
+        <motion.div
+            className="pointer-events-none"
+            style={{ ...boxStyle({ x: left, y: top, w: right - left, h: bottom - top }), zIndex: 22, border: '0.6cqw solid #43A047', borderRadius: '2.5cqw', boxShadow: '0 0 2cqw rgba(67,160,71,0.6)' }}
+            initial={{ opacity: 0, scale: 1.15 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 160, damping: 14 }}
+        />
+    )
+}
+
+/** 进页时读的句子：等数完再读的不在里面 */
+const openingLines = (page: BookPage) => page.lines.filter((line) => !line.count)
+
 /** 提示手指放的位置：翻折页指中间，被子指露出来的那一截 */
 function hintPoint(panel: Panel) {
     if (panel.kind !== 'pull') return { x: panel.x + panel.w / 2, y: panel.y + panel.h / 2 }
@@ -211,6 +267,7 @@ interface BookReaderProps {
  * - 进入一页先把正文从头读一遍，读到的词加底色；点任意一句重读这一句
  * - 折页没翻开时轻轻抖动，读完后用手指提示下一个；点一下翻开并读出下面的话，点翻开的盖片合上，点露出来的地方再读一遍
  * - 被子这类盖片反过来：点一下从页边拉过来盖住，再点拉回去
+ * - 点着数的东西：点一个数一个，读出数到几并标上数字，一组数完读这一组的句子；数过的再点只重读它的数
  * - 关掉自动读后，进页和翻开折页都不出声，点哪句读哪句；朗读倍速可调，读音不用重新生成
  * - 浏览器要先点一下才能出声，所以开始前盖一层"开始读"按钮
  */
@@ -220,6 +277,9 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
     const [started, setStarted] = useState(false)
     const [ended, setEnded] = useState(false)
     const [open, setOpen] = useState<Record<string, boolean>>({})
+    // 每组按点的先后记下数过的东西；连着快点时回调里的 state 可能还是旧的，用 ref 记
+    const [counted, setCounted] = useState<Record<string, number[]>>({})
+    const countedRef = useRef<Record<string, number[]>>({})
     const [reading, setReading] = useState<{ id: string; word: number | null } | null>(null)
     const [idle, setIdle] = useState(false)
     const runRef = useRef(0)
@@ -284,7 +344,9 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
 
     useEffect(() => {
         setOpen({})
-        if (started && autoRead) void readLines(page.lines, PAGE_SETTLE_MS)
+        countedRef.current = {}
+        setCounted({})
+        if (started && autoRead) void readLines(openingLines(page), PAGE_SETTLE_MS)
         else if (started) quiet()
         onProgress(pageIndex, false)
         // 只在换页（和刚开始读）时从头读这一页
@@ -342,7 +404,7 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
         setAutoRead(!autoRead)
         // 打开时从这一页开头读起，让人听出已经切换了
         if (autoRead) quiet()
-        else void readLines(page.lines)
+        else void readLines(openingLines(page))
     }
 
     const nextRate = () => setRate(READING_RATES[(READING_RATES.indexOf(rate) + 1) % READING_RATES.length])
@@ -351,18 +413,48 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
         setEnded(false)
         if (pageIndex === 0) {
             setOpen({})
-            if (autoRead) void readLines(page.lines)
+            countedRef.current = {}
+            setCounted({})
+            if (autoRead) void readLines(openingLines(page))
         } else {
             setDirection(-1)
             setPageIndex(0)
         }
     }
 
+    const itemsOf = (count: BookCount) => pageArt.counters?.[count.id] ?? []
+    const isCounted = (count: BookCount) => (counted[count.id]?.length ?? 0) >= itemsOf(count).length
+
+    /** 数一个：读出数到几，这一组数完了再读印在页上的那句和数完才出现的话 */
+    const tapCount = (count: BookCount, index: number) => {
+        if (Date.now() - swipedAt.current < 300) return
+        const done = countedRef.current[count.id] ?? []
+        const order = done.indexOf(index)
+        const next = order >= 0 ? done : [...done, index]
+        if (order < 0) {
+            countedRef.current = { ...countedRef.current, [count.id]: next }
+            setCounted(countedRef.current)
+        }
+        const finished = order < 0 && next.length === itemsOf(count).length
+        const run = ++runRef.current
+        stop()
+        setReading(null)
+        setIdle(false)
+        void play(`/audio/books/${book.id}/number-${order >= 0 ? order + 1 : next.length}.mp3`).then(() => {
+            if (runRef.current !== run) return
+            if (finished && autoRead) void readLines([...page.lines.filter((line) => line.count === count.id), ...count.lines], LINE_GAP_MS)
+            else setIdle(true)
+        })
+    }
+
     const nextFlap = page.flaps.find((flap) => !open[flap.id])
-    const hintFlap = started && idle && !ended ? nextFlap?.id : undefined
-    const hintNext = started && idle && !ended && !nextFlap
+    const nextCount = nextFlap ? undefined : page.counts?.find((count) => !isCounted(count))
+    const hinting = started && idle && !ended
+    const hintFlap = hinting ? nextFlap?.id : undefined
+    const hintNext = hinting && !nextFlap && !nextCount
     const hintPanel = hintFlap ? pageArt.flaps[hintFlap]?.[0] : undefined
-    const hintAt = hintPanel && hintPoint(hintPanel)
+    const hintItem = hinting && nextCount ? itemsOf(nextCount).find((_, i) => !counted[nextCount.id]?.includes(i)) : undefined
+    const hintAt = hintPanel ? hintPoint(hintPanel) : hintItem && { x: hintItem.x + hintItem.w / 2, y: hintItem.y + hintItem.h / 2 }
 
     const wordOf = (line: BookLine) => (reading?.id === line.id ? reading.word : null)
 
@@ -480,6 +572,14 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
                                 )
                             )}
 
+                            {page.counts?.flatMap((count) =>
+                                itemsOf(count).map((item, i) => {
+                                    const order = counted[count.id]?.indexOf(i) ?? -1
+                                    return <CountItemView key={`${count.id}-${i}`} item={item} number={order >= 0 ? order + 1 : null} onTap={() => tapCount(count, i)} />
+                                })
+                            )}
+                            {page.counts?.filter((count) => count.found && isCounted(count)).map((count) => <FoundRing key={count.id} items={itemsOf(count)} />)}
+
                             <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 30 }}>
                                 {page.lines
                                     .filter((line) => !line.onFlap)
@@ -487,9 +587,8 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
                                         <LineText key={line.id} line={line} ink={page.ink} word={wordOf(line)} onTap={() => void readLines([line])} />
                                     ))}
                                 <AnimatePresence>
-                                    {page.flaps
-                                        .filter((flap) => open[flap.id])
-                                        .flatMap((flap) => flap.lines)
+                                    {[...page.flaps.filter((flap) => open[flap.id]), ...(page.counts ?? []).filter(isCounted)]
+                                        .flatMap((group) => group.lines)
                                         .map((line) => (
                                             <motion.div key={line.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 0.35 }}>
                                                 <LineText line={line} ink={page.ink} word={wordOf(line)} onTap={() => void readLines([line])} />

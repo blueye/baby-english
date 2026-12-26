@@ -9,6 +9,8 @@ src/data/books/{book}-words.json so the reader can light up the word being read.
 The narrator is en-US-EmmaNeural like the teacher voice of the themes; lines with a
 "who" use that speaker's voice. A line with a "sound" is followed by that real
 recording from tools/animal_calls.py, after the narrator has read the word.
+A book with "numbers": n also gets number-1.mp3 to number-n.mp3, the narrator counting
+"One." "Two." ... for the pages where the child taps things to count them.
 Requires `pip install -U edge-tts`, numpy and ffmpeg on PATH.
 
 Usage (from the project root):
@@ -39,6 +41,8 @@ VOICES = {
     "girl": ("en-US-AnaNeural", "-5%"),
 }
 SAMPLE_RATE = 24000
+NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+                "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
 # Silence kept before the first word, and the delay added after trimming
 LEAD = 0.05
 DELAY = 0.03
@@ -111,7 +115,11 @@ async def generate(book_id):
     times_path = data_dir / f"{book_id}-words.json"
     times = json.loads(times_path.read_text(encoding="utf-8")) if times_path.exists() else {}
 
-    lines = [line for page in book["pages"] for line in [*page["lines"], *(l for flap in page["flaps"] for l in flap["lines"])]]
+    lines = [
+        line
+        for page in book["pages"]
+        for line in [*page["lines"], *(l for group in [*page["flaps"], *page.get("counts", [])] for l in group["lines"])]
+    ]
     with tempfile.TemporaryDirectory() as tmp:
         for line in lines:
             filepath = output_dir / f"{line['id']}.mp3"
@@ -133,6 +141,16 @@ async def generate(book_id):
             )
             times[line["id"]] = align(line["en"], boundaries)
             print(f"  ✓ {filepath.name}")
+
+    for n in range(1, book.get("numbers", 0) + 1):
+        filepath = output_dir / f"number-{n}.mp3"
+        if filepath.exists():
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            speech = Path(tmp) / "speech.wav"
+            await speak(f"{NUMBER_WORDS[n].capitalize()}.", "narrator", speech)
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(speech), *MP3, str(filepath)], check=True)
+        print(f"  ✓ {filepath.name}")
 
     ids = {line["id"] for line in lines}
     times = {key: value for key, value in times.items() if key in ids}
