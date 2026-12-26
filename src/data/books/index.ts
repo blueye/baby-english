@@ -8,6 +8,8 @@ import insideTheZoo from './inside-the-zoo.json'
 import insideTheZooWords from './inside-the-zoo-words.json'
 import whereIsMyCandy from './where-is-my-candy.json'
 import whereIsMyCandyWords from './where-is-my-candy-words.json'
+import pullUpABlanket from './pull-up-a-blanket.json'
+import pullUpABlanketWords from './pull-up-a-blanket-words.json'
 
 /**
  * 绘本：每本书的文字在 {id}.json，读音由 `python3 tools/generate_book_audio.py {id}` 生成，
@@ -22,7 +24,7 @@ export interface BookSeries {
 
 export const BOOK_SERIES: BookSeries[] = [
     { id: 'peep-inside', name: { en: 'Peep Inside', zh: '偷偷看里面' }, books: ['night-time', 'night-time-2', 'inside-the-zoo'] },
-    { id: 'honey-english', name: { en: 'Honey English Picture Books', zh: 'Honey 英语绘本' }, books: ['where-is-my-candy'] },
+    { id: 'honey-english', name: { en: 'Honey English Picture Books', zh: 'Honey 英语绘本' }, books: ['where-is-my-candy', 'pull-up-a-blanket'] },
 ]
 
 // JSON 里的坐标推断成 number[]，与 Book 的元组类型不兼容，所以经 unknown 转换
@@ -31,4 +33,5 @@ export const BOOKS: Record<string, { book: Book; words: BookWordTimes }> = {
     'night-time-2': { book: nightTime2 as unknown as Book, words: nightTime2Words as unknown as BookWordTimes },
     'inside-the-zoo': { book: insideTheZoo as unknown as Book, words: insideTheZooWords as unknown as BookWordTimes },
     'where-is-my-candy': { book: whereIsMyCandy as unknown as Book, words: whereIsMyCandyWords as unknown as BookWordTimes },
+    'pull-up-a-blanket': { book: pullUpABlanket as unknown as Book, words: pullUpABlanketWords as unknown as BookWordTimes },
 }

@@ -4,7 +4,7 @@ import { Book, BookFlap, BookLine, BookWordTimes } from '@/types/book'
 import { useClipPlayer } from '@/hooks/useClipPlayer'
 import { useTranslation } from '@/stores/languageStore'
 import { READING_RATES, useBookSettings } from '@/stores/bookSettingsStore'
-import { BookArt, FlapPanel, landedRect, mirrorAtHinge } from './bookKit'
+import { BookArt, FlapPanel, Panel, PullPanel, landedRect, mirrorAtHinge } from './bookKit'
 
 const W = 800
 const H = 450
@@ -134,6 +134,37 @@ function PanelView({ panel, open, hint, onTap, children }: { panel: FlapPanel; o
     )
 }
 
+/** 拉过来盖住的盖片（被子）：没拉时从 hinge 那边露出一截，拉开后整块盖在矩形上，矩形外的部分剪掉 */
+function PullView({ panel, open, hint, onTap }: { panel: PullPanel; open: boolean; hint: boolean; onTap: () => void }) {
+    const { x, y, w, h, hinge, Front, peek = 0.14 } = panel
+    const axis = hinge === 'left' || hinge === 'right' ? 'x' : 'y'
+    const sign = hinge === 'right' || hinge === 'bottom' ? 1 : -1
+    const away = `${sign * (1 - peek) * 100}%`
+    const tug = `${sign * (1 - peek - 0.07) * 100}%`
+    const animate = open ? { [axis]: '0%' } : hint ? { [axis]: [away, tug, away] } : { [axis]: away }
+    const transition = !open && hint ? { duration: 1.2, repeat: Infinity, repeatDelay: 1, ease: 'easeInOut' } : { type: 'spring', stiffness: 60, damping: 15 }
+    return (
+        <div role="button" aria-pressed={open} onClick={onTap} className="cursor-pointer touch-manipulation overflow-hidden" style={{ ...boxStyle(panel), ...NO_MIN_SIZE, zIndex: 20 }}>
+            <motion.div className="absolute inset-0" initial={false} animate={animate} transition={transition}>
+                <svg viewBox={`${x} ${y} ${w} ${h}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+                    <Front />
+                </svg>
+            </motion.div>
+        </div>
+    )
+}
+
+/** 提示手指放的位置：翻折页指中间，被子指露出来的那一截 */
+function hintPoint(panel: Panel) {
+    if (panel.kind !== 'pull') return { x: panel.x + panel.w / 2, y: panel.y + panel.h / 2 }
+    const peek = panel.peek ?? 0.14
+    const { x, y, w, h, hinge } = panel
+    if (hinge === 'bottom') return { x: x + w / 2, y: y + h * (1 - peek / 2) }
+    if (hinge === 'top') return { x: x + w / 2, y: y + (h * peek) / 2 }
+    if (hinge === 'right') return { x: x + w * (1 - peek / 2), y: y + h / 2 }
+    return { x: x + (w * peek) / 2, y: y + h / 2 }
+}
+
 /**
  * 画面放多大、翻页按钮放哪：画面受高度限制时（宽屏电脑、横着的手机），两侧本来就空着，按钮放两侧；
  * 受宽度限制时（平板、竖着的手机），按钮挪进标题栏的左右两端，不占宽度也不占高度，画面用满整个宽度。
@@ -179,6 +210,7 @@ interface BookReaderProps {
  * - 一屏一个跨页；左右箭头、滑动或键盘方向键翻页
  * - 进入一页先把正文从头读一遍，读到的词加底色；点任意一句重读这一句
  * - 折页没翻开时轻轻抖动，读完后用手指提示下一个；点一下翻开并读出下面的话，点翻开的盖片合上，点露出来的地方再读一遍
+ * - 被子这类盖片反过来：点一下从页边拉过来盖住，再点拉回去
  * - 关掉自动读后，进页和翻开折页都不出声，点哪句读哪句；朗读倍速可调，读音不用重新生成
  * - 浏览器要先点一下才能出声，所以开始前盖一层"开始读"按钮
  */
@@ -330,6 +362,7 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
     const hintFlap = started && idle && !ended ? nextFlap?.id : undefined
     const hintNext = started && idle && !ended && !nextFlap
     const hintPanel = hintFlap ? pageArt.flaps[hintFlap]?.[0] : undefined
+    const hintAt = hintPanel && hintPoint(hintPanel)
 
     const wordOf = (line: BookLine) => (reading?.id === line.id ? reading.word : null)
 
@@ -433,14 +466,18 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
                                 )}
 
                             {page.flaps.map((flap) =>
-                                (pageArt.flaps[flap.id] ?? []).map((panel, i) => (
-                                    <PanelView key={`${flap.id}-${i}`} panel={panel} open={!!open[flap.id]} hint={hintFlap === flap.id} onTap={() => toggleFlap(flap)}>
-                                        {i === 0 &&
-                                            page.lines
-                                                .filter((line) => line.onFlap === flap.id)
-                                                .map((line) => <LineText key={line.id} line={line} ink={page.ink} word={wordOf(line)} within={panel} onTap={() => void readLines([line])} />)}
-                                    </PanelView>
-                                ))
+                                (pageArt.flaps[flap.id] ?? []).map((panel, i) =>
+                                    panel.kind === 'pull' ? (
+                                        <PullView key={`${flap.id}-${i}`} panel={panel} open={!!open[flap.id]} hint={hintFlap === flap.id} onTap={() => toggleFlap(flap)} />
+                                    ) : (
+                                        <PanelView key={`${flap.id}-${i}`} panel={panel} open={!!open[flap.id]} hint={hintFlap === flap.id} onTap={() => toggleFlap(flap)}>
+                                            {i === 0 &&
+                                                page.lines
+                                                    .filter((line) => line.onFlap === flap.id)
+                                                    .map((line) => <LineText key={line.id} line={line} ink={page.ink} word={wordOf(line)} within={panel} onTap={() => void readLines([line])} />)}
+                                        </PanelView>
+                                    )
+                                )
                             )}
 
                             <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 30 }}>
@@ -461,10 +498,10 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
                                 </AnimatePresence>
                             </div>
 
-                            {hintPanel && (
+                            {hintAt && (
                                 <motion.div
                                     className="pointer-events-none text-[6cqw] leading-none"
-                                    style={{ position: 'absolute', left: `${((hintPanel.x + hintPanel.w / 2) / W) * 100}%`, top: `${((hintPanel.y + hintPanel.h / 2) / H) * 100}%`, zIndex: 40 }}
+                                    style={{ position: 'absolute', left: `${(hintAt.x / W) * 100}%`, top: `${(hintAt.y / H) * 100}%`, zIndex: 40 }}
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1, y: [0, -12, 0] }}
                                     transition={{ y: { duration: 0.9, repeat: Infinity } }}

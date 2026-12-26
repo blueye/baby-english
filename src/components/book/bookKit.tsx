@@ -11,6 +11,7 @@ import React from 'react'
 export type Hinge = 'left' | 'right' | 'top' | 'bottom'
 
 export interface FlapPanel {
+    kind?: 'flap'
     x: number
     y: number
     w: number
@@ -25,10 +26,27 @@ export interface FlapPanel {
     back: string | React.FC
 }
 
+/**
+ * 被子这类从 hinge 那一边拉出来盖住整个矩形的盖片：没拉时只在那一边露出 peek（占矩形的比例）那么一截，
+ * 点一下整块拉过来，再点拉回去。正面画成盖好时的样子，透明的地方露出底下的画。
+ */
+export interface PullPanel {
+    kind: 'pull'
+    x: number
+    y: number
+    w: number
+    h: number
+    hinge: Hinge
+    peek?: number
+    Front: React.FC
+}
+
+export type Panel = FlapPanel | PullPanel
+
 export interface PageArt {
     Base: React.FC
     /** 折页 id 对应书数据里的 flaps[].id */
-    flaps: Record<string, FlapPanel[]>
+    flaps: Record<string, Panel[]>
 }
 
 export type BookArt = Record<string, PageArt>

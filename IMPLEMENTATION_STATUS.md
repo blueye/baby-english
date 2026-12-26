@@ -36,6 +36,7 @@
 - [x] Peep Inside 系列《Night Time 2》 (`/books/night-time-2`) - 根据同一组 17 张原书照片重绘封面和 7 个跨页，有独立的书架入口和阅读进度。18 处折页配有 60 段逐词高亮的英文朗读，正文沿用已校对的录音及音效，照片未拍全的 5 句在 `src/data/books/night-time-2.json` 中标记为 `added`
 - [x] Peep Inside 系列《The Zoo》 (`/books/inside-the-zoo`) - 根据 11 张照片制作封面、7 个跨页和 13 个折页，提供 42 段英文朗读、逐词高亮和动物及环境录音。照片未拍清的 4 句在 `src/data/books/inside-the-zoo.json` 中标记为 `added`。插画在 `src/components/book/insideTheZooArt.tsx`，录音出处在 `tools/animal-sounds/README.md`
 - [x] Honey English Picture Books 系列《Where Is My Candy?》 (`/books/where-is-my-candy`) - 根据 7 张照片重绘封面和 6 个跨页，实现小狗耳朵、鳄鱼嘴巴、鸭子翅膀和宝宝围兜 4 处折页，配有 14 段英文朗读和逐词高亮。照片未拍到的 4 句折页文字在 `src/data/books/where-is-my-candy.json` 中标记为 `added`
+- [x] Honey English Picture Books 系列《Pull up a Blanket》 (`/books/pull-up-a-blanket`) - 根据 6 张照片重绘封面和 5 个跨页（猎豹、小猪、大象、小狗、宝宝），配有 20 段英文朗读和逐词高亮。原书那块用丝带连着的布被子做成阅读器里新的“拉盖”盖片（`PullPanel`）：右页底部露出一截粉色爱心被子，点一下拉上来盖到下巴，再点拉回去。最后一页被布被子挡住的一句在 `src/data/books/pull-up-a-blanket.json` 中补写并标记为 `added`
 - [x] 课程列表页 (ThemePage) - 点主题后自选课程，标出下一课和已得星星
 - [x] 课程页面 (LessonPage) - 支持16种交互类型，完成后可直接进入同主题下一课；星级按每关错误次数计算（`src/utils/scoring.ts`），重玩保留最好成绩
 - [x] 奖励屋页面 (RewardPage) - 显示勋章和贴纸

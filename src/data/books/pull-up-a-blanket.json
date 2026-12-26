@@ -1,0 +1,67 @@
+{
+    "id": "pull-up-a-blanket",
+    "series": "honey-english",
+    "title": { "en": "Pull up a Blanket", "zh": "盖上小被子" },
+    "pages": [
+        {
+            "id": "cover",
+            "ink": "#B8326A",
+            "lines": [{ "id": "cover", "en": "Pull up a Blanket", "zh": "盖上小被子", "at": [180, 296, 440], "size": 50, "align": "center" }],
+            "flaps": []
+        },
+        {
+            "id": "cheetah",
+            "ink": "#2E2A3A",
+            "lines": [
+                { "id": "cheetah-1", "en": "Cheetah is having so much fun.", "zh": "猎豹玩得好开心。", "at": [20, 172, 360], "size": 23, "align": "center" },
+                { "id": "cheetah-2", "en": "“I’m happy.”", "zh": "“我好开心。”", "at": [20, 207, 360], "size": 23, "align": "center", "who": "girl" },
+                { "id": "cheetah-3", "en": "Cheetah feels sleepy.", "zh": "猎豹困了。", "at": [20, 242, 360], "size": 23, "align": "center" },
+                { "id": "cheetah-4", "en": "Please cover the cheetah with a blanket.", "zh": "请给猎豹盖上被子。", "at": [424, 186, 140], "size": 16, "color": "#FFFDF0" }
+            ],
+            "flaps": [{ "id": "cheetah-blanket", "lines": [] }]
+        },
+        {
+            "id": "pig",
+            "ink": "#2E2A3A",
+            "lines": [
+                { "id": "pig-1", "en": "Pig is eating lots of food.", "zh": "小猪吃了好多东西。", "at": [178, 46, 215], "size": 22, "color": "#2C86C8" },
+                { "id": "pig-2", "en": "“I’m full.”", "zh": "“我吃饱了。”", "at": [200, 112, 180], "size": 22, "who": "girl" },
+                { "id": "pig-3", "en": "Pig feels sleepy.", "zh": "小猪困了。", "at": [26, 322, 230], "size": 24 },
+                { "id": "pig-4", "en": "Please cover the pig with a blanket.", "zh": "请给小猪盖上被子。", "at": [548, 262, 175], "size": 16, "color": "#4A2A2E" }
+            ],
+            "flaps": [{ "id": "pig-blanket", "lines": [] }]
+        },
+        {
+            "id": "elephant",
+            "ink": "#2E2A3A",
+            "lines": [
+                { "id": "elephant-1", "en": "Elephant is taking a bath.", "zh": "大象在洗澡。", "at": [100, 40, 200], "size": 25, "align": "center", "color": "#DA9A12" },
+                { "id": "elephant-2", "en": "“I’m done.”", "zh": "“我洗好了。”", "at": [10, 318, 280], "size": 24, "align": "center", "who": "girl" },
+                { "id": "elephant-3", "en": "Elephant feels sleepy.", "zh": "大象困了。", "at": [10, 354, 280], "size": 24, "align": "center" },
+                { "id": "elephant-4", "en": "Please cover the elephant with a blanket.", "zh": "请给大象盖上被子。", "at": [478, 300, 124], "size": 16, "color": "#26324A" }
+            ],
+            "flaps": [{ "id": "elephant-blanket", "lines": [] }]
+        },
+        {
+            "id": "puppy",
+            "ink": "#2E2A3A",
+            "lines": [
+                { "id": "puppy-1", "en": "Puppy is taking a pee.", "zh": "小狗在尿尿。", "at": [30, 66, 300], "size": 23, "color": "#2C86C8" },
+                { "id": "puppy-2", "en": "“I feel good.”", "zh": "“好舒服。”", "at": [64, 101, 250], "size": 23, "who": "girl" },
+                { "id": "puppy-3", "en": "Puppy feels sleepy.", "zh": "小狗困了。", "at": [60, 330, 280], "size": 24 },
+                { "id": "puppy-4", "en": "Please cover the puppy with a blanket.", "zh": "请给小狗盖上被子。", "at": [604, 358, 150], "size": 16, "color": "#33261E" }
+            ],
+            "flaps": [{ "id": "puppy-blanket", "lines": [] }]
+        },
+        {
+            "id": "baby",
+            "ink": "#2E2A3A",
+            "lines": [
+                { "id": "baby-1", "en": "Sleep well, my baby.", "zh": "好好睡吧，我的宝贝。", "at": [20, 34, 360], "size": 25, "align": "center", "who": "woman" },
+                { "id": "baby-2", "en": "Sweet dreams.", "zh": "做个好梦。", "at": [20, 392, 360], "size": 25, "align": "center", "who": "woman" },
+                { "id": "baby-3", "en": "Please put the blanket here.", "zh": "请把小被子放在这里。", "at": [476, 350, 290], "size": 18, "align": "center", "added": true }
+            ],
+            "flaps": [{ "id": "baby-blanket", "lines": [] }]
+        }
+    ]
+}
