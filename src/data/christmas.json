@@ -1,0 +1,47 @@
+{
+    "words": ["train", "robot", "teddy bear", "Santa", "rocket"],
+    "ids": { "train": "train", "robot": "robot", "teddy bear": "teddy", "Santa": "santa", "rocket": "rocket" },
+    "zh": { "train": "火车", "robot": "机器人", "teddy": "泰迪熊", "santa": "圣诞老人", "rocket": "火箭" },
+    "question": { "who": "santa", "en": "What do you want for Christmas?", "zh": "圣诞节你想要什么？" },
+    "rings": { "sleigh": { "count": 8, "every": 0.18 } },
+    "scenes": [
+        {
+            "id": "santa",
+            "word": "Santa",
+            "ring": "sleigh",
+            "cue": { "who": "santa", "en": "Ho, ho, ho, Merry Christmas!", "zh": "呵呵呵，圣诞快乐！" },
+            "cueAt": 2.1,
+            "answer": { "who": "bear", "en": "Santa!", "zh": "圣诞老人！" },
+            "answerAt": 5.8
+        },
+        {
+            "id": "train",
+            "word": "train",
+            "cue": { "who": "santa", "en": "What do you want for Christmas?", "zh": "圣诞节你想要什么？" },
+            "answer": { "who": "bear", "en": "I want a train.", "zh": "我想要一列火车。" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "robot",
+            "word": "robot",
+            "cue": { "who": "santa", "en": "What do you want for Christmas?", "zh": "圣诞节你想要什么？" },
+            "answer": { "who": "bear", "en": "I want a robot.", "zh": "我想要一个机器人。" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "teddy",
+            "word": "teddy bear",
+            "cue": { "who": "santa", "en": "What do you want for Christmas?", "zh": "圣诞节你想要什么？" },
+            "answer": { "who": "bear", "en": "I want a teddy bear.", "zh": "我想要一只泰迪熊。" },
+            "answerAt": 2.2
+        },
+        {
+            "id": "rocket",
+            "word": "rocket",
+            "cue": { "who": "santa", "en": "What do you want for Christmas?", "zh": "圣诞节你想要什么？" },
+            "answer": { "who": "bear", "en": "I want a rocket.", "zh": "我想要一枚火箭。" },
+            "answerAt": 2.2
+        }
+    ],
+    "homePause": 3
+}

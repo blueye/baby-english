@@ -32,6 +32,7 @@ export type ThemeType =
   | 'Sun'
   | 'Shapes'
   | 'Bell'
+  | 'Christmas'
   | 'Phonics1'
   | 'Vehicles'
 
@@ -125,6 +126,7 @@ export interface LessonStage {
   finale?: { text: BilingualText; audioUrl: string } // Closing line of photo-tap, count-tap, paint and shopping-list
   revealImage?: string // For paint: the colored picture shown after the right pot is picked
   listSize?: number // For shopping-list: how many things go on the list (default 3)
+  listTitle?: BilingualText // For shopping-list: heading of the list, e.g. a wish list to Santa (default "My shopping list")
   rowOf?: number // For flash-cards: cards per row on wide screens (2, 3, 4 or 5, default 5), e.g. a letter and its three keywords
   labels?: 'hide' | 'quiet' // For listen-tap, find-all and memory-match: 'hide' drops the words under the pictures when they would give the answer away; 'quiet' shows them small and gray for the grown-up (find-all adds a button to hide them)
   graphemes?: Grapheme[] // For blend and build-word: the sounds of the word in order

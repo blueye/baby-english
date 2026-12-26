@@ -27,6 +27,7 @@ import * as Picnic from './picnicScenes'
 import * as Sun from './sunScenes'
 import * as Shapes from './shapesScenes'
 import * as Bell from './bellScenes'
+import * as Christmas from './christmasScenes'
 import { PUDDING_SCENES } from './puddingScenes'
 import * as WhatDoYouHear from './whatDoYouHearScenes'
 import * as Zoo from './zooScenes'
@@ -121,6 +122,11 @@ export const STORY_SCENES: Record<string, React.FC> = {
     'bell-low': Bell.LowScene,
     'bell-here': Bell.HereScene,
     'bell-there': Bell.ThereScene,
+    'christmas-santa': Christmas.SantaScene,
+    'christmas-train': Christmas.TrainScene,
+    'christmas-robot': Christmas.RobotScene,
+    'christmas-teddy': Christmas.TeddyScene,
+    'christmas-rocket': Christmas.RocketScene,
     'fun-spring': ItsFun.SpringScene,
     'fun-flowers': ItsFun.FlowersScene,
     'fun-summer': ItsFun.SummerScene,

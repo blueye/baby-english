@@ -39,6 +39,7 @@ export const S1_THEMES: ThemeInfo[] = [
     { id: 'sun', nameKey: 'theme.sun', icon: '☀️', lessons: 6 },
     { id: 'shapes', nameKey: 'theme.shapes', icon: '🔷', lessons: 7 },
     { id: 'bell', nameKey: 'theme.bell', icon: '🔔', lessons: 7 },
+    { id: 'christmas', nameKey: 'theme.christmas', icon: '🎅', lessons: 7 },
 ]
 
 /** 自然拼读是单独的一条线（/phonics 页面）；课程设计见 docs/phonics-curriculum.md */

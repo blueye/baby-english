@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Card image generator for the themes whose cards live in tools/{theme}-cards.tsx
- * (picnic, pudding, delivery, sun, shapes, bell). Renders each card from the same React components
+ * (picnic, pudding, delivery, sun, shapes, bell, christmas). Renders each card from the same React components
  * the story animation uses, to public/images/{theme}/*.svg.
  *
  * Usage (from the project root):

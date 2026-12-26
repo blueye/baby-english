@@ -526,6 +526,15 @@ export const STICKERS: Record<string, StickerConfig> = {
     rarity: 'common',
   },
 
+  // Christmas theme stickers
+  'sticker-christmas-santa': {
+    id: 'sticker-christmas-santa',
+    name: '圣诞老人',
+    image: '/images/christmas/santa.svg',
+    theme: 'Christmas',
+    rarity: 'common',
+  },
+
   'sticker-animalband-octopus': {
     id: 'sticker-animalband-octopus',
     name: '章鱼小乐手',

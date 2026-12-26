@@ -13,7 +13,8 @@ interface ShoppingListProps {
 /**
  * ShoppingList Component（写清单）
  *
- * - 右边摆着可以挑的东西，点一样就读出小熊的话（"I want a red car!"），并写到左边的购物清单上
+ * - 右边摆着可以挑的东西，点一样就读出小熊的话（"I want a red car!"），并写到左边的购物清单上；
+ *   清单标题可以用 stage.listTitle 换掉，比如写给圣诞老人的愿望单
  * - 清单写满 listSize 样后读结束语（stage.finale），出现"下一步"；点清单上的东西可以拿掉重挑
  * - 自己挑，没有对错，本关不计分
  */
@@ -30,6 +31,7 @@ const ShoppingList: React.FC<ShoppingListProps> = ({ stage, onComplete }) => {
     const options = stage.options || []
     const size = stage.listSize ?? 3
     const promptText = getLocalizedText(stage.prompt, language)
+    const listTitle = stage.listTitle ? getLocalizedText(stage.listTitle, language) : `📝 ${t('myShoppingList')}`
     const full = list.length === size
 
     useEffect(() => {
@@ -75,7 +77,7 @@ const ShoppingList: React.FC<ShoppingListProps> = ({ stage, onComplete }) => {
             <div className="flex w-full max-w-5xl flex-col items-center gap-6 md:flex-row md:items-start">
                 {/* The list */}
                 <div className="w-full max-w-xs flex-shrink-0 rounded-3xl border-4 border-yellow-300 bg-yellow-50 p-4 shadow-lg">
-                    <div className="mb-3 text-center text-2xl font-bold text-yellow-800">📝 {t('myShoppingList')}</div>
+                    <div className="mb-3 text-center text-2xl font-bold text-yellow-800">{listTitle}</div>
                     <div className="flex flex-col gap-3">
                         {Array.from({ length: size }, (_, i) => {
                             const option = options.find((item) => item.id === list[i])

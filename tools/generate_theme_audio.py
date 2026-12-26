@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Theme Audio Generator (picnic, pudding, delivery, sun, shapes, bell)
-====================================================================
+Theme Audio Generator (picnic, pudding, delivery, sun, shapes, bell, christmas)
+===============================================================================
 
 Generates the audio of a theme from its content file src/data/{theme}.json with
 edge-tts, using the same voices as the Water and Market themes: the teacher voice
 en-US-EmmaNeural reads words and questions, Little Bear is the child voice
 en-US-AnaNeural, Mama Bear is en-US-JennyNeural, the lion in Happy Delivery is
-en-US-GuyNeural and the sun in Good Morning, Sun is en-US-AriaNeural. Requires
+en-US-GuyNeural, the sun in Good Morning, Sun is en-US-AriaNeural and Santa is
+en-US-ChristopherNeural. Requires
 `pip install -U edge-tts` and ffmpeg on PATH.
 
 Usage (from the project root):
@@ -45,6 +46,7 @@ VOICES = {
     "mom": ("en-US-JennyNeural", "-10%"),
     "lion": ("en-US-GuyNeural", "-5%"),
     "sun": ("en-US-AriaNeural", "-10%"),
+    "santa": ("en-US-ChristopherNeural", "-15%"),
 }
 SAMPLE_RATE = 24000
 MIN_GAP = 0.15
@@ -187,7 +189,26 @@ def bell(data):
     return files, dialogues
 
 
-THEMES = {"picnic": picnic, "pudding": pudding, "delivery": delivery, "sun": sun, "shapes": shapes, "bell": bell}
+def christmas(data):
+    """Names must match src/data/lessons/christmas.ts."""
+    files = {f"word-{data['ids'][word]}": (word_text(word), "word") for word in data["words"]}
+    files["question-say"] = ("Look and say.", "teacher")
+    files["line-ask"] = line(data["question"])
+    dialogues = {}
+    for scene in data["scenes"]:
+        files[f"line-{scene['id']}"] = (scene["answer"]["en"], "bear")
+        answer = (line(scene["answer"]), scene["answerAt"])
+        if "ring" in scene:
+            # Santa arrives on the sleigh bells, then greets
+            dialogues[f"story-{scene['id']}"] = [(scene["ring"], "bell"), (line(scene["cue"]), scene["cueAt"]), answer]
+            files["line-merry"] = line(scene["cue"])
+        else:
+            dialogues[f"story-{scene['id']}"] = [line(scene["cue"]), answer]
+            dialogues[f"home-{scene['id']}"] = [(data["question"]["en"], "teacher"), ((scene["answer"]["en"], "bear"), None)]
+    return files, dialogues
+
+
+THEMES = {"picnic": picnic, "pudding": pudding, "delivery": delivery, "sun": sun, "shapes": shapes, "bell": bell, "christmas": christmas}
 
 
 def duration(path):
