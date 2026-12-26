@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Book, BookCount, BookFlap, BookLine, BookPage, BookWordTimes } from '@/types/book'
 import { useClipPlayer } from '@/hooks/useClipPlayer'
-import { useTranslation } from '@/stores/languageStore'
+import { getLocalizedText, useTranslation } from '@/stores/languageStore'
 import { READING_RATES, useBookSettings } from '@/stores/bookSettingsStore'
-import { BookArt, CountItem, FlapPanel, Panel, PullPanel, landedRect, mirrorAtHinge } from './bookKit'
+import { BookArt, CountItem, FlapPanel, Panel, PullPanel, TapPanel, landedRect, mirrorAtHinge } from './bookKit'
 
 const W = 800
 const H = 450
@@ -151,6 +151,25 @@ function PullView({ panel, open, hint, onTap }: { panel: PullPanel; open: boolea
                 </svg>
             </motion.div>
         </div>
+    )
+}
+
+function TapView({ panel, open, onTap }: { panel: TapPanel; open: boolean; onTap: () => void }) {
+    const { x, y, w, h, Art, label } = panel
+    const { language } = useTranslation()
+    return (
+        <button
+            type="button"
+            aria-label={getLocalizedText(label, language)}
+            aria-pressed={open}
+            onClick={onTap}
+            className="cursor-pointer touch-manipulation rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-indigo-700"
+            style={{ ...boxStyle(panel), ...NO_MIN_SIZE, zIndex: 20 }}
+        >
+            <svg aria-hidden="true" viewBox={`${x} ${y} ${w} ${h}`} className="pointer-events-none absolute inset-0 w-full h-full">
+                <Art open={open} />
+            </svg>
+        </button>
     )
 }
 
@@ -390,10 +409,14 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
         return () => window.removeEventListener('keydown', onKey)
     }, [go])
 
-    const toggleFlap = (flap: BookFlap) => {
+    const toggleFlap = (flap: BookFlap, direct = false) => {
         const now = Date.now()
-        if (now - toggledAt.current < TOGGLE_GUARD_MS || now - swipedAt.current < 300) return
-        toggledAt.current = now
+        if (now - swipedAt.current < 300 || (!direct && now - toggledAt.current < TOGGLE_GUARD_MS)) return
+        if (!direct) toggledAt.current = now
+        if (direct && flap.lines.length === 0) {
+            setOpen((current) => ({ ...current, [flap.id]: !current[flap.id] }))
+            return
+        }
         const opening = !open[flap.id]
         setOpen((current) => ({ ...current, [flap.id]: opening }))
         if (opening && autoRead) void readLines(flap.lines, FLAP_OPEN_MS)
@@ -552,7 +575,7 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
                             {page.flaps
                                 .filter((flap) => open[flap.id])
                                 .flatMap((flap) =>
-                                    (pageArt.flaps[flap.id] ?? []).map((panel, i) => (
+                                    (pageArt.flaps[flap.id] ?? []).map((panel, i) => panel.kind !== 'tap' && (
                                         <div key={`${flap.id}-${i}`} role="button" className="cursor-pointer" style={{ ...boxStyle(panel), ...NO_MIN_SIZE, zIndex: 15 }} onClick={() => void readLines(flap.lines)} />
                                     ))
                                 )}
@@ -561,6 +584,8 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
                                 (pageArt.flaps[flap.id] ?? []).map((panel, i) =>
                                     panel.kind === 'pull' ? (
                                         <PullView key={`${flap.id}-${i}`} panel={panel} open={!!open[flap.id]} hint={hintFlap === flap.id} onTap={() => toggleFlap(flap)} />
+                                    ) : panel.kind === 'tap' ? (
+                                        <TapView key={`${flap.id}-${i}`} panel={panel} open={!!open[flap.id]} onTap={() => toggleFlap(flap, true)} />
                                     ) : (
                                         <PanelView key={`${flap.id}-${i}`} panel={panel} open={!!open[flap.id]} hint={hintFlap === flap.id} onTap={() => toggleFlap(flap)}>
                                             {i === 0 &&

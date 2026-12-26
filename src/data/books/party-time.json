@@ -1,0 +1,93 @@
+{
+    "id": "party-time",
+    "series": "ah-physics",
+    "title": { "en": "Party Time", "zh": "派对时间" },
+    "pages": [
+        {
+            "id": "cover",
+            "ink": "#FFF6D8",
+            "lines": [
+                { "id": "cover", "en": "Party Time", "zh": "派对时间", "at": [335, 126, 425], "size": 70, "align": "center" }
+            ],
+            "flaps": []
+        },
+        {
+            "id": "share-cake",
+            "ink": "#263D38",
+            "lines": [
+                { "id": "cake-party", "en": "It’s party time!", "zh": "派对开始啦！", "at": [29, 38, 342], "size": 27 },
+                { "id": "cake-fun", "en": "Parties are great fun.", "zh": "派对真好玩。", "at": [29, 76, 342], "size": 22 },
+                { "id": "cake-question", "en": "How do we share the cake?", "zh": "我们怎么分蛋糕呢？", "at": [431, 38, 345], "size": 23 },
+                { "id": "cake-answer", "en": "We cut it into pieces.", "zh": "我们把它切成一片一片。", "at": [431, 76, 345], "size": 22 }
+            ],
+            "flaps": [
+                { "id": "cake-knife", "lines": [] }
+            ]
+        },
+        {
+            "id": "solids",
+            "ink": "#263D38",
+            "lines": [
+                { "id": "round-plate", "en": "The cake is round on the round plate.", "zh": "蛋糕放在圆盘里，还是圆的。", "at": [429, 31, 345], "size": 20 },
+                { "id": "square-plate", "en": "The cake is round on the square plate.", "zh": "蛋糕放在方盘里，还是圆的。", "at": [429, 88, 345], "size": 20 },
+                { "id": "heart-plate", "en": "The cake is round on the heart-shaped plate.", "zh": "蛋糕放在心形盘里，还是圆的。", "at": [429, 145, 345], "size": 20 },
+                { "id": "solids-note", "en": "Solids can be touched and seen. They stay the same shape, whatever container they are in.", "zh": "固体看得见，也摸得着。无论放进什么容器，它们的形状都不变。", "at": [32, 331, 336], "size": 19, "bubble": true, "tint": "#FFF5D9" }
+            ],
+            "flaps": []
+        },
+        {
+            "id": "share-juice",
+            "ink": "#263D38",
+            "lines": [
+                { "id": "juice-party", "en": "More fun at the party!", "zh": "派对上还有更多好玩的事！", "at": [29, 38, 346], "size": 26 },
+                { "id": "juice-question", "en": "How do we share the juice?", "zh": "我们怎么分果汁呢？", "at": [29, 76, 346], "size": 22 },
+                { "id": "juice-answer", "en": "We pour it into glasses.", "zh": "我们把果汁倒进杯子里。", "at": [430, 58, 344], "size": 23 }
+            ],
+            "flaps": [
+                { "id": "serve-straight-glass", "lines": [] },
+                { "id": "serve-wavy-glass", "lines": [] },
+                { "id": "serve-round-glass", "lines": [] }
+            ]
+        },
+        {
+            "id": "liquids",
+            "ink": "#263D38",
+            "lines": [
+                { "id": "wavy-glass", "en": "The juice is wavy in the wavy glass.", "zh": "果汁装在波浪形杯子里，就变成了波浪形。", "at": [28, 289, 354], "size": 20 },
+                { "id": "straight-glass", "en": "The juice is straight in the straight glass.", "zh": "果汁装在直筒杯里，两侧就是直直的。", "at": [28, 333, 354], "size": 20 },
+                { "id": "round-glass", "en": "The juice is round in the round glass.", "zh": "果汁装在圆杯里，就变成了圆形。", "at": [28, 395, 354], "size": 20 },
+                { "id": "liquids-note", "en": "Liquids can be seen, but we can’t hold them in our hands. They take the shape of the container they are in.", "zh": "液体看得见，却不能用手抓住。它们会变成容器的形状。", "at": [424, 39, 350], "size": 18, "bubble": true, "tint": "#FFF5D9" }
+            ],
+            "flaps": [
+                { "id": "fill-wavy-glass", "lines": [] },
+                { "id": "fill-straight-glass", "lines": [] },
+                { "id": "fill-round-glass", "lines": [] }
+            ]
+        },
+        {
+            "id": "gases",
+            "ink": "#263D38",
+            "lines": [
+                { "id": "balloon-party", "en": "This party is such fun!", "zh": "这个派对真有趣！", "at": [29, 33, 343], "size": 25 },
+                { "id": "balloon-question", "en": "How do we blow up the balloons?", "zh": "我们怎么把气球吹起来？", "at": [29, 70, 350], "size": 21 },
+                { "id": "balloon-answer", "en": "We fill them with gas.", "zh": "我们往气球里充气。", "at": [29, 110, 343], "size": 22 },
+                { "id": "gases-note", "en": "Gases can’t be seen, or held in our hands. They take the shape of the container, and spread out to fill it.", "zh": "气体看不见，也不能用手抓住。它们会变成容器的形状，并散开充满整个容器。", "at": [430, 326, 340], "size": 19, "bubble": true, "tint": "#FFF5D9" }
+            ],
+            "flaps": [
+                { "id": "inflate-balloon", "lines": [] }
+            ]
+        },
+        {
+            "id": "float",
+            "ink": "#263D38",
+            "lines": [
+                { "id": "float-away", "en": "Up, up and away!", "zh": "飞呀，飞呀，飞上天啦！", "at": [30, 327, 326], "size": 26 },
+                { "id": "float-gas", "en": "The gas fills the balloons and makes them float.", "zh": "气体充满气球，让它们飘了起来。", "at": [30, 368, 334], "size": 22 },
+                { "id": "ice-note", "en": "Ice is solid. Heat makes it turn into a liquid (water) and then into a gas (steam).", "zh": "冰是固体。加热会让冰变成液体（水），接着变成气体（水蒸气）。", "at": [430, 343, 340], "size": 19, "bubble": true, "tint": "#FFF5D9" }
+            ],
+            "flaps": [
+                { "id": "float-balloon", "lines": [] }
+            ]
+        }
+    ]
+}

@@ -32,13 +32,15 @@ const BookshelfPage: React.FC = () => {
                             {series.books.map((id, i) => {
                                 const { book } = BOOKS[id]
                                 const cover = book.pages[0]
-                                const Cover = BOOK_ART[id][cover.id].Base
+                                const art = BOOK_ART[id]
+                                const Cover = art[cover.id].Base
                                 const titleLine = cover.lines.find((line) => line.en === book.title.en)
                                 const [titleX, titleY, titleWidth] = titleLine?.at ?? [0, 168, 800]
                                 const titleSize = titleLine?.size ?? 76
                                 const state = progress?.[id]
                                 const flaps = book.pages.reduce((sum, page) => sum + page.flaps.length, 0)
-                                const status = state?.finished ? `✓ ${t('bookFinished')}` : state && state.page > 0 ? t('bookContinue').replace('{n}', String(state.page + 1)) : t('bookFlaps').replace('{n}', String(flaps))
+                                const hasTap = Object.values(art).some((page) => Object.values(page.flaps).flat().some((panel) => panel.kind === 'tap'))
+                                const status = state?.finished ? `✓ ${t('bookFinished')}` : state && state.page > 0 ? t('bookContinue').replace('{n}', String(state.page + 1)) : t(hasTap ? 'bookInteractions' : 'bookFlaps').replace('{n}', String(flaps))
                                 return (
                                     <motion.button
                                         key={id}

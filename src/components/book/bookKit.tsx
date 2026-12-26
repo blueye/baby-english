@@ -1,4 +1,5 @@
 import React from 'react'
+import type { BilingualText } from '@/types'
 
 /**
  * 绘本画面的约定和共用小件。
@@ -41,7 +42,17 @@ export interface PullPanel {
     Front: React.FC
 }
 
-export type Panel = FlapPanel | PullPanel
+export interface TapPanel {
+    kind: 'tap'
+    x: number
+    y: number
+    w: number
+    h: number
+    label: BilingualText
+    Art: React.FC<{ open: boolean }>
+}
+
+export type Panel = FlapPanel | PullPanel | TapPanel
 
 /** 点着数的一样东西：Art 用画布坐标画在 (x, y, w, h) 里，阅读器把它做成按钮，点了跳一下并标上数到几 */
 export interface CountItem {
