@@ -79,6 +79,17 @@ function LineText({ line, ink, word, onTap, within = CANVAS }: { line: BookLine;
 
 function PanelView({ panel, open, hint, onTap, children }: { panel: FlapPanel; open: boolean; hint: boolean; onTap: () => void; children?: React.ReactNode }) {
     const { x, y, w, h, hinge, Front, back } = panel
+    const { language } = useTranslation()
+    const label = getLocalizedText(panel.label, language)
+    const keyboard = label ? {
+        'aria-label': label,
+        tabIndex: 0,
+        onKeyDown: (event: React.KeyboardEvent) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return
+            event.preventDefault()
+            if (!event.repeat) onTap()
+        },
+    } : {}
     const axis = hinge === 'left' || hinge === 'right' ? 'rotateY' : 'rotateX'
     // 左、下合页取负角，各边都朝读者翻起来
     const sign = hinge === 'left' || hinge === 'bottom' ? -1 : 1
@@ -103,7 +114,7 @@ function PanelView({ panel, open, hint, onTap, children }: { panel: FlapPanel; o
     return (
         <>
             {flat && (
-                <div role="button" aria-pressed onClick={onTap} className="cursor-pointer touch-manipulation" style={{ ...boxStyle(landed), ...NO_MIN_SIZE, zIndex: 25 }}>
+                <div role="button" aria-pressed onClick={onTap} {...keyboard} className="cursor-pointer touch-manipulation" style={{ ...boxStyle(landed), ...NO_MIN_SIZE, zIndex: 25 }}>
                     {backArt}
                 </div>
             )}
@@ -111,6 +122,7 @@ function PanelView({ panel, open, hint, onTap, children }: { panel: FlapPanel; o
                 role="button"
                 aria-pressed={open}
                 aria-hidden={flat}
+                {...keyboard}
                 onClick={onTap}
                 className="cursor-pointer touch-manipulation"
                 style={{ ...boxStyle(panel), ...NO_MIN_SIZE, transformOrigin: origin, transformStyle: 'preserve-3d', zIndex: open ? 25 : 20, visibility: flat ? 'hidden' : 'visible' }}
@@ -228,6 +240,8 @@ function FoundRing({ items }: { items: CountItem[] }) {
 
 /** 进页时读的句子：等数完再读的不在里面 */
 const openingLines = (page: BookPage) => page.lines.filter((line) => !line.count)
+
+const isCovered = (line: BookLine, open: Record<string, boolean>) => !!line.coveredBy && open[line.coveredBy]
 
 /** 提示手指放的位置：翻折页指中间，被子指露出来的那一截 */
 function hintPoint(panel: Panel) {
@@ -425,9 +439,14 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
 
     const toggleAutoRead = () => {
         setAutoRead(!autoRead)
-        // 打开时从这一页开头读起，让人听出已经切换了
-        if (autoRead) quiet()
-        else void readLines(openingLines(page))
+        if (autoRead) {
+            quiet()
+            return
+        }
+        const lines = openingLines(page)
+        const coveringFlaps = page.flaps.filter((flap) => open[flap.id] && lines.some((line) => line.coveredBy === flap.id))
+        const visible = lines.filter((line) => !isCovered(line, open) && !coveringFlaps.some((flap) => line.onFlap === flap.id))
+        void readLines([...visible, ...coveringFlaps.flatMap((flap) => flap.lines)])
     }
 
     const nextRate = () => setRate(READING_RATES[(READING_RATES.indexOf(rate) + 1) % READING_RATES.length])
@@ -607,7 +626,7 @@ const BookReader: React.FC<BookReaderProps> = ({ book, art, words, initialPage, 
 
                             <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 30 }}>
                                 {page.lines
-                                    .filter((line) => !line.onFlap)
+                                    .filter((line) => !line.onFlap && !isCovered(line, open))
                                     .map((line) => (
                                         <LineText key={line.id} line={line} ink={page.ink} word={wordOf(line)} onTap={() => void readLines([line])} />
                                     ))}

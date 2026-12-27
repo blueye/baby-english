@@ -14,6 +14,7 @@ export interface BookLine {
     who?: string // 谁在说，默认旁白；对应 tools/generate_book_audio.py 的 VOICES
     sound?: string // 读完后接一段真实录音，见 tools/animal_calls.py 的 CALLS
     onFlap?: string // 印在这个折页正面，随折页翻开一起转走
+    coveredBy?: string // 被这个折页背面遮住，折页打开时隐藏
     count?: string // 印在页上，进页时不读，这一组东西数完了再读
     added?: boolean // 照片里看不到原文，按书意补写
 }

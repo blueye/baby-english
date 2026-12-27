@@ -18,6 +18,7 @@ export interface FlapPanel {
     w: number
     h: number
     hinge: Hinge
+    label?: BilingualText
     /** 翻开的角度，默认 180 摊平；小于 150 的翻开后一直保持 3D 旋转，放大时边缘会有锯齿 */
     angle?: number
     /** 盖片轮廓，默认整块矩形 */

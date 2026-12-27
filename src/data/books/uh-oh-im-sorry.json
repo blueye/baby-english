@@ -1,0 +1,100 @@
+{
+    "id": "uh-oh-im-sorry",
+    "series": "little-scholastic",
+    "title": { "en": "Uh-oh! I’m Sorry", "zh": "哎呀！对不起" },
+    "pages": [
+        {
+            "id": "cover",
+            "ink": "#263D60",
+            "lines": [
+                { "id": "cover", "en": "Uh-oh! I’m Sorry", "zh": "哎呀！对不起", "at": [30, 117, 454], "size": 54, "align": "center" }
+            ],
+            "flaps": []
+        },
+        {
+            "id": "blocks",
+            "ink": "#285469",
+            "lines": [
+                { "id": "blocks-narration", "en": "Sometimes I knock down blocks.", "zh": "有时候，我会碰倒积木。", "at": [42, 49, 318], "size": 35, "coveredBy": "rebuild" },
+                { "id": "blocks-uh-oh", "en": "Uh-oh!", "zh": "哎呀！", "at": [575, 44, 166], "size": 33, "align": "center", "bubble": true, "color": "#285469", "who": "girl", "onFlap": "rebuild" }
+            ],
+            "flaps": [
+                {
+                    "id": "rebuild",
+                    "lines": [
+                        { "id": "blocks-sorry", "en": "I’m sorry!", "zh": "对不起！", "at": [56, 48, 242], "size": 33, "align": "center", "bubble": true, "color": "#285469", "who": "girl" },
+                        { "id": "blocks-reply", "en": "It’s okay. Let’s build it again.", "zh": "没关系。我们再搭一次吧。", "at": [435, 40, 327], "size": 28, "bubble": true, "who": "girl" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "cereal",
+            "ink": "#804331",
+            "lines": [
+                { "id": "cereal-narration", "en": "Sometimes I spill my food.", "zh": "有时候，我会把吃的洒出来。", "at": [41, 47, 322], "size": 35, "coveredBy": "breakfast" },
+                { "id": "cereal-uh-oh", "en": "Uh-oh!", "zh": "哎呀！", "at": [579, 44, 165], "size": 33, "align": "center", "bubble": true, "color": "#804331", "who": "girl", "onFlap": "breakfast" }
+            ],
+            "flaps": [
+                {
+                    "id": "breakfast",
+                    "lines": [
+                        { "id": "cereal-sorry", "en": "I’m sorry!", "zh": "对不起！", "at": [529, 46, 226], "size": 32, "align": "center", "bubble": true, "color": "#804331", "who": "girl" },
+                        { "id": "cereal-reply", "en": "It’s okay. We can help by eating the cereal.", "zh": "没关系。我们可以帮忙把麦片吃掉。", "at": [45, 337, 311], "size": 24, "bubble": true, "who": "woman" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "coloring",
+            "ink": "#3E3D69",
+            "lines": [
+                { "id": "coloring-narration", "en": "Sometimes I color outside the lines.", "zh": "有时候，我会涂到线外面。", "at": [47, 49, 310], "size": 34, "coveredBy": "clean" },
+                { "id": "coloring-uh-oh", "en": "Uh-oh!", "zh": "哎呀！", "at": [577, 43, 164], "size": 33, "align": "center", "bubble": true, "color": "#3E3D69", "who": "girl", "onFlap": "clean" }
+            ],
+            "flaps": [
+                {
+                    "id": "clean",
+                    "lines": [
+                        { "id": "coloring-sorry", "en": "I’m sorry!", "zh": "对不起！", "at": [66, 47, 238], "size": 32, "align": "center", "bubble": true, "color": "#3E3D69", "who": "girl" },
+                        { "id": "coloring-reply", "en": "It’s okay. We can clean it up.", "zh": "没关系。我们可以把它擦干净。", "at": [437, 43, 325], "size": 28, "bubble": true, "who": "woman" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "bath",
+            "ink": "#82456B",
+            "lines": [
+                { "id": "bath-narration", "en": "Sometimes I splash in the bath.", "zh": "有时候，我洗澡会把水溅出去。", "at": [42, 49, 315], "size": 35, "coveredBy": "dry-off" },
+                { "id": "bath-uh-oh", "en": "Uh-oh!", "zh": "哎呀！", "at": [576, 43, 166], "size": 33, "align": "center", "bubble": true, "color": "#82456B", "who": "girl", "onFlap": "dry-off" }
+            ],
+            "flaps": [
+                {
+                    "id": "dry-off",
+                    "lines": [
+                        { "id": "bath-sorry", "en": "I’m sorry!", "zh": "对不起！", "at": [75, 50, 227], "size": 32, "align": "center", "bubble": true, "color": "#82456B", "who": "girl" },
+                        { "id": "bath-reply", "en": "It’s okay. We can always dry off.", "zh": "没关系。我们把身上的水擦干就好。", "at": [430, 39, 328], "size": 27, "bubble": true, "who": "woman" }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "dinner",
+            "ink": "#34456C",
+            "lines": [
+                { "id": "dinner-narration", "en": "And sometimes even parents make mistakes.", "zh": "有时候，连爸爸妈妈也会犯错。", "at": [431, 38, 313], "size": 29, "onFlap": "pizza" },
+                { "id": "dinner-uh-oh", "en": "Uh-oh!", "zh": "哎呀！", "at": [56, 45, 191], "size": 33, "align": "center", "bubble": true, "color": "#285469", "who": "man", "coveredBy": "pizza" }
+            ],
+            "flaps": [
+                {
+                    "id": "pizza",
+                    "lines": [
+                        { "id": "dinner-sorry", "en": "I’m sorry!", "zh": "对不起！", "at": [56, 48, 239], "size": 32, "align": "center", "bubble": true, "color": "#285469", "who": "man" },
+                        { "id": "dinner-reply", "en": "It’s okay. We can get pizza!", "zh": "没关系。我们可以买披萨吃！", "at": [434, 43, 322], "size": 28, "bubble": true, "who": "girl" }
+                    ]
+                }
+            ]
+        }
+    ]
+}

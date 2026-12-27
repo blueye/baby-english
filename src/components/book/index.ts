@@ -7,6 +7,7 @@ import { PULL_UP_A_BLANKET_ART } from './pullUpABlanketArt'
 import { I_COUNT_THE_TOYS_ART } from './iCountTheToysArt'
 import { PARTY_TIME_ART } from './partyTimeArt'
 import { RUN_MOUSE_RUN_ART } from './runMouseRunArt'
+import { UH_OH_IM_SORRY_ART } from './uhOhImSorryArt'
 
 /** 每本书的画，key 与 src/data/books 里的书 id 对应 */
 export const BOOK_ART: Record<string, BookArt> = {
@@ -18,4 +19,5 @@ export const BOOK_ART: Record<string, BookArt> = {
     'i-count-the-toys': I_COUNT_THE_TOYS_ART,
     'party-time': PARTY_TIME_ART,
     'run-mouse-run': RUN_MOUSE_RUN_ART,
+    'uh-oh-im-sorry': UH_OH_IM_SORRY_ART,
 }
