@@ -39,6 +39,7 @@
 - [x] Honey English Picture Books 系列《Pull up a Blanket》 (`/books/pull-up-a-blanket`) - 根据 6 张照片重绘封面和 5 个跨页（猎豹、小猪、大象、小狗、宝宝），配有 20 段英文朗读和逐词高亮。原书那块用丝带连着的布被子做成阅读器里新的“拉盖”盖片（`PullPanel`）：右页底部露出一截粉色爱心被子，点一下拉上来盖到下巴，再点拉回去。最后一页被布被子挡住的一句在 `src/data/books/pull-up-a-blanket.json` 中补写并标记为 `added`
 - [x] 数数书《I Count the Toys》 (`/books/i-count-the-toys`) - 根据 12 张照片重绘 1 到 20 的十个跨页和两个 YOU TRY IT 跨页，加一张封面。阅读器新增通用的“点着数”互动（书数据里的 `counts`、画里的 `counters`）：点一样玩具跳一下、标上数字并读出数到几，一组数完读这一页的句子；YOU TRY IT 页数完一组读出这组有几个，数对的那组被圈出来。没拍到封面，书名和 4 句 YOU TRY IT 反馈在 `src/data/books/i-count-the-toys.json` 中标记为 `added`
 - [x] Ah! Physics 系列《Party Time》 (`/books/party-time`) - 根据 7 张照片重绘封面和 6 个跨页，保留原书正文和 4 则科学小知识，配有 23 段逐词高亮的英文朗读。点刀把蛋糕切成片，两页的杯子都可以分别加果汁，还可给气球充气和放飞气球。
+- [x] Look Inside!《Run, mouse, run!》 (`/books/run-mouse-run`) - 根据 8 张照片重绘封面和 7 个跨页，配有 11 段逐词高亮的英文朗读。每个跨页都能点按演示小鼠的路线，包括翻椅子、跑过桌面、爬杯子、下桌腿、进出盒子、穿鞋钻洞，以及从洞口探头。
 - [x] 课程列表页 (ThemePage) - 点主题后自选课程，标出下一课和已得星星
 - [x] 课程页面 (LessonPage) - 支持16种交互类型，完成后可直接进入同主题下一课；星级按每关错误次数计算（`src/utils/scoring.ts`），重玩保留最好成绩
 - [x] 奖励屋页面 (RewardPage) - 显示勋章和贴纸

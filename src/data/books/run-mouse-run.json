@@ -1,0 +1,88 @@
+{
+    "id": "run-mouse-run",
+    "series": "look-inside",
+    "title": { "en": "Run, mouse, run!", "zh": "小老鼠，快跑！" },
+    "pages": [
+        {
+            "id": "cover",
+            "ink": "#FFF4D9",
+            "lines": [
+                { "id": "cover", "en": "Run, mouse, run!", "zh": "小老鼠，快跑！", "at": [29, 133, 469], "size": 54, "align": "center" }
+            ],
+            "flaps": []
+        },
+        {
+            "id": "chair",
+            "ink": "#363043",
+            "lines": [
+                { "id": "quick-mouse", "en": "Quick, mouse, run!", "zh": "快，小老鼠，快跑！", "at": [32, 40, 335], "size": 38 },
+                { "id": "over-chair", "en": "Over the chair,", "zh": "翻过椅子，", "at": [431, 57, 334], "size": 36 }
+            ],
+            "flaps": [
+                { "id": "run-over-chair", "lines": [] }
+            ]
+        },
+        {
+            "id": "table",
+            "ink": "#253F56",
+            "lines": [
+                { "id": "across-table", "en": "across the table,", "zh": "跑过桌面，", "at": [198, 351, 404], "size": 38, "align": "center" }
+            ],
+            "flaps": [
+                { "id": "run-across-table", "lines": [] }
+            ]
+        },
+        {
+            "id": "cup",
+            "ink": "#363E32",
+            "lines": [
+                { "id": "up-cup", "en": "up the cup,", "zh": "爬上杯子，", "at": [33, 50, 306], "size": 42 }
+            ],
+            "flaps": [
+                { "id": "climb-up-cup", "lines": [] }
+            ]
+        },
+        {
+            "id": "table-leg",
+            "ink": "#303D36",
+            "lines": [
+                { "id": "down-table-leg", "en": "down the table leg,", "zh": "顺着桌腿下来，", "at": [426, 265, 344], "size": 38 }
+            ],
+            "flaps": [
+                { "id": "climb-down-leg", "lines": [] }
+            ]
+        },
+        {
+            "id": "box",
+            "ink": "#472C2D",
+            "lines": [
+                { "id": "into-box", "en": "into the box", "zh": "钻进盒子，", "at": [32, 45, 333], "size": 40 },
+                { "id": "out-again", "en": "and out again", "zh": "又从盒子里钻出来，", "at": [432, 362, 339], "size": 34, "color": "#FFF4D9" }
+            ],
+            "flaps": [
+                { "id": "through-box", "lines": [] }
+            ]
+        },
+        {
+            "id": "shoe",
+            "ink": "#472C2D",
+            "lines": [
+                { "id": "through-shoe", "en": "through the shoe,", "zh": "穿过鞋子，", "at": [29, 40, 344], "size": 36 },
+                { "id": "into-hole", "en": "and quickly into the hole!", "zh": "飞快地钻进洞里！", "at": [430, 35, 343], "size": 33 }
+            ],
+            "flaps": [
+                { "id": "shoe-to-hole", "lines": [] }
+            ]
+        },
+        {
+            "id": "safe",
+            "ink": "#FFF4D9",
+            "lines": [
+                { "id": "just-in-time", "en": "Just in time!", "zh": "刚刚好！", "at": [31, 331, 345], "size": 49 }
+            ],
+            "flaps": [
+                { "id": "peek-from-hole", "lines": [] }
+            ]
+        }
+    ]
+}

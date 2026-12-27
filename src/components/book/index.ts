@@ -6,6 +6,7 @@ import { WHERE_IS_MY_CANDY_ART } from './whereIsMyCandyArt'
 import { PULL_UP_A_BLANKET_ART } from './pullUpABlanketArt'
 import { I_COUNT_THE_TOYS_ART } from './iCountTheToysArt'
 import { PARTY_TIME_ART } from './partyTimeArt'
+import { RUN_MOUSE_RUN_ART } from './runMouseRunArt'
 
 /** 每本书的画，key 与 src/data/books 里的书 id 对应 */
 export const BOOK_ART: Record<string, BookArt> = {
@@ -16,4 +17,5 @@ export const BOOK_ART: Record<string, BookArt> = {
     'pull-up-a-blanket': PULL_UP_A_BLANKET_ART,
     'i-count-the-toys': I_COUNT_THE_TOYS_ART,
     'party-time': PARTY_TIME_ART,
+    'run-mouse-run': RUN_MOUSE_RUN_ART,
 }
